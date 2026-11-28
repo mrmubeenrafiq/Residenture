@@ -170,7 +170,7 @@ const C=[
 {s:'business-bay',n:'Business Bay',k:'towers',d:'Central, canal-side towers close to Downtown.',t:['Apartments']},
 {s:'dubai-marina',n:'Dubai Marina',k:'marina',d:'Waterfront high-rise living around the marina.',t:['Apartments']},
 {s:'downtown-dubai',n:'Downtown Dubai',k:'towers',d:'Apartments in the heart of the city.',t:['Apartments']},
-{s:'palm-jumeirah',n:'Palm Jumeirah',k:'palm',d:'Island living with apartments and villas on the water.',t:['Apartments','Villas']},
+{s:'palm-jumeirah',n:'Palm Jumeirah',k:'palm',d:'Island living with villas on the water.',t:['Villas']},
 {s:'arabian-ranches',n:'Arabian Ranches',k:'villas',d:'A quiet family community of villas and townhouses.',t:['Townhouses','Villas']},
 {s:'dubai-hills-estate',n:'Dubai Hills Estate',k:'hills',d:'A green, master-planned community for many home types.',t:['Apartments','Townhouses','Villas']},
 {s:'jumeirah-village-circle',n:'Jumeirah Village Circle',k:'villas',d:'Relaxed neighbourhood living with apartments and townhouses.',t:['Apartments','Townhouses']},
@@ -189,7 +189,7 @@ const C=[
 {s:'meydan',n:'Meydan',k:'hills',d:'District around Meydan Racecourse, close to Downtown.',t:['Apartments', 'Villas']},
 {s:'bluewaters-island',n:'Bluewaters Island',k:'palm',d:'Island community just beside Jumeirah Beach Residence.',t:['Apartments']}
 ];
-const TY=[['Apartments','From city towers to waterfront homes.'],['Townhouses','Space for family life in quiet communities.'],['Villas','Private homes with room to breathe.'],['Land','Plots for those who prefer to build.']];
+const TY=[['Apartments','From city towers to waterfront homes.'],['Townhouses','Space for family life in quiet communities.'],['Villas','Private homes with room to breathe.']];
 const by=s=>C.find(c=>c.s===s);
 const $=s=>document.querySelector(s);
 function scene(k,id){
