@@ -132,7 +132,7 @@ header>a>.lg{display:none}
 .ddp.wide a:not(.all){position:relative;padding-left:14px}
 .ddp.wide a:not(.all)::before{content:'';position:absolute;left:0;top:50%;width:3px;height:14px;margin-top:-7px;background:var(--gold)}
 }
-.pg{border-left:3px solid var(--navy);padding:2px 0 2px 14px;margin:14px 0}.pg .lab{margin:0 0 6px}.st i{font-style:normal;font-size:10px;margin-left:4px}
+.hint{font:500 14px Montserrat,Arial,sans-serif;color:#4A4A4A}.pbd.on,.pty.on{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}.pty.on{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}.pg{border-left:3px solid var(--navy);padding:2px 0 2px 14px;margin:14px 0}.pg .lab{margin:0 0 6px}.st i{font-style:normal;font-size:10px;margin-left:4px}
 body{overflow-x:hidden}</style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -273,11 +273,13 @@ Danube:['Shahrukhz Residences','Oceanz','Elitz'],
 Binghatti:['Mercedes-Benz Places','Bugatti Residences','Burj Binghatti Jacob &amp; Co']
 };
 let MODE='Buy';
+const BED={Apartments:['Studio','1','2','3','4'],Townhouses:['3','4'],Villas:['3','4','5','6','7'],Penthouses:['2','3','4','5+'],Mansions:['5+']},HINT='<span class="hint">Choose a type first</span>';
+const bedLbl=b=>b==='Studio'?b:b+(b==='1'?' bedroom':' bedrooms');
 const lrow=(x)=>`<a class="lr" href="#/offplan/${x.d.toLowerCase()}">${x.m===LAUNCH[0].m?'<span class="nw">New</span>':''}<b>${x.n}</b><span class="dv">${x.d}</span><em>${x.l} | ${x.t}</em><small>${x.s} ${x.m}</small></a>`;
 const search=()=>{const lk=(h,t)=>`<a href="${h}">${t}</a>`;
 const tkh=(x)=>DEV.map(d=>`<a href="#/offplan/${d.toLowerCase()}"${x?' tabindex="-1" aria-hidden="true"':''}>${d}</a>`).join('').repeat(6);
 return `<div class="stw"><div class="stabs" role="tablist" aria-label="Find a property">${['Buy','Rent','Off-plan'].map(m=>`<button class="st mode${MODE===m?' on':''}" role="tab" aria-selected="${MODE===m}" data-m="${m}">${m}${m==='Off-plan'?'':' <i>&#9662;</i>'}</button>`).join('')}</div>
-<div class="spn" id="pb" hidden><div class="lab" id="pbl">${MODE==='Rent'?'Rent':'Buy'}: choose a home</div><div class="pg"><div class="lab">By bedrooms</div><div class="pl">${['Studio','1 bedroom','2 bedrooms','3 bedrooms','4 bedrooms','5+ bedrooms'].map(b=>lk('#/properties/'+(parseInt(b)>=3||b[0]==='5'?'Villas':'Apartments'),b)).join('')}</div></div><div class="pg"><div class="lab">By type</div><div class="pl">${ITEMS.filter(x=>['Apartments','Townhouses','Villas','Penthouses','Mansions'].includes(x.n)).map(x=>lk(hr(x),x.n)).join('')}</div></div></div>
+<div class="spn" id="pb" hidden><div class="lab" id="pbl">${MODE==='Rent'?'Rent':'Buy'}: choose a home</div><div class="pg"><div class="lab">Type</div><div class="pl">${ITEMS.filter(x=>['Apartments','Townhouses','Villas','Penthouses','Mansions'].includes(x.n)).map(x=>`<a href="${hr(x)}" class="pty" data-n="${x.n}">${x.n}</a>`).join('')}</div></div><div class="pg"><div class="lab">Bedrooms</div><div class="pl" id="bdp"><span class="hint">Choose a type first</span></div></div></div>
 <div class="stabs s2" aria-label="Filters"><button class="st f" aria-expanded="false" data-p="pc">Community <i>&#9662;</i></button><button class="st f" aria-expanded="false" data-p="pt">Property type <i>&#9662;</i></button><a class="st f" href="#/t/penthouses">Penthouses</a><button class="st f op" aria-expanded="false" data-p="po"${MODE==='Off-plan'?'':' hidden'}>Developer <i>&#9662;</i></button></div>
 <div class="tk" id="tk"${MODE==='Off-plan'?'':' hidden'}><div class="tkt">${tkh(0)}${tkh(1)}</div></div>
 <div class="spn" id="pc" hidden><div class="lab">Choose a community</div><div class="pl">${C.map(c=>lk('#/c/'+c.s,c.n)).join('')}</div></div>
@@ -321,10 +323,10 @@ function route(){
  window.scrollTo(0,0);if(h==="#enquire"){const e=document.getElementById("enquire");if(e)e.scrollIntoView()}
 }
 const q=x=>document.querySelectorAll(x);let pin=null,hT,iT;const shut=()=>{pin=null;q('.spn').forEach(x=>x.hidden=true);q('.st.f').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')})};
-document.addEventListener('click',e=>{if(!e.target.closest('.stw'))return shut();const t=e.target.closest('.st');if(!t)return;
+document.addEventListener('click',e=>{if(!e.target.closest('.stw'))return shut();const ty=e.target.closest('.pty'),bd=e.target.closest('.pbd');if(ty){e.preventDefault();q('.pty').forEach(x=>x.classList.toggle('on',x===ty));document.getElementById('bdp').innerHTML=BED[ty.dataset.n].map(b=>'<a href="#" class="pbd" data-b="'+b+'">'+bedLbl(b)+'</a>').join('');return}if(bd){e.preventDefault();const T=document.querySelector('.pty.on');if(!T)return;q('.pbd').forEach(x=>x.classList.toggle('on',x===bd));location.hash=T.getAttribute('href').replace(/^#/,'')+'/'+encodeURIComponent(bd.dataset.b);return}const t=e.target.closest('.st');if(!t)return;
 if(t.dataset.m){MODE=t.dataset.m;const off=MODE==='Off-plan',k=document.getElementById('tk');q('.st.mode').forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});q('.op').forEach(x=>x.hidden=!off);if(k)k.hidden=!off;const was=pin===t.dataset.m;shut();if(!off&&!was){openPb(t.dataset.m);pin=t.dataset.m}idle();if(off){document.getElementById('po').hidden=false;q('.op').forEach(x=>{x.classList.add('on');x.setAttribute('aria-expanded','true')})}return}
 if(t.dataset.p){const p=document.getElementById(t.dataset.p),o=p.hidden;shut();if(o){p.hidden=false;t.classList.add('on');t.setAttribute('aria-expanded','true')}}});
-const openPb=m=>{const b=document.getElementById('pb'),l=document.getElementById('pbl');if(!b)return;l.textContent=m+': choose a home';b.hidden=false};
+const openPb=m=>{const b=document.getElementById('pb'),l=document.getElementById('pbl');if(!b)return;l.textContent=m+': choose a home';b.hidden=false;q('.pty').forEach(x=>x.classList.remove('on'));const bp=document.getElementById('bdp');if(bp)bp.innerHTML=HINT};
 const idle=()=>{clearTimeout(iT);if(pin)iT=setTimeout(()=>{const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select')&&a.closest('.stw'))return idle();shut()},30000)};
 document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('.st.mode:not([data-m="Off-plan"]),#pb');if(!t)return;clearTimeout(hT);if(!pin&&t.dataset.m)openPb(t.dataset.m)});
 document.addEventListener('mouseout',e=>{const t=e.target.closest&&e.target.closest('.st.mode,#pb');if(!t||pin)return;const to=e.relatedTarget;if(to&&to.closest&&to.closest('.st.mode:not([data-m="Off-plan"]),#pb'))return;clearTimeout(hT);hT=setTimeout(()=>{if(!pin){const b=document.getElementById('pb');if(b)b.hidden=true}},250)});
