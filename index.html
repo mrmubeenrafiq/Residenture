@@ -67,6 +67,24 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
 body.nav-open{overflow:hidden}
 }
 @media(max-width:820px) and (prefers-reduced-motion:reduce){nav,.scrim{transition:none}}
+.dd{position:relative}
+.ddb{font:inherit;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--navy);background:none;border:0;cursor:pointer;padding:9px 2px;transition:color .2s}
+.ddb::after{content:'';display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-left:10px;position:relative;top:-3px}
+.dd.cur .ddb,.ddb:hover{color:var(--gold)}
+.ddp{display:none;position:absolute;top:100%;left:-20px;min-width:300px;flex-direction:column;background:var(--cream);border-left:3px solid var(--gold);padding:12px 24px;z-index:70;box-shadow:0 14px 30px rgba(0,0,0,.1)}
+.dd.open .ddp{display:flex}
+@media(hover:hover) and (min-width:821px){.dd:hover .ddp{display:flex}}
+.ddp a{padding:10px 0;font-size:12px;letter-spacing:.2em}
+.ddp a.all{color:var(--gold)}
+@media(max-width:820px){
+nav{overflow-y:auto}
+.dd{width:100%}
+.ddb{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:14px;padding:14px 0}
+.ddb::after{margin-left:auto}
+.dd.open .ddb::after{transform:rotate(-135deg);top:1px}
+.ddp{position:static;min-width:0;background:none;box-shadow:none;padding:2px 0 8px 16px;margin:0 0 6px 2px}
+.ddp a{font-size:12.5px;padding:11px 0}
+}
 nav a[aria-current]{color:var(--gold)}
 .srch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:18px 28px;align-items:end;background:#fff;padding:26px 6vw;border-bottom:1px solid #ece6d8}
 label,.f label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--gray);margin-bottom:6px}
@@ -103,7 +121,7 @@ body{overflow-x:hidden}</style></head><body>
 <header>
 <a href="#/" aria-label="Dubai Property Nest home"><svg class="lg" viewBox="0 22.5 544.5 99.4" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff;--wm:#223777;--rl:#D4A017;--tg:#D4A017" role="img" aria-label="Dubai Property Nest, Land, Homes and Beyond"><use href="#dpn-icon"/><use href="#dpn-tag" class="tagu"/></svg></a>
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
-<nav id="nav" aria-label="Main"><button class="menu-x" aria-label="Close menu">&times;</button><a data-r="properties" href="#/properties">Properties</a><a data-r="communities" href="#/communities">Communities</a><a data-r="land" href="#/land">Land</a><a data-r="about" href="#/about">About</a><a class="cta" href="#enquire">Contact</a></nav>
+<nav id="nav" aria-label="Main"></nav>
 </header>
 <div class="scrim"></div>
 
@@ -167,6 +185,25 @@ const card=c=>`<a class="card" href="#/c/${c.s}"><div class="ph">${PIC[c.s]?`<im
 const img=(c,alt)=>`<img src="dpn-images/dpn_${c.s}.jpg?v=3" alt="${alt}" loading="lazy">`;
 const lst=(c,t,i)=>`<article class="lst"><div class="ph">${img(c,t+' in '+c.n+', Dubai')}</div><div class="lb"><span class="lab">${t} · ${c.n}</span><h3>${t} in ${c.n}</h3><div class="fact g">${c.d}<br>Price, size and availability on request.</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Ask about ${t.toLowerCase()} in ${c.n} &rarr;</a></p></div></article>`;
 const plot=(n,i)=>{const c=C.find(x=>x.s===['dubai-hills-estate','arabian-ranches','jumeirah-village-circle'][i%3])||C[0];return `<article class="lst"><div class="ph">${img(c,'Land near '+c.n+', Dubai')}</div><div class="lb"><span class="lab">Land · ${c.n}</span><h3>Plots near ${c.n}</h3><div class="fact g">Freehold plots for owners and investors who prefer to build.<br>Size, price and permitted use on request.</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Ask about land near ${c.n} &rarr;</a></p></div></article>`};
+const ITEMS=[
+{n:'Apartments',h:'#/properties/Apartments',g:'residential',c:'dubai-marina',d:'From city towers to waterfront homes.'},
+{n:'Townhouses',h:'#/properties/Townhouses',g:'residential',c:'arabian-ranches',d:'Space for family life in quiet communities.'},
+{n:'Villas',h:'#/properties/Villas',g:'residential',c:'palm-jumeirah',d:'Private homes with room to breathe.'},
+{n:'Penthouses',s:'penthouses',g:'residential',c:'downtown-dubai',d:'Top-floor homes with wide views and generous space.'},
+{n:'Mansions',s:'mansions',g:'residential',c:'dubai-hills-estate',d:'Large private estates for those who value space and privacy.'},
+{n:'Residential Buildings',s:'residential-buildings',g:'residential',c:'jumeirah-village-circle',d:'Entire residential buildings for investors and developers.'},
+{n:'Offices',s:'offices',g:'commercial',c:'business-bay',d:'Workspaces for companies of every size.'},
+{n:'Industrial Assets',s:'industrial-assets',g:'commercial',c:'dubai-canal-business-bay',d:'Factories and warehouses for production, storage and logistics.'},
+{n:'Staff Accommodation',s:'staff-accommodation',g:'commercial',c:'arabian-ranches',d:'Housing for teams and workers, for companies and operators.'},
+{n:'Hotels',s:'hotels',g:'commercial',c:'dubai-marina',d:'Hotels and hospitality assets for investors and operators.'},
+{n:'Residential Land',s:'residential-land',g:'land',c:'dubai-hills-estate',d:'Plots for those who want to build a home.'},
+{n:'Commercial Land',s:'commercial-land',g:'land',c:'business-bay',d:'Plots for offices, hotels, industry and other commercial use.'}];
+const GN={residential:['Residential','#/residential','Homes for every way of living, from apartments to mansions and whole buildings.'],commercial:['Commercial','#/commercial','Offices, industrial assets, staff accommodation and hotels.'],land:['Land','#/land','Plots for homes and for commercial use.']};
+const hr=it=>it.h||'#/t/'+it.s;
+const navLink=it=>`<a href="${hr(it)}">${it.n}</a>`;
+document.getElementById('nav').innerHTML='<button class="menu-x" aria-label="Close menu">&times;</button>'+Object.keys(GN).map(g=>`<div class="dd" data-g="${g}"><button class="ddb" aria-expanded="false" aria-haspopup="true">${GN[g][0]}</button><div class="ddp"><a class="all" href="${GN[g][1]}">All ${GN[g][0].toLowerCase()}</a>${ITEMS.filter(x=>x.g===g).map(navLink).join('')}</div></div>`).join('')+'<a data-r="communities" href="#/communities">Communities</a><a data-r="about" href="#/about">About</a><a class="cta" href="#enquire">Contact</a>';
+const closeDD=()=>document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.firstChild.setAttribute('aria-expanded','false')});
+const itCard=it=>`<a class="card" href="${hr(it)}"><div class="ph">${img({s:it.c},it.n+', Dubai')}</div><div class="cb"><h3>${it.n}</h3><p>${it.d}</p><span class="lab">${GN[it.g][0]}</span></div></a>`;
 const chips=(base,list,cur)=>`<div class="chips" role="navigation" aria-label="Filter">${list.map(x=>`<a href="#/${base}/${x==='All'?'':x}" class="${(cur||'All')===x?'on':''}">${x}</a>`).join('')}</div>`;
 const head=(lab,h,p)=>`<section><div class="lab">${lab}</div><h1 style="font-size:clamp(38px,5.2vw,66px)">${h}</h1>${p?`<p class="sub">${p}</p>`:''}</section>`;
 const opts=(a,sel)=>a.map(x=>{const v=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:x;return `<option value="${v}"${v===sel?' selected':''}>${t}</option>`}).join('');
@@ -191,19 +228,29 @@ function route(){
   html=head('Properties','Properties in Dubai','Apartments, townhouses and villas across our communities.')+`<section style="padding-top:0">${chips('properties',['All','Apartments','Townhouses','Villas'],t)}<div class="grid">${L.slice(0,6).map((x,i)=>lst(x,t||x.t[0],i)).join('')}</div></section>`+funnel();
  }else if(a==='land'){
   title='Land for Sale in Dubai | Dubai Property Nest';html=head('Land','Land in Dubai','Plots for owners and investors who prefer to build. We share the facts that matter before anything else.')+`<section style="padding-top:0"><div class="grid">${[1,2,3].map(plot).join('')}</div></section>`+funnel('Buy land');
+ }else if(a==='residential'||a==='commercial'){
+  const g=GN[a];title=`${g[0]} Property in Dubai | Dubai Property Nest`;html=head(g[0],g[0]+' property in Dubai',g[2])+`<section style="padding-top:0"><div class="grid">${ITEMS.filter(x=>x.g===a).map(itCard).join('')}</div></section>`+funnel('Buy');
+ }else if(a==='t'&&ITEMS.find(x=>x.s===b)){
+  const it=ITEMS.find(x=>x.s===b);title=`${it.n} in Dubai | Dubai Property Nest`;desc=`${it.n} in Dubai. ${it.d}`;
+  html=`<figure class="photo">${img({s:it.c},it.n+', Dubai')}</figure>`+head(GN[it.g][0],it.n,it.d+' New listings are being added, so tell us what you need and we will send matching options.')+funnel(it.g==='land'?'Buy land':'Buy');
  }else if(a==='about'){
   title='About | Dubai Property Nest';html=head('About','Land, homes and beyond','Dubai Property Nest helps buyers, owners and investors across Dubai.')+`<section style="padding-top:0"><div class="fact" style="max-width:36em">[ABOUT TEXT TO BE WRITTEN WITH THE OWNER]</div></section>`+steps()+funnel();
  }else{location.hash='#/';return}
  $('#v').innerHTML=html;document.title=title;$('meta[name=description]').content=desc;
  document.querySelectorAll('nav a[data-r]').forEach(n=>n.toggleAttribute('aria-current',n.dataset.r===a||(a==='c'&&n.dataset.r==='communities')));
+ const cg=a==='properties'?'residential':a==='t'?(ITEMS.find(x=>x.s===b)||{}).g:a;
+ document.querySelectorAll('.dd').forEach(d=>d.classList.toggle('cur',d.dataset.g===cg));closeDD();
  window.scrollTo(0,0);
 }
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const d=Object.fromEntries(new FormData(f));
  if(f.dataset.f==='search'){location.hash=d.c?`#/c/${d.c}/${d.t||''}`:(d.t==='Land'?'#/land':`#/properties/${d.t||''}`).replace(/\/$/,'');}
  else{location.href='mailto:'+E+'?subject='+encodeURIComponent('Enquiry: '+d.i)+'&body='+encodeURIComponent(`I want to: ${d.i}\nCommunity: ${d.c||''}\nBudget (AED): ${d.b||''}\nEmail: ${d.e}`)}});
 const setNav=o=>{document.body.classList.toggle('nav-open',o);document.querySelector('.menu-btn').setAttribute('aria-expanded',o)};
-document.addEventListener('click',e=>{if(e.target.closest('.menu-btn'))setNav(true);else if(e.target.closest('.menu-x,.scrim,nav a'))setNav(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape')setNav(false)});
+document.addEventListener('click',e=>{const b=e.target.closest('.ddb');if(b){const d=b.parentNode,o=!d.classList.contains('open');closeDD();d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);return}
+if(e.target.closest('.menu-btn')){setNav(true);return}
+if(e.target.closest('.menu-x,.scrim,nav a')){setNav(false);closeDD();return}
+if(!e.target.closest('.dd'))closeDD()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){setNav(false);closeDD()}});
 matchMedia('(min-width:821px)').addEventListener('change',()=>setNav(false));
 addEventListener('hashchange',route);route();
 
