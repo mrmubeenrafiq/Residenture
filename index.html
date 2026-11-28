@@ -69,7 +69,7 @@ select:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}
 .chips a.on{color:var(--navy);border-bottom:2px solid var(--gold)}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 32px;max-width:62em}
 @media(prefers-reduced-motion:reduce){.ph svg{transition:none}html{scroll-behavior:auto}}
-</style></head><body>
+.ph img{width:100%;height:100%;object-fit:cover;display:block}</style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="dpn-icon">
@@ -172,7 +172,8 @@ function scene(k,id){
  o+=`<svg x="560" y="458" width="224" height="27" viewBox="0 22.5 544.5 66" opacity=".6" style="--l1:#fff;--l2:#fff;--vein:#223777;--wm:#fff;--rl:#fff"><use href="#dpn-icon"/></svg></svg>`;
  return o;
 }
-const card=c=>`<a class="card" href="#/c/${c.s}"><div class="ph">${scene(c.k,c.s)}</div><div class="cb"><h3>${c.n}</h3><p>${c.d}</p><span class="lab">${c.t.join(' · ')}</span></div></a>`;
+const PIC={'business-bay':1,'dubai-marina':1,'downtown-dubai':1,'palm-jumeirah':1,'arabian-ranches':1,'dubai-hills-estate':1,'jumeirah-village-circle':1};
+const card=c=>`<a class="card" href="#/c/${c.s}"><div class="ph">${PIC[c.s]?`<img src="dpn-images/dpn_${c.s}.jpg" alt="${c.n}, Dubai" loading="lazy">`:scene(c.k,c.s)}</div><div class="cb"><h3>${c.n}</h3><p>${c.d}</p><span class="lab">${c.t.join(' · ')}</span></div></a>`;
 const lst=(c,t,i)=>`<article class="lst"><div class="ph">${scene(c.k,c.s+t+i)}</div><div class="lb"><span class="lab">${t} · ${c.n}</span><h3>[PROPERTY TITLE]</h3><div class="fact g"><span class="price">AED [PRICE]</span><br>[BEDROOMS] bedrooms &nbsp;·&nbsp; [SIZE] sq ft<br>[STATUS]</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Enquire about this home &rarr;</a></p></div></article>`;
 const plot=(c,i)=>`<article class="lst"><div class="ph">${scene('land','plot'+i)}</div><div class="lb"><span class="lab">Land · [COMMUNITY]</span><h3>[PLOT TITLE]</h3><div class="fact g"><span class="price">AED [PRICE]</span><br>[AREA] sq ft<br>[PERMITTED USE]</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Enquire about this plot &rarr;</a></p></div></article>`;
 const chips=(base,list,cur)=>`<div class="chips" role="navigation" aria-label="Filter">${list.map(x=>`<a href="#/${base}/${x==='All'?'':x}" class="${(cur||'All')===x?'on':''}">${x}</a>`).join('')}</div>`;
