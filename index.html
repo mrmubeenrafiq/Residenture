@@ -126,8 +126,13 @@ select:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}
 @media(min-width:640px){.chips{display:flex;flex-wrap:wrap}.chips a{padding:14px 22px}}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:22px 32px;max-width:62em}
 @media(prefers-reduced-motion:reduce){.ph svg{transition:none}html{scroll-behavior:auto}}
-.ph,.photo{position:relative}.ai{position:absolute;right:10px;bottom:10px;font:600 10px/1 Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(34,55,119,.85);padding:6px 9px;border-radius:2px}
+.ph,.photo{position:relative}.ai{position:absolute;right:10px;top:10px;font:600 10px/1 Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(34,55,119,.85);padding:6px 9px;border-radius:2px}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.bd{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:32px 12px 10px;background:linear-gradient(to top,rgba(14,20,45,.55),rgba(14,20,45,0));color:#fff;font:600 9px/1.25 Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.bd b{font-weight:600}.bd i{font-style:normal;font-weight:500;font-size:10.5px;letter-spacing:.04em;text-transform:none;text-align:right}
+.photo .bd{padding:64px var(--gut,6vw) 18px;font-size:11px}.photo .bd i{font-size:13px}
+.gal{padding-top:0;padding-bottom:8px}.gal .g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:3vw}.gal .ph{aspect-ratio:8/5;overflow:hidden;position:relative;background:#232c55}
+@media(max-width:820px){.photo .bd{padding:40px 6vw 12px;font-size:9px}.photo .bd i{font-size:10.5px}}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;object-position:center 60%}
 @media(max-width:820px){.photo img{aspect-ratio:4/3}}
 img,svg{max-width:100%}
@@ -237,31 +242,35 @@ function scene(k,id){
  o+=`<svg x="560" y="458" width="224" height="27" viewBox="0 22.5 544.5 66" opacity=".6" style="--l1:#fff;--l2:#fff;--vein:#223777;--wm:#fff;--rl:#fff"><use href="#dpn-icon"/></svg></svg>`;
  return o;
 }
-const PIC={'business-bay':1,'dubai-marina':1,'downtown-dubai':1,'palm-jumeirah':1,'arabian-ranches':1,'dubai-hills-estate':1,'jumeirah-village-circle':1,'penthouses':1,'mansions':1};
-const AI={'business-bay':1,'penthouses':1,'mansions':1},AIT=s=>AI[s]?'<span class="ai">Illustration</span>':'';
-const card=c=>`<a class="card" href="#/c/${c.s}"><div class="ph">${PIC[c.s]?`<img src="dpn-images/dpn_${c.s}.jpg?v=4" alt="${c.n}, Dubai" loading="lazy">${AIT(c.s)}`:scene(c.k,c.s)}</div><div class="cb"><h3>${c.n}</h3><p>${c.d}</p><span class="lab">${c.t.join(' · ')}</span></div></a>`;
-const img=(c,alt)=>!PIC[c.s]&&by(c.s)?scene(by(c.s).k,c.s):`<img src="dpn-images/dpn_${c.s}.jpg?v=4" alt="${alt}" loading="lazy">${AIT(c.s)}`;
+const PIC={'business-bay':1,'dubai-marina':1,'downtown-dubai':1,'palm-jumeirah':1,'arabian-ranches':1,'dubai-hills-estate':1,'jumeirah-village-circle':1,'penthouses':1,'mansions':1,'offices':1,'industrial-assets':1,'staff-accommodation':1,'hotels':1,'residential-land':1,'commercial-land':1,'schools':1};
+const AI={'business-bay':1,'penthouses':1,'mansions':1,'offices':1,'industrial-assets':1,'staff-accommodation':1,'hotels':1,'residential-land':1,'commercial-land':1,'schools':1},AIT=s=>AI[s]?'<span class="ai">Illustration</span>':'';
+const BD='<span class="bd"><b>Dubai Property Nest</b><i>Homes, Land and Beyond</i></span>';
+const card=c=>`<a class="card" href="#/c/${c.s}"><div class="ph">${PIC[c.s]?`<img src="dpn-images/dpn_${c.s}.jpg?v=4" alt="${c.n}, Dubai" loading="lazy">${AIT(c.s)}${BD}`:scene(c.k,c.s)}</div><div class="cb"><h3>${c.n}</h3><p>${c.d}</p><span class="lab">${c.t.join(' · ')}</span></div></a>`;
+const img=(c,alt)=>!PIC[c.s]&&by(c.s)?scene(by(c.s).k,c.s):`<img src="dpn-images/dpn_${c.s}.jpg?v=4" alt="${alt}" loading="lazy">${AIT(c.s)}${BD}`;
 const lst=(c,t,i)=>`<article class="lst"><div class="ph">${img(c,t+' in '+c.n+', Dubai')}</div><div class="lb"><span class="lab">${t} · ${c.n}</span><h3>${t} in ${c.n}</h3><div class="fact g">${c.d}<br>Price, size and availability on request.</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Ask about ${t.toLowerCase()} in ${c.n} &rarr;</a></p></div></article>`;
 const plot=(n,i)=>{const c=C.find(x=>x.s===['dubai-hills-estate','arabian-ranches','jumeirah-village-circle'][i%3])||C[0];return `<article class="lst"><div class="ph">${img(c,'Land near '+c.n+', Dubai')}</div><div class="lb"><span class="lab">Land · ${c.n}</span><h3>Plots near ${c.n}</h3><div class="fact g">Freehold plots for owners and investors who prefer to build.<br>Size, price and permitted use on request.</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Ask about land near ${c.n} &rarr;</a></p></div></article>`};
 const ITEMS=[
 {n:'Apartments',h:'#/properties/Apartments',g:'residential',c:'dubai-marina',d:'From city towers to waterfront homes.'},
-{n:'Townhouses',h:'#/properties/Townhouses',g:'residential',c:'arabian-ranches',d:'Space for family life in quiet communities.'},
+{n:'Townhouses',h:'#/properties/Townhouses',g:'residential',c:'dubai-hills-estate',d:'Space for family life in quiet communities.'},
 {n:'Villas',h:'#/properties/Villas',g:'residential',c:'palm-jumeirah',d:'Private homes with room to breathe.'},
 {n:'Penthouses',s:'penthouses',g:'residential',c:'penthouses',d:'Top-floor homes with wide views and generous space.'},
 {n:'Mansions',s:'mansions',g:'residential',c:'mansions',d:'Large private estates for those who value space and privacy.'},
 {n:'Residential Buildings',s:'residential-buildings',g:'residential',c:'jumeirah-village-circle',d:'Entire residential buildings for investors and developers.'},
-{n:'Offices',s:'offices',g:'commercial',c:'business-bay',d:'Workspaces for companies of every size.'},
-{n:'Industrial Assets',s:'industrial-assets',g:'commercial',c:'dubai-canal-business-bay',d:'Factories and warehouses for production, storage and logistics.'},
-{n:'Staff Accommodation',s:'staff-accommodation',g:'commercial',c:'arabian-ranches',d:'Housing for teams and workers, for companies and operators.'},
-{n:'Hotels',s:'hotels',g:'commercial',c:'dubai-marina',d:'Hotels and hospitality assets for investors and operators.'},
-{n:'Residential Land',s:'residential-land',g:'land',c:'dubai-hills-estate',d:'Plots for those who want to build a home.'},
-{n:'Commercial Land',s:'commercial-land',g:'land',c:'business-bay',d:'Plots for offices, hotels, industry and other commercial use.'}];
-const GN={communities:['Communities','#/communities',''],residential:['Residential','#/residential','Homes for every way of living, from apartments to mansions and whole buildings.'],commercial:['Commercial','#/commercial','Offices, industrial assets, staff accommodation and hotels.'],land:['Land','#/land','Plots for homes and for commercial use.']};
+{n:'Offices',s:'offices',g:'commercial',c:'offices',d:'Workspaces for companies of every size.'},
+{n:'Industrial Assets',s:'industrial-assets',g:'commercial',c:'industrial-assets',d:'Factories and warehouses for production, storage and logistics.'},
+{n:'Staff Accommodation',s:'staff-accommodation',g:'commercial',c:'staff-accommodation',d:'Housing for teams and workers, for companies and operators.'},
+{n:'Hotels',s:'hotels',g:'commercial',c:'hotels',d:'Hotels and hospitality assets for investors and operators.'},
+{n:'Schools',s:'schools',g:'commercial',c:'schools',d:'Schools and education campuses for operators and investors.'},
+{n:'Residential Land',s:'residential-land',g:'land',c:'residential-land',d:'Plots for those who want to build a home.'},
+{n:'Commercial Land',s:'commercial-land',g:'land',c:'commercial-land',d:'Plots for offices, hotels, industry and other commercial use.'}];
+const GN={communities:['Communities','#/communities',''],residential:['Residential','#/residential','Homes for every way of living, from apartments to mansions and whole buildings.'],commercial:['Commercial','#/commercial','Offices, industrial assets, staff accommodation, hotels and schools.'],land:['Land','#/land','Plots for homes and for commercial use.']};
 const hr=it=>it.h||'#/t/'+it.s;
 const navLink=it=>`<a href="${hr(it)}">${it.n}</a>`;
 document.getElementById('nav').innerHTML='<button class="menu-x" aria-label="Close menu">&times;</button>'+['residential','commercial','land','communities'].map(g=>`<div class="dd" data-g="${g}"><button class="ddb" aria-expanded="false" aria-haspopup="true">${GN[g][0]}</button><div class="ddp${g==='communities'?' wide':''}"><a class="all" href="${GN[g][1]}">All ${GN[g][0].toLowerCase()}</a>${(g==='communities'?C.map(c=>navLink({n:c.n,h:'#/c/'+c.s})):ITEMS.filter(x=>x.g===g).map(navLink)).join('')}</div></div>`).join('')+'<a data-r="about" href="#/about">About</a><a class="cta" href="#enquire">Contact</a>';
 const closeDD=()=>document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.firstChild.setAttribute('aria-expanded','false')});
 const itCard=it=>`<a class="card" href="${hr(it)}"><div class="ph">${img({s:it.c},it.n+', Dubai')}</div><div class="cb"><h3>${it.n}</h3><p>${it.d}</p><span class="lab">${GN[it.g][0]}</span></div></a>`;
+const MORE={'offices':1,'industrial-assets':3,'staff-accommodation':2,'schools':1};
+const gal=it=>MORE[it.c]?`<section class="gal"><div class="g3">${Array.from({length:MORE[it.c]},(_,i)=>`<div class="ph"><img src="dpn-images/dpn_${it.c}-${i+2}.jpg?v=1" alt="${it.n}, Dubai" loading="lazy">${AIT(it.c)}${BD}</div>`).join('')}</div></section>`:'';
 const chips=(base,list,cur)=>`<div class="chips" role="navigation" aria-label="Filter">${list.map(x=>`<a href="#/${base}/${x==='All'?'':x}" class="${(cur||'All')===x?'on':''}">${x}</a>`).join('')}</div>`;
 const head=(lab,h,p)=>`<section><div class="lab">${lab}</div><h1 style="font-size:clamp(38px,5.2vw,66px)">${h}</h1>${p?`<p class="sub">${p}</p>`:''}</section>`;
 const opts=(a,sel)=>a.map(x=>{const v=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:x;return `<option value="${v}"${v===sel?' selected':''}>${t}</option>`}).join('');
@@ -334,7 +343,7 @@ function route(){
   const g=GN[a];title=`${g[0]} Property in Dubai | Dubai Property Nest`;html=head(g[0],g[0]+' property in Dubai',g[2])+`<section style="padding-top:0"><div class="grid">${ITEMS.filter(x=>x.g===a).map(itCard).join('')}</div></section>`+funnel('Buy');
  }else if(a==='t'&&ITEMS.find(x=>x.s===b)){
   const it=ITEMS.find(x=>x.s===b);title=`${it.n} in Dubai | Dubai Property Nest`;desc=`${it.n} in Dubai. ${it.d}`;
-  html=`<figure class="photo">${img({s:it.c},it.n+', Dubai')}</figure>`+head(GN[it.g][0],it.n,it.d+' New listings are being added, so tell us what you need and we will send matching options.')+funnel(it.g==='land'?'Buy land':'Buy');
+  html=`<figure class="photo">${img({s:it.c},it.n+', Dubai')}</figure>`+head(GN[it.g][0],it.n,it.d+' New listings are being added, so tell us what you need and we will send matching options.')+gal(it)+funnel(it.g==='land'?'Buy land':'Buy');
  }else if(a==='about'){
   title='About | Dubai Property Nest';html=head('About','Homes, land and beyond','Dubai Property Nest helps buyers, owners and investors across Dubai.')+`<section style="padding-top:0"><div class="fact" style="max-width:36em">[ABOUT TEXT TO BE WRITTEN WITH THE OWNER]</div></section>`+steps()+funnel();
  }else{location.hash='#/';return}
