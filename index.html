@@ -134,7 +134,7 @@ body{overflow-x:hidden}</style></head><body>
 <main id="top">
 <div id="home-hero"><figure class="photo"><img src="dpn-images/dpn_palm-jumeirah.jpg?v=3" alt="Luxury villas on Palm Jumeirah, Dubai"></figure>
 <div class="intro">
-<div class="bar"></div></div>
+<div class="bar"></div></div></div>
 <div id="v"></div>
 <div class="note" id="enquire">
 <p>Tell us what you are looking for.<small>Write to agent@dubaipropertynest.com and we will reply with clear options.</small></p>
@@ -232,8 +232,8 @@ const funnel=(i)=>`<section id="start"><div class="lab">Not sure where to start?
 const steps=()=>`<section><div class="lab">How it works</div><h2>Three calm steps</h2><div class="cols">${[['Tell us what you need','Area, home type and budget. Short and simple.'],['We send clear options','Honest facts, no pressure and no jargon.'],['Visit, decide, move forward','You choose the pace. We stay beside you.']].map((s,i)=>`<div class="item"><div class="bd">${i+1}</div><h3>${s[0]}</h3><div class="fact">${s[1]}</div></div>`).join('')}</div></section>`;
 const typesBlock=()=>`<section><div class="lab">Property types</div><h2>Find the home that fits</h2><div class="cols">${TY.map(t=>`<div class="item"><h3>${t[0]}</h3><div class="fact g">${t[1]}<br><a href="#/${t[0]==='Land'?'land':'properties/'+t[0]}">Browse ${t[0].toLowerCase()}</a></div></div>`).join('')}</div></section>`;
 function route(){
- const h=location.hash; if(h&&!h.startsWith('#/'))return;
- const [a,b,c]=h.slice(2).split('/').map(decodeURIComponent);
+ const h=location.hash,rt=h.startsWith('#/'); if(h&&!rt&&$('#v').innerHTML)return;
+ const [a,b,c]=(rt?h.slice(2):'').split('/').map(decodeURIComponent);
  let html='',title='Dubai Property Nest: Homes, Land and Beyond',desc='Dubai Property Nest helps you find apartments, townhouses, villas and land across Dubai communities, with clear facts and one simple next step.';
  $('#home-hero').style.display=a?'none':'';
  if(!a){
@@ -260,7 +260,7 @@ function route(){
  document.querySelectorAll('nav a[data-r]').forEach(n=>n.toggleAttribute('aria-current',n.dataset.r===a||(a==='c'&&n.dataset.r==='communities')));
  const cg=a==='properties'?'residential':a==='t'?(ITEMS.find(x=>x.s===b)||{}).g:a==='c'?'communities':a;
  document.querySelectorAll('.dd').forEach(d=>d.classList.toggle('cur',d.dataset.g===cg));closeDD();
- window.scrollTo(0,0);
+ window.scrollTo(0,0);if(h==="#enquire"){const e=document.getElementById("enquire");if(e)e.scrollIntoView()}
 }
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const d=Object.fromEntries(new FormData(f));
  if(f.dataset.f==='search'){location.hash=d.c?`#/c/${d.c}/${d.t||''}`:(d.t==='Land'?'#/land':`#/properties/${d.t||''}`).replace(/\/$/,'');}
@@ -268,7 +268,7 @@ document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');
 const setNav=o=>{document.body.classList.toggle('nav-open',o);document.querySelector('.menu-btn').setAttribute('aria-expanded',o)};
 document.addEventListener('click',e=>{const b=e.target.closest('.ddb');if(b){const d=b.parentNode,o=!d.classList.contains('open');closeDD();d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);return}
 if(e.target.closest('.menu-btn')){setNav(true);return}
-if(e.target.closest('.menu-x,.scrim,nav a')){setNav(false);closeDD();return}
+if(e.target.closest('.menu-x,.scrim,nav a')){setNav(false);closeDD();if(e.target.closest('a.cta')){e.preventDefault();history.replaceState(null,'','#enquire');setTimeout(()=>document.getElementById('enquire').scrollIntoView({behavior:'smooth'}),60)}return}
 if(!e.target.closest('.dd'))closeDD()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){setNav(false);closeDD()}});
 matchMedia('(min-width:821px)').addEventListener('change',()=>setNav(false));
