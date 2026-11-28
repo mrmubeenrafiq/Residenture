@@ -126,6 +126,7 @@ select:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}
 @media(min-width:640px){.chips{display:flex;flex-wrap:wrap}.chips a{padding:14px 22px}}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:22px 32px;max-width:62em}
 @media(prefers-reduced-motion:reduce){.ph svg{transition:none}html{scroll-behavior:auto}}
+.ph,.photo{position:relative}.ai{position:absolute;right:10px;bottom:10px;font:600 10px/1 Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(34,55,119,.85);padding:6px 9px;border-radius:2px}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;object-position:center 60%}
 @media(max-width:820px){.photo img{aspect-ratio:4/3}}
@@ -163,7 +164,7 @@ body{overflow-x:hidden}</style></head><body>
 <div class="scrim"></div>
 
 <main id="top">
-<div id="home-hero"><div class="vhero" role="img" aria-label="Luxury Dubai homes and skyline"><video class="vvid" src="dpn-video/hero.mp4?v=2" poster="dpn-video/poster.jpg?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><img src="dpn-images/dpn_palm-jumeirah.jpg?v=3" alt="" style="animation-delay:0s"><img src="dpn-images/dpn_downtown-dubai.jpg?v=3" alt="" style="animation-delay:6s" loading="lazy"><img src="dpn-images/dpn_dubai-marina.jpg?v=3" alt="" style="animation-delay:12s" loading="lazy"><img src="dpn-images/dpn_dubai-hills-estate.jpg?v=3" alt="" style="animation-delay:18s" loading="lazy"><img src="dpn-images/dpn_business-bay.jpg?v=3" alt="" style="animation-delay:24s" loading="lazy"><img src="dpn-images/dpn_arabian-ranches.jpg?v=3" alt="" style="animation-delay:30s" loading="lazy"><img src="dpn-images/dpn_dubai-canal-business-bay.jpg?v=3" alt="" style="animation-delay:36s" loading="lazy"><img src="dpn-images/dpn_jumeirah-village-circle.jpg?v=3" alt="" style="animation-delay:42s" loading="lazy"><div class="vcap"><span class="vbar"></span>Homes, Land and Beyond</div></div></div>
+<div id="home-hero"><div class="vhero" role="img" aria-label="Luxury Dubai homes and skyline"><video class="vvid" src="dpn-video/hero.mp4?v=3" poster="dpn-video/poster.jpg?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><img src="dpn-images/dpn_palm-jumeirah.jpg?v=3" alt="" style="animation-delay:0s"><img src="dpn-images/dpn_downtown-dubai.jpg?v=3" alt="" style="animation-delay:6s" loading="lazy"><img src="dpn-images/dpn_dubai-marina.jpg?v=3" alt="" style="animation-delay:12s" loading="lazy"><img src="dpn-images/dpn_dubai-hills-estate.jpg?v=3" alt="" style="animation-delay:18s" loading="lazy"><img src="dpn-images/dpn_business-bay.jpg?v=3" alt="" style="animation-delay:24s" loading="lazy"><img src="dpn-images/dpn_arabian-ranches.jpg?v=3" alt="" style="animation-delay:30s" loading="lazy"><img src="dpn-images/dpn_dubai-canal-business-bay.jpg?v=3" alt="" style="animation-delay:36s" loading="lazy"><img src="dpn-images/dpn_jumeirah-village-circle.jpg?v=3" alt="" style="animation-delay:42s" loading="lazy"><div class="vcap"><span class="vbar"></span>Homes, Land and Beyond</div></div></div>
 <div id="v"></div>
 <div class="note" id="enquire">
 <p>Tell us what you are looking for.<small>Write to agent@dubaipropertynest.com and we will reply with clear options.</small></p>
@@ -229,17 +230,18 @@ function scene(k,id){
  o+=`<svg x="560" y="458" width="224" height="27" viewBox="0 22.5 544.5 66" opacity=".6" style="--l1:#fff;--l2:#fff;--vein:#223777;--wm:#fff;--rl:#fff"><use href="#dpn-icon"/></svg></svg>`;
  return o;
 }
-const PIC={'business-bay':1,'dubai-marina':1,'downtown-dubai':1,'palm-jumeirah':1,'arabian-ranches':1,'dubai-hills-estate':1,'jumeirah-village-circle':1};
-const card=c=>`<a class="card" href="#/c/${c.s}"><div class="ph">${PIC[c.s]?`<img src="dpn-images/dpn_${c.s}.jpg?v=3" alt="${c.n}, Dubai" loading="lazy">`:scene(c.k,c.s)}</div><div class="cb"><h3>${c.n}</h3><p>${c.d}</p><span class="lab">${c.t.join(' · ')}</span></div></a>`;
-const img=(c,alt)=>!PIC[c.s]&&by(c.s)?scene(by(c.s).k,c.s):`<img src="dpn-images/dpn_${c.s}.jpg?v=3" alt="${alt}" loading="lazy">`;
+const PIC={'business-bay':1,'dubai-marina':1,'downtown-dubai':1,'palm-jumeirah':1,'arabian-ranches':1,'dubai-hills-estate':1,'jumeirah-village-circle':1,'penthouses':1,'mansions':1};
+const AI={'business-bay':1,'penthouses':1,'mansions':1},AIT=s=>AI[s]?'<span class="ai">Illustration</span>':'';
+const card=c=>`<a class="card" href="#/c/${c.s}"><div class="ph">${PIC[c.s]?`<img src="dpn-images/dpn_${c.s}.jpg?v=4" alt="${c.n}, Dubai" loading="lazy">${AIT(c.s)}`:scene(c.k,c.s)}</div><div class="cb"><h3>${c.n}</h3><p>${c.d}</p><span class="lab">${c.t.join(' · ')}</span></div></a>`;
+const img=(c,alt)=>!PIC[c.s]&&by(c.s)?scene(by(c.s).k,c.s):`<img src="dpn-images/dpn_${c.s}.jpg?v=4" alt="${alt}" loading="lazy">${AIT(c.s)}`;
 const lst=(c,t,i)=>`<article class="lst"><div class="ph">${img(c,t+' in '+c.n+', Dubai')}</div><div class="lb"><span class="lab">${t} · ${c.n}</span><h3>${t} in ${c.n}</h3><div class="fact g">${c.d}<br>Price, size and availability on request.</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Ask about ${t.toLowerCase()} in ${c.n} &rarr;</a></p></div></article>`;
 const plot=(n,i)=>{const c=C.find(x=>x.s===['dubai-hills-estate','arabian-ranches','jumeirah-village-circle'][i%3])||C[0];return `<article class="lst"><div class="ph">${img(c,'Land near '+c.n+', Dubai')}</div><div class="lb"><span class="lab">Land · ${c.n}</span><h3>Plots near ${c.n}</h3><div class="fact g">Freehold plots for owners and investors who prefer to build.<br>Size, price and permitted use on request.</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Ask about land near ${c.n} &rarr;</a></p></div></article>`};
 const ITEMS=[
 {n:'Apartments',h:'#/properties/Apartments',g:'residential',c:'dubai-marina',d:'From city towers to waterfront homes.'},
 {n:'Townhouses',h:'#/properties/Townhouses',g:'residential',c:'arabian-ranches',d:'Space for family life in quiet communities.'},
 {n:'Villas',h:'#/properties/Villas',g:'residential',c:'palm-jumeirah',d:'Private homes with room to breathe.'},
-{n:'Penthouses',s:'penthouses',g:'residential',c:'downtown-dubai',d:'Top-floor homes with wide views and generous space.'},
-{n:'Mansions',s:'mansions',g:'residential',c:'dubai-hills-estate',d:'Large private estates for those who value space and privacy.'},
+{n:'Penthouses',s:'penthouses',g:'residential',c:'penthouses',d:'Top-floor homes with wide views and generous space.'},
+{n:'Mansions',s:'mansions',g:'residential',c:'mansions',d:'Large private estates for those who value space and privacy.'},
 {n:'Residential Buildings',s:'residential-buildings',g:'residential',c:'jumeirah-village-circle',d:'Entire residential buildings for investors and developers.'},
 {n:'Offices',s:'offices',g:'commercial',c:'business-bay',d:'Workspaces for companies of every size.'},
 {n:'Industrial Assets',s:'industrial-assets',g:'commercial',c:'dubai-canal-business-bay',d:'Factories and warehouses for production, storage and logistics.'},
@@ -307,14 +309,14 @@ function route(){
  let html='',title='Dubai Property Nest: Homes, Land and Beyond',desc='Dubai Property Nest helps you find apartments, townhouses, villas and land across Dubai communities, with clear facts and one simple next step.';
  $('#home-hero').style.display=a?'none':'';
  if(!a){
-  html=search()+`<section><div class="lab">Search by community</div><h2>Start with the area you love</h2><div class="grid">${C.slice(0,6).map(card).join('')}</div><p style="margin:32px 0 0"><a class="lnk" href="#/communities">View all communities &rarr;</a></p></section>`+typesBlock()+`<section><div class="lab">Featured</div><h2>Homes we like right now</h2><div class="grid">${[0,3,4].map((x,i)=>lst(C[x],C[x].t[0],i)).join('')}</div></section>`+steps()+funnel();
+  html=search()+`<section><div class="lab">Search by community</div><h2>Start with the area you love</h2><div class="grid">${C.slice(0,6).map(card).join('')}</div><p style="margin:32px 0 0"><a class="lnk" href="#/communities">View all communities &rarr;</a></p></section>`+typesBlock()+`<section><div class="lab">Featured</div><h2>Homes we like right now</h2><div class="grid">${[C[6],{s:'dubai-canal-business-bay',n:'Business Bay Canal',d:'Canal-side apartments with water and skyline views.',t:['Apartments']}].map((x,i)=>lst(x,x.t[0],i)).join('')}</div></section>`+steps()+funnel();
  }else if(a==='offplan'){
   const d=b?b[0].toUpperCase()+b.slice(1):'';title=(d?d+' off-plan':'Off-plan')+' | Dubai Property Nest';html=head('Off-plan',d?d+' projects':'Off-plan developers','Under-construction homes and payment-plan projects from major Dubai developers.')+`<section style="padding-top:0"><div class="chips"><a href="#/offplan" class="${d?'':'on'}">All</a>${DEV.map(x=>`<a href="#/offplan/${x.toLowerCase()}" class="${x===d?'on':''}">${x}</a>`).join('')}</div>${d&&HOT[d]?`<div class="lab" style="margin:6px 0 0">Top projects</div><div class="dl">${HOT[d].map(x=>`<div class="dr"><b>${x}</b></div>`).join('')}</div><div class="lab" style="margin:26px 0 0">Newly launched</div>`:''}<div class="lg">${(d?LAUNCH.filter(x=>x.d===d):LAUNCH).map(lrow).join('')||'<div class="fact g">No new launches listed for this developer yet. <a href="#enquire">Ask us</a></div>'}</div></section>`+funnel('Buy');
  }else if(a==='communities'){
   title='Dubai Communities | Dubai Property Nest';html=head('Communities','Dubai communities','Choose an area to see the homes we can help you find. More communities are added regularly.')+`<section style="padding-top:2vw"><div class="grid">${C.map(card).join('')}</div></section>`+funnel();
  }else if(a==='c'&&by(b)){
   const x=by(b),t=c||'';title=`${t||'Properties'} in ${x.n} | Dubai Property Nest`;desc=`${t||'Properties'} in ${x.n}, Dubai. ${x.d}`;
-  html=`<figure class="photo">${scene(x.k,x.s)}</figure>`+head('Community',`${t||'Properties'} in ${x.n}`,x.d)+`<section style="padding-top:0">${chips('c/'+x.s,['All',...x.t],t)}<div class="grid">${[1,2,3].map(i=>lst(x,t||x.t[0],i)).join('')}</div></section><section><div class="lab">About ${x.n}</div><div class="fact" style="max-width:36em">[COMMUNITY GUIDE: lifestyle, transport, schools and what residents enjoy. To be written with the owner]</div></section>`+funnel('Buy');
+  html=`<figure class="photo">${scene(x.k,x.s)}</figure>`+head('Community',`${t||'Properties'} in ${x.n}`,x.d)+`<section style="padding-top:0">${chips('c/'+x.s,['All',...x.t],t)}<div class="grid">${lst(x,t||x.t[0],1)}</div></section><section><div class="lab">About ${x.n}</div><div class="fact" style="max-width:36em">[COMMUNITY GUIDE: lifestyle, transport, schools and what residents enjoy. To be written with the owner]</div></section>`+funnel('Buy');
  }else if(a==='properties'){
   title='Residential Properties in Dubai | Dubai Property Nest';const t=b||'';const X=ITEMS.find(i=>i.n===t&&(t==='Penthouses'||t==='Mansions'));const L=X?[]:C.filter(x=>!t||x.t.includes(t));
   const body=X?`<figure class="photo">${img({s:X.c},X.n+', Dubai')}</figure><p class="sub" style="margin:24px 0 0">${X.d} New listings are being added, so tell us what you need and we will send matching options.</p>`:`<div class="grid">${L.slice(0,6).map((x,i)=>lst(x,t||x.t[0],i)).join('')}</div>`;
