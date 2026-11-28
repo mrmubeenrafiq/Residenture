@@ -88,7 +88,7 @@ body{overflow-x:hidden}</style></head><body>
 </header>
 
 <main id="top">
-<div id="home-hero"><figure class="photo"><img src="dpn-images/dpn_palm-jumeirah.jpg" alt="Luxury villas on Palm Jumeirah, Dubai"></figure>
+<div id="home-hero"><figure class="photo"><img src="dpn-images/dpn_palm-jumeirah.jpg?v=3" alt="Luxury villas on Palm Jumeirah, Dubai"></figure>
 <div class="intro">
 <div class="bar"></div></div>
 <div id="v"></div>
@@ -143,7 +143,7 @@ function scene(k,id){
  return o;
 }
 const PIC={'business-bay':1,'dubai-marina':1,'downtown-dubai':1,'palm-jumeirah':1,'arabian-ranches':1,'dubai-hills-estate':1,'jumeirah-village-circle':1};
-const card=c=>`<a class="card" href="#/c/${c.s}"><div class="ph">${PIC[c.s]?`<img src="dpn-images/dpn_${c.s}.jpg" alt="${c.n}, Dubai" loading="lazy">`:scene(c.k,c.s)}</div><div class="cb"><h3>${c.n}</h3><p>${c.d}</p><span class="lab">${c.t.join(' · ')}</span></div></a>`;
+const card=c=>`<a class="card" href="#/c/${c.s}"><div class="ph">${PIC[c.s]?`<img src="dpn-images/dpn_${c.s}.jpg?v=3" alt="${c.n}, Dubai" loading="lazy">`:scene(c.k,c.s)}</div><div class="cb"><h3>${c.n}</h3><p>${c.d}</p><span class="lab">${c.t.join(' · ')}</span></div></a>`;
 const lst=(c,t,i)=>`<article class="lst"><div class="ph">${scene(c.k,c.s+t+i)}</div><div class="lb"><span class="lab">${t} · ${c.n}</span><h3>[PROPERTY TITLE]</h3><div class="fact g"><span class="price">AED [PRICE]</span><br>[BEDROOMS] bedrooms &nbsp;·&nbsp; [SIZE] sq ft<br>[STATUS]</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Enquire about this home &rarr;</a></p></div></article>`;
 const plot=(c,i)=>`<article class="lst"><div class="ph">${scene('land','plot'+i)}</div><div class="lb"><span class="lab">Land · [COMMUNITY]</span><h3>[PLOT TITLE]</h3><div class="fact g"><span class="price">AED [PRICE]</span><br>[AREA] sq ft<br>[PERMITTED USE]</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Enquire about this plot &rarr;</a></p></div></article>`;
 const chips=(base,list,cur)=>`<div class="chips" role="navigation" aria-label="Filter">${list.map(x=>`<a href="#/${base}/${x==='All'?'':x}" class="${(cur||'All')===x?'on':''}">${x}</a>`).join('')}</div>`;
