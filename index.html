@@ -306,8 +306,9 @@ function route(){
   const x=by(b),t=c||'';title=`${t||'Properties'} in ${x.n} | Dubai Property Nest`;desc=`${t||'Properties'} in ${x.n}, Dubai. ${x.d}`;
   html=`<figure class="photo">${scene(x.k,x.s)}</figure>`+head('Community',`${t||'Properties'} in ${x.n}`,x.d)+`<section style="padding-top:0">${chips('c/'+x.s,['All',...x.t],t)}<div class="grid">${[1,2,3].map(i=>lst(x,t||x.t[0],i)).join('')}</div></section><section><div class="lab">About ${x.n}</div><div class="fact" style="max-width:36em">[COMMUNITY GUIDE: lifestyle, transport, schools and what residents enjoy. To be written with the owner]</div></section>`+funnel('Buy');
  }else if(a==='properties'){
-  title='Properties in Dubai | Dubai Property Nest';const t=b||'';const L=C.filter(x=>!t||x.t.includes(t));
-  html=head('Properties','Properties in Dubai','Apartments, townhouses and villas across our communities.')+`<section style="padding-top:0">${chips('properties',['All','Apartments','Townhouses','Villas'],t)}<div class="grid">${L.slice(0,6).map((x,i)=>lst(x,t||x.t[0],i)).join('')}</div></section>`+funnel();
+  title='Residential Properties in Dubai | Dubai Property Nest';const t=b||'';const X=ITEMS.find(i=>i.n===t&&(t==='Penthouses'||t==='Mansions'));const L=X?[]:C.filter(x=>!t||x.t.includes(t));
+  const body=X?`<figure class="photo">${img({s:X.c},X.n+', Dubai')}</figure><p class="sub" style="margin:24px 0 0">${X.d} New listings are being added, so tell us what you need and we will send matching options.</p>`:`<div class="grid">${L.slice(0,6).map((x,i)=>lst(x,t||x.t[0],i)).join('')}</div>`;
+  html=head('Residential','Residential properties in Dubai','Apartments, townhouses, villas, penthouses and mansions across our communities.')+`<section style="padding-top:0">${chips('properties',['All','Apartments','Townhouses','Villas','Penthouses','Mansions'],t)}${body}</section>`+funnel();
  }else if(a==='land'){
   title='Land for Sale in Dubai | Dubai Property Nest';html=head('Land','Land in Dubai','Plots for owners and investors who prefer to build. We share the facts that matter before anything else.')+`<section style="padding-top:0"><div class="grid">${[1,2,3].map(plot).join('')}</div></section>`+funnel('Buy land');
  }else if(a==='residential'||a==='commercial'){
