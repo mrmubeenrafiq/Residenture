@@ -80,8 +80,8 @@ h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;color:var(--na
 header{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;padding:16px 4vw 12px;gap:6px}
 header>a{flex:1;min-width:0}
 header .lg{width:100%;height:auto}
-.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:6px;width:40px;height:40px;padding:0 8px;background:none;border:1px solid var(--gold);border-radius:2px;cursor:pointer;flex:none}
-.menu-btn i{display:block;height:2px;background:var(--navy)}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:7px;width:36px;height:36px;padding:0 6px;background:none;border:1.5px solid var(--navy);border-radius:2px;cursor:pointer;flex:none}
+.menu-btn i{display:block;height:4px;background:var(--green)}.menu-btn i+i{background:var(--gold)}
 nav{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(82vw,330px);background:#fff;flex-direction:column;align-items:flex-start;justify-content:flex-start;flex-wrap:nowrap;gap:4px;padding:92px 30px 30px;transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s;z-index:60;box-shadow:-14px 0 34px rgba(0,0,0,.16)}
 nav a{font-size:15px;padding:14px 0;width:100%}
 nav a.cta{width:auto;margin:20px 0 0;padding:14px 26px}
@@ -161,10 +161,10 @@ img,svg{max-width:100%}
 header{position:relative;padding:14px 4vw 12px}
 header>a{display:flex;flex-direction:column;align-items:center;flex:1}
 header>a>.lg{display:none}
-.lgm{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.lgm{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding-bottom:29px}
 .lgi{width:87px;height:auto}
 .lgw{width:min(86%,330px);height:auto}
-.menu-btn{position:absolute;right:4vw;top:14px}
+.menu-btn{position:absolute;right:calc((100% - min(79.12%,330px))/2 + min(79.12%,330px)*.0106);bottom:10px}
 .ddp.wide{border-left:0}
 .ddp.wide a:not(.all){position:relative;padding-left:14px}
 .ddp.wide a:not(.all)::before{content:'';position:absolute;left:0;top:50%;width:3px;height:14px;margin-top:-7px;background:var(--gold)}
@@ -189,7 +189,7 @@ section{padding-top:90px;padding-bottom:30px}
 
 <header>
 <a href="#/" aria-label="Dubai Property Nest home"><svg class="lg" viewBox="0 22.5 544.5 99.4" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff;--wm:#223777;--rl:#D4A017;--tg:#966D00" role="img" aria-label="Dubai Property Nest, Homes, Land and Beyond"><use href="#dpn-icon"/><use href="#dpn-tag" class="tagu"/></svg><span class="lgm"><svg class="lgi" viewBox="8 30 87 58" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff;--wm:#223777;--rl:#D4A017;--tg:#966D00" aria-hidden="true"><use href="#dpn-icon"/></svg><svg class="lgw" viewBox="112 32 425 82" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff;--wm:#223777;--rl:#D4A017;--tg:#966D00" role="img" aria-label="Dubai Property Nest, Homes, Land and Beyond"><use href="#dpn-icon"/><use href="#dpn-tag" class="tagu"/></svg></span></a>
-<button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+<button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
 <nav id="nav" aria-label="Main"></nav>
 </header>
 <div class="scrim"></div>
