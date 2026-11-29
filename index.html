@@ -5,7 +5,7 @@
 <title>Dubai Property Nest: Homes, Land and Beyond</title>
 <meta name="description" content="Dubai Property Nest helps you find apartments, townhouses, villas and land across Dubai communities, with clear facts and one simple next step.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,500;1,600;1,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Dubai Property Nest","url":"https://dubaipropertynest.com","areaServed":"Dubai, United Arab Emirates","slogan":"Homes, Land and Beyond"}</script>
 <style>
 :root{--navy:#223777;--gold:#D4A017;--green:#168F4A;--ivory:#F5F1E8;--cream:#FFFDF5;--text:#1A1A1A;--gray:#4A4A4A}
@@ -14,16 +14,17 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--ivory);color:var(--text);font-family:Montserrat,Arial,Helvetica,sans-serif;font-weight:500;font-size:16px;line-height:1.6}
 a{color:inherit;text-decoration:none}
 .lg{display:block}
-header{background:#fff;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 6vw 14px}
-header .lg{height:120px;width:auto;max-width:100%}
-.tagu{stroke:none}.tgt{font:italic 600 17px "Cormorant Garamond",Georgia,serif;letter-spacing:1px;fill:var(--tg);stroke:none;text-rendering:geometricPrecision}
-nav{display:flex;gap:6px 44px;flex-wrap:wrap;justify-content:center;align-items:center}
+header{background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 6vw 12px}header>a{flex:none}
+header .lg{height:100px;width:auto;max-width:100%}
+.tagu{stroke:none}.tgt{font:italic 700 18px "Cormorant Garamond",Georgia,serif;letter-spacing:.9px;fill:var(--tg);stroke:none;text-rendering:geometricPrecision}
+nav{display:flex;gap:6px clamp(22px,2.4vw,40px);flex-wrap:wrap;justify-content:flex-end;align-self:stretch;align-items:center}
+@media(min-width:1320px){header{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:16px 6vw 14px}header .lg{height:min(100px,5.9vw)}nav{flex-wrap:nowrap;align-self:auto;gap:6px clamp(22px,2vw,40px)}}
 nav a{font-size:13.5px;letter-spacing:.035em;text-transform:none;font-weight:500;color:var(--navy);padding:9px 2px;transition:color .2s,background .2s}
 nav a:hover{color:var(--gold)}
 nav a.cta{border:1px solid var(--gold);padding:10px 24px;border-radius:2px;margin-left:8px}
 nav a.cta:hover{background:var(--cream);color:var(--navy)}
 .lab{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--gray)}
-h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;color:var(--navy);font-size:clamp(39px,5.9vw,78px);line-height:1.02;margin:14px 0 22px;letter-spacing:-.01em}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;color:var(--navy);font-size:clamp(36px,5.5vw,72px);line-height:1.02;margin:14px 0 22px;letter-spacing:-.01em}
 .sub{color:var(--gray);max-width:30em;margin:0 0 34px}
 .btn{display:inline-block;background:var(--navy);color:#fff;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;padding:16px 30px;border-radius:2px;border-bottom:2px solid var(--gold)}
 .photo{margin:0;background:#fff}
@@ -31,9 +32,9 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;color:var(--na
 .photo figcaption{font-size:11px;color:var(--gray);padding:8px 6vw;background:var(--ivory)}
 .intro{padding:7vw 6vw 1vw;max-width:62em}
 .bar{width:48px;height:2px;background:var(--gold);margin:0 0 24px}
-.lnk{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.lnk{font-size:14.5px;letter-spacing:.015em;text-transform:none;font-weight:500;color:var(--navy);line-height:1.6}.lnk:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
 section{padding:6vw 6vw 2vw}
-h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;color:var(--navy);font-size:clamp(28px,3.7vw,44px);line-height:1.1;margin:10px 0 36px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;color:var(--navy);font-size:clamp(26px,3.4vw,41px);line-height:1.1;margin:10px 0 36px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:40px 4vw}
 .bd{width:36px;height:36px;aspect-ratio:1/1;border-radius:50%;background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
 .item h3{margin:0 0 10px;color:var(--navy);font-weight:700;font-size:18px}
@@ -117,7 +118,7 @@ select:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}
 .card:hover .ph svg{transform:scale(1.03)}
 .ph svg{transition:transform .5s}
 .cb,.lb{padding:20px 22px 24px}
-.card h3,.lst h3{margin:6px 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:28px;line-height:1.1;color:var(--navy)}
+h1.as2{font-size:clamp(26px,3.4vw,41px);line-height:1.1;margin:10px 0 36px;letter-spacing:0}.card h2.as3,.lst h2.as3,.card h3,.lst h3{margin:6px 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:28px;line-height:1.1;color:var(--navy)}
 .card p{margin:0 0 12px;color:var(--gray);font-size:14px}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 36px}
 .chips a{display:block;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--navy);background:#fff;border:1px solid #d9d2c0;border-radius:2px;padding:14px 8px}
@@ -169,7 +170,7 @@ section{padding-top:90px;padding-bottom:30px}
 </defs></svg>
 
 <header>
-<a href="#/" aria-label="Dubai Property Nest home"><svg class="lg" viewBox="0 22.5 544.5 99.4" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff;--wm:#223777;--rl:#D4A017;--tg:#D4A017" role="img" aria-label="Dubai Property Nest, Homes, Land and Beyond"><use href="#dpn-icon"/><use href="#dpn-tag" class="tagu"/></svg><span class="lgm"><svg class="lgi" viewBox="8 30 87 58" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff;--wm:#223777;--rl:#D4A017;--tg:#D4A017" aria-hidden="true"><use href="#dpn-icon"/></svg><svg class="lgw" viewBox="112 32 425 82" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff;--wm:#223777;--rl:#D4A017;--tg:#D4A017" role="img" aria-label="Dubai Property Nest, Homes, Land and Beyond"><use href="#dpn-icon"/><use href="#dpn-tag" class="tagu"/></svg></span></a>
+<a href="#/" aria-label="Dubai Property Nest home"><svg class="lg" viewBox="0 22.5 544.5 99.4" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff;--wm:#223777;--rl:#D4A017;--tg:#966D00" role="img" aria-label="Dubai Property Nest, Homes, Land and Beyond"><use href="#dpn-icon"/><use href="#dpn-tag" class="tagu"/></svg><span class="lgm"><svg class="lgi" viewBox="8 30 87 58" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff;--wm:#223777;--rl:#D4A017;--tg:#966D00" aria-hidden="true"><use href="#dpn-icon"/></svg><svg class="lgw" viewBox="112 32 425 82" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff;--wm:#223777;--rl:#D4A017;--tg:#966D00" role="img" aria-label="Dubai Property Nest, Homes, Land and Beyond"><use href="#dpn-icon"/><use href="#dpn-tag" class="tagu"/></svg></span></a>
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
 <nav id="nav" aria-label="Main"></nav>
 </header>
@@ -273,7 +274,7 @@ const itCard=it=>`<a class="card" href="${hr(it)}"><div class="ph">${img({s:it.c
 const MORE={'offices':1,'industrial-assets':3,'staff-accommodation':2,'schools':1};
 const gal=it=>MORE[it.c]?`<section class="gal"><div class="g3">${Array.from({length:MORE[it.c]},(_,i)=>`<div class="ph"><img src="dpn-images/dpn_${it.c}-${i+2}.jpg?v=1" alt="${it.n}, Dubai" loading="lazy">${AIT(it.c)}${BD}</div>`).join('')}</div></section>`:'';
 const chips=(base,list,cur)=>`<div class="chips" role="navigation" aria-label="Filter">${list.map(x=>`<a href="#/${base}/${x==='All'?'':x}" class="${(cur||'All')===x?'on':''}">${x}</a>`).join('')}</div>`;
-const head=(lab,h,p)=>`<section><div class="lab">${lab}</div><h1 style="font-size:clamp(35px,4.8vw,61px)">${h}</h1>${p?`<p class="sub">${p}</p>`:''}</section>`;
+const head=(lab,h,p)=>`<section><div class="lab">${lab}</div><h1 style="font-size:clamp(32px,4.45vw,57px)">${h}</h1>${p?`<p class="sub">${p}</p>`:''}</section>`;
 const opts=(a,sel)=>a.map(x=>{const v=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:x;return `<option value="${v}"${v===sel?' selected':''}>${t}</option>`}).join('');
 const DEV=['Emaar','Damac','Nakheel','Azizi','Sobha','Danube','Binghatti'];
 /* NEWLY LAUNCHED snapshot (Nov 2026). Monthly refresh: edit only this array. d=developer, n=project, l=area, t=type, m=launch month. No prices on purpose. */
@@ -317,6 +318,8 @@ return `<div class="stw"><div class="stabs" role="tablist" aria-label="Find a pr
 <div class="spn" id="pt" hidden>${[['residential','Residential'],['commercial','Commercial'],['land','Land']].map(([g,l])=>`<div class="pg"><div class="lab">${l}</div><div class="pl">${ITEMS.filter(x=>x.g===g).map(x=>lk(hr(x),x.n)).join('')}</div></div>`).join('')}</div>
 <div class="spn" id="po" hidden><div class="lab">Developers</div><div class="dl">${DEV.map(d=>`<a class="dr" href="#/offplan/${d.toLowerCase()}"><b>${d}</b><span>${(HOT[d]||[]).join('  |  ')}</span></a>`).join('')}</div><div class="lh"><div class="lab">Newly launched</div><span>Updated ${LAUNCH_ASOF}</span></div><div class="lg">${LAUNCH.map(lrow).join('')}</div><div class="nb">Want details on any launch?<a href="#enquire">Enquire</a><a href="#/offplan">See all</a></div></div>
 </div>`};
+/* Heading outline: one H1 per page, no skipped levels. Promoted or demoted tags keep their look through the .as2/.as3 classes. */
+const fixH=r=>{const hs=[...r.querySelectorAll('h1,h2,h3,h4')],st=[],pr=hs.length&&!hs.some(h=>h.tagName==='H1');if(pr)st.push([0,1]);hs.forEach((h,i)=>{const n=+h.tagName[1];let m;if(pr&&i===0)m=1;else{while(st.length&&st[st.length-1][0]>=n)st.pop();m=st.length?st[st.length-1][1]+1:n;st.push([n,m])}if(m!==n){const e=document.createElement('h'+m);[...h.attributes].forEach(a=>e.setAttribute(a.name,a.value));e.classList.add('as'+n);e.innerHTML=h.innerHTML;h.replaceWith(e)}})};
 const funnel=(i)=>{i=(!i||i==='Buy')&&MODE==='Rent'?'Rent':i;return `<section id="start"><div class="lab">Not sure where to start?</div><h2>Tell us what you need</h2><form class="f" data-f="lead"><div><label class="lab">I want to</label><select name="i">${opts(['Buy','Rent','Sell','Invest','Buy land'],i)}</select></div><div><label class="lab">Community</label><input name="c" placeholder="For example Business Bay"></div><div><label class="lab">Budget (AED)</label><input name="b" placeholder="Your range"></div><div><label class="lab">Your email</label><input name="e" type="email" placeholder="you@email.com" required></div><div style="align-self:end"><button class="btn" style="border:0;cursor:pointer;font-family:inherit">Send request</button></div></form><p class="sub" style="margin:16px 0 0;font-size:13px">This opens your email app, addressed to ${E}.</p></section>`};
 const steps=()=>`<section><div class="lab">How it works</div><h2>Three calm steps</h2><div class="cols">${[['Tell us what you need','Area, home type and budget. Short and simple.'],['We send clear options','Honest facts, no pressure and no jargon.'],['Visit, decide, move forward','You choose the pace. We stay beside you.']].map((s,i)=>`<div class="item"><div class="bd">${i+1}</div><h3>${s[0]}</h3><div class="fact">${s[1]}</div></div>`).join('')}</div></section>`;
 const typesBlock=()=>`<section><div class="lab">Property types</div><h2>Find the home that fits</h2><div class="cols">${TY.map(t=>`<div class="item"><h3>${t[0]}</h3><div class="fact g">${t[1]}<br><a href="#/${t[0]==='Land'?'land':'properties/'+t[0]}">Browse ${t[0].toLowerCase()}</a></div></div>`).join('')}</div></section>`;
@@ -335,9 +338,9 @@ function route(){
   const x=by(b),t=c||'';title=`${t||'Properties'} in ${x.n} | Dubai Property Nest`;desc=`${t||'Properties'} in ${x.n}, Dubai. ${x.d}`;
   html=`<figure class="photo">${scene(x.k,x.s)}</figure>`+head('Community',`${t||'Properties'} in ${x.n}`,x.d)+`<section style="padding-top:0">${chips('c/'+x.s,['All',...x.t],t)}<div class="grid">${lst(x,t||x.t[0],1)}</div></section><section><div class="lab">About ${x.n}</div><div class="fact" style="max-width:36em">[COMMUNITY GUIDE: lifestyle, transport, schools and what residents enjoy. To be written with the owner]</div></section>`+funnel('Buy');
  }else if(a==='properties'){
-  title='Residential Properties in Dubai | Dubai Property Nest';const t=b||'';const X=ITEMS.find(i=>i.n===t&&(t==='Penthouses'||t==='Mansions'));const L=X?[]:C.filter(x=>!t||x.t.includes(t));
+  const t=b||'';title=(t?t+' in Dubai':'Residential Properties in Dubai')+' | Dubai Property Nest';desc=(t||'Apartments, townhouses, villas, penthouses and mansions')+' across Dubai communities. Tell us what you need and we will reply with clear options.';const X=ITEMS.find(i=>i.n===t&&(t==='Penthouses'||t==='Mansions'));const L=X?[]:C.filter(x=>!t||x.t.includes(t));
   const body=X?`<figure class="photo">${img({s:X.c},X.n+', Dubai')}</figure><p class="sub" style="margin:24px 0 0">${X.d} New listings are being added, so tell us what you need and we will send matching options.</p>`:`<div class="grid">${L.slice(0,6).map((x,i)=>lst(x,t||x.t[0],i)).join('')}</div>`;
-  html=head('Residential','Residential properties in Dubai','Apartments, townhouses, villas, penthouses and mansions across our communities.')+`<section style="padding-top:0">${chips('properties',['All','Apartments','Townhouses','Villas','Penthouses','Mansions'],t)}${body}</section>`+funnel();
+  html=head('Residential',t?t+' in Dubai':'Residential properties in Dubai','Apartments, townhouses, villas, penthouses and mansions across our communities.')+`<section style="padding-top:0">${chips('properties',['All','Apartments','Townhouses','Villas','Penthouses','Mansions'],t)}${body}</section>`+funnel();
  }else if(a==='land'){
   title='Land for Sale in Dubai | Dubai Property Nest';html=head('Land','Land in Dubai','Plots for owners and investors who prefer to build. We share the facts that matter before anything else.')+`<section style="padding-top:0"><div class="grid">${[1,2,3].map(plot).join('')}</div></section>`+funnel('Buy land');
  }else if(a==='residential'||a==='commercial'){
@@ -348,7 +351,7 @@ function route(){
  }else if(a==='about'){
   title='About | Dubai Property Nest';html=head('About','Homes, land and beyond','Dubai Property Nest helps buyers, owners and investors across Dubai.')+`<section style="padding-top:0"><div class="fact" style="max-width:36em">[ABOUT TEXT TO BE WRITTEN WITH THE OWNER]</div></section>`+steps()+funnel();
  }else{location.hash='#/';return}
- $('#v').innerHTML=html;document.title=title;$('meta[name=description]').content=desc;
+ $('#v').innerHTML=html;fixH($('#v'));document.title=title;$('meta[name=description]').content=desc;
  document.querySelectorAll('nav a[data-r]').forEach(n=>n.toggleAttribute('aria-current',n.dataset.r===a||(a==='c'&&n.dataset.r==='communities')));
  const cg=a==='properties'?'residential':a==='t'?(ITEMS.find(x=>x.s===b)||{}).g:a==='c'?'communities':a;
  document.querySelectorAll('.dd').forEach(d=>d.classList.toggle('cur',d.dataset.g===cg));closeDD();
