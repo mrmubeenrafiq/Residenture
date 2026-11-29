@@ -5,7 +5,7 @@
 <title>Dubai Property Nest: Homes, Land and Beyond</title>
 <meta name="description" content="Dubai Property Nest helps you find apartments, townhouses, villas and land across Dubai communities, with clear facts and one simple next step.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Dubai Property Nest","url":"https://dubaipropertynest.com","areaServed":"Dubai, United Arab Emirates","slogan":"Homes, Land and Beyond"}</script>
 <style>
 :root{--navy:#223777;--gold:#D4A017;--green:#168F4A;--ivory:#F5F1E8;--cream:#FFFDF5;--text:#1A1A1A;--gray:#4A4A4A}
@@ -126,13 +126,15 @@ select:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}
 @media(min-width:640px){.chips{display:flex;flex-wrap:wrap}.chips a{padding:14px 22px}}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:22px 32px;max-width:62em}
 @media(prefers-reduced-motion:reduce){.ph svg{transition:none}html{scroll-behavior:auto}}
-.ph,.photo{position:relative}.ai{position:absolute;right:10px;top:10px;font:600 10px/1 Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(34,55,119,.85);padding:6px 9px;border-radius:2px}
+.ph,.photo{position:relative}.ai{position:absolute;z-index:3;right:10px;top:10px;font:600 10px/1 Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(34,55,119,.85);padding:6px 9px;border-radius:2px}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.wm{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:34px 12px 10px;background:linear-gradient(to top,rgba(14,20,45,.5),rgba(14,20,45,0));color:#fff;pointer-events:none}
-.wm .wml{display:block;flex:0 1 auto;width:clamp(120px,46%,190px);height:auto;aspect-ratio:auto;opacity:.95}.wm i{font:500 10.5px/1.25 Montserrat,Arial,sans-serif;font-style:normal;letter-spacing:.04em;text-align:right;white-space:nowrap;min-width:0}
-.photo .wm{padding:64px var(--gut,6vw) 18px}.photo .wm .wml{width:clamp(200px,22vw,320px)}.photo .wm i{font-size:13px}
+.wm{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px 7px;background:linear-gradient(to bottom,rgba(14,20,45,.42),rgba(14,20,45,0) 32%),linear-gradient(to top,rgba(14,20,45,.5),rgba(14,20,45,0) 30%);color:#fff;pointer-events:none}
+.wm .wml{display:block;align-self:flex-start;width:clamp(118px,40%,165px);height:auto;aspect-ratio:auto;opacity:.95}.ph .wml{transform:none!important;transition:none}
+.wm i{align-self:flex-end;font:300 9px/1.2 Montserrat,Arial,sans-serif;font-style:normal;letter-spacing:.03em;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid rgba(255,255,255,.9)}
+.photo .wm{padding:20px var(--gut,6vw) 11px}.photo .wm .wml{width:clamp(170px,16vw,250px)}.photo .wm i{font-size:11px}
+.vhero .wm{padding:22px var(--gut,6vw) 16px}.vhero .wm .wml{width:clamp(170px,16vw,250px)}.vhero .wm i{font-size:11.5px}
 .gal{padding-top:0;padding-bottom:8px}.gal .g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:3vw}.gal .ph{aspect-ratio:8/5;overflow:hidden;position:relative;background:#232c55}
-@media(max-width:820px){.photo .wm{padding:40px 6vw 12px}.photo .wm .wml{width:min(190px,48%)}.photo .wm i{font-size:10.5px}}
+@media(max-width:820px){.photo .wm,.vhero .wm{padding:14px 6vw 9px}.photo .wm .wml,.vhero .wm .wml{width:min(160px,44%)}.photo .wm i,.vhero .wm i{font-size:9.5px}}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;object-position:center 60%}.photo img[src*="dpn_hospitals"]{object-position:center 45%}
 @media(max-width:820px){.photo img{aspect-ratio:4/3}}
 img,svg{max-width:100%}
@@ -176,7 +178,7 @@ section{padding-top:90px;padding-bottom:30px}
 <div class="scrim"></div>
 
 <main id="top">
-<div id="home-hero"><div class="vhero" role="img" aria-label="Luxury Dubai homes and skyline"><video class="vvid" poster="dpn-video/poster.jpg?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="dpn-video/hero-m.mp4?v=5" media="(max-width:820px)" type="video/mp4"><source src="dpn-video/hero.mp4?v=5" type="video/mp4"></video><img src="dpn-images/dpn_palm-jumeirah.jpg?v=3" alt="" style="animation-delay:0s"><img src="dpn-images/dpn_downtown-dubai.jpg?v=3" alt="" style="animation-delay:6s" loading="lazy"><img src="dpn-images/dpn_dubai-marina.jpg?v=3" alt="" style="animation-delay:12s" loading="lazy"><img src="dpn-images/dpn_dubai-hills-estate.jpg?v=3" alt="" style="animation-delay:18s" loading="lazy"><img src="dpn-images/dpn_business-bay.jpg?v=3" alt="" style="animation-delay:24s" loading="lazy"><img src="dpn-images/dpn_arabian-ranches.jpg?v=3" alt="" style="animation-delay:30s" loading="lazy"><img src="dpn-images/dpn_dubai-canal-business-bay.jpg?v=3" alt="" style="animation-delay:36s" loading="lazy"><img src="dpn-images/dpn_jumeirah-village-circle.jpg?v=3" alt="" style="animation-delay:42s" loading="lazy"><div class="vcap"><span class="vbar"></span>Homes, Land and Beyond</div></div></div>
+<div id="home-hero"><div class="vhero" role="img" aria-label="Luxury Dubai homes and skyline"><video class="vvid" poster="dpn-video/poster.jpg?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="dpn-video/hero-m.mp4?v=5" media="(max-width:820px)" type="video/mp4"><source src="dpn-video/hero.mp4?v=5" type="video/mp4"></video><img src="dpn-images/dpn_palm-jumeirah.jpg?v=3" alt="" style="animation-delay:0s"><img src="dpn-images/dpn_downtown-dubai.jpg?v=3" alt="" style="animation-delay:6s" loading="lazy"><img src="dpn-images/dpn_dubai-marina.jpg?v=3" alt="" style="animation-delay:12s" loading="lazy"><img src="dpn-images/dpn_dubai-hills-estate.jpg?v=3" alt="" style="animation-delay:18s" loading="lazy"><img src="dpn-images/dpn_business-bay.jpg?v=3" alt="" style="animation-delay:24s" loading="lazy"><img src="dpn-images/dpn_arabian-ranches.jpg?v=3" alt="" style="animation-delay:30s" loading="lazy"><img src="dpn-images/dpn_dubai-canal-business-bay.jpg?v=3" alt="" style="animation-delay:36s" loading="lazy"><img src="dpn-images/dpn_jumeirah-village-circle.jpg?v=3" alt="" style="animation-delay:42s" loading="lazy"></div></div>
 <div id="v"></div>
 <div class="note" id="enquire">
 <p>Tell us what you are looking for.<small>Write to agent@dubaipropertynest.com and we will reply with clear options.</small></p>
@@ -239,12 +241,13 @@ function scene(k,id){
   for(let y of[360,400,450])o+=`<line x1="0" y1="${y}" x2="800" y2="${y}" stroke="#f0c27a" stroke-opacity=".2"/>`;
   o+=`<rect x="380" y="270" width="6" height="90" fill="#0f1530"/><rect x="330" y="262" width="110" height="46" fill="#D4A017" opacity=".9"/>`;
  }
- o+=`<rect y="425" width="800" height="75" fill="url(#${g}s)"/><svg x="18" y="456" width="236" height="24.3" viewBox="10 32 525 54" opacity=".95" style="--l1:#fff;--l2:#fff;--vein:#223777;--wm:#fff;--rl:#fff"><use href="#dpn-icon"/></svg><text x="782" y="476" text-anchor="end" font-family="Montserrat,Arial,sans-serif" font-weight="500" font-size="13" letter-spacing=".5" fill="#fff" opacity=".95">Homes, Land and Beyond</text></svg>`;
- return o;
+ o+='</svg>';
+ return o+BD;
 }
 const PIC={'business-bay':1,'dubai-marina':1,'downtown-dubai':1,'palm-jumeirah':1,'arabian-ranches':1,'dubai-hills-estate':1,'jumeirah-village-circle':1,'penthouses':1,'mansions':1,'offices':1,'industrial-assets':1,'staff-accommodation':1,'hotels':1,'residential-land':1,'commercial-land':1,'schools':1,'hospitals':1};
 const AI={'business-bay':1,'penthouses':1,'mansions':1,'offices':1,'industrial-assets':1,'staff-accommodation':1,'hotels':1,'residential-land':1,'commercial-land':1,'schools':1,'hospitals':1},AIT=s=>AI[s]?'<span class="ai">Illustration</span>':'';
-const BD='<span class="wm"><svg class="wml" viewBox="10 32 525 54" style="--l1:#fff;--l2:#fff;--vein:#223777;--wm:#fff;--rl:#fff" role="img" aria-label="Dubai Property Nest"><use href="#dpn-icon"/></svg><i>Homes, Land and Beyond</i></span>';
+const BD='<span class="wm"><svg class="wml" viewBox="10 32 525 54" style="--l1:#fff;--l2:#fff;--vein:#223777;--wm:#fff;--rl:transparent" role="img" aria-label="Dubai Property Nest"><use href="#dpn-icon"/></svg><i>Homes, Land and Beyond</i></span>';
+document.querySelector('.vhero').insertAdjacentHTML('beforeend',BD);
 const card=c=>`<a class="card" href="#/c/${c.s}"><div class="ph">${PIC[c.s]?`<img src="dpn-images/dpn_${c.s}.jpg?v=4" alt="${c.n}, Dubai" loading="lazy">${AIT(c.s)}${BD}`:scene(c.k,c.s)}</div><div class="cb"><h3>${c.n}</h3><p>${c.d}</p><span class="lab">${c.t.join(' · ')}</span></div></a>`;
 const img=(c,alt)=>!PIC[c.s]&&by(c.s)?scene(by(c.s).k,c.s):`<img src="dpn-images/dpn_${c.s}.jpg?v=4" alt="${alt}" loading="lazy">${AIT(c.s)}${BD}`;
 const lst=(c,t,i)=>`<article class="lst"><div class="ph">${img(c,t+' in '+c.n+', Dubai')}</div><div class="lb"><span class="lab">${t} · ${c.n}</span><h3>${t} in ${c.n}</h3><div class="fact g">${c.d}<br>Price, size and availability on request.</div><p style="margin:12px 0 0"><a class="lnk" href="#enquire">Ask about ${t.toLowerCase()} in ${c.n} &rarr;</a></p></div></article>`;
