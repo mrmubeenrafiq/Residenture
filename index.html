@@ -101,6 +101,7 @@ body.nav-open{overflow:hidden}
 @media(hover:hover) and (min-width:821px){.dd:hover .ddp{display:flex}}
 .ddp a{padding:10px 0;font-size:13px;letter-spacing:.025em;text-transform:none}
 .ddp a.all{color:var(--gold)}
+@media(min-width:821px){.ddp a.ty{border:1px solid var(--gold);padding:11px 16px;margin:5px 0;border-radius:0}.ddp .ddl{margin-top:22px}}
 .ddp.wide{min-width:560px;left:auto;right:-30px;max-width:calc(100vw - 24px)}
 .dd.open .ddp.wide{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .ddp.wide a.all{grid-column:1/-1}@media(min-width:821px){.ddp.wide.wl{left:-20px;right:auto;min-width:600px}}.ddl{grid-column:1/-1;font:600 11px Montserrat,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);padding:14px 0 4px}
@@ -302,8 +303,8 @@ const ITEMS=[
 {n:'Commercial Land',s:'commercial-land',g:'land',c:'commercial-land',d:'Plots for offices, hotels, industry and other commercial use.'}];
 const GN={communities:['Communities','#/communities',''],residential:['Residential','#/residential','Homes for every way of living, from apartments to mansions and whole buildings.'],commercial:['Commercial','#/commercial','Offices, industrial assets, staff accommodation, hotels, schools, hospitals and retail spaces.'],land:['Land','#/land','Plots for homes and for commercial use.']};
 const hr=it=>it.h||'#/t/'+it.s;
-const navLink=it=>`<a href="${hr(it)}">${it.n}</a>`;
-document.getElementById('nav').innerHTML='<button class="menu-x" aria-label="Close menu">&times;</button>'+['residential','commercial','land'].map(g=>`<div class="dd" data-g="${g}"><button class="ddb" aria-expanded="false" aria-haspopup="true">${GN[g][0]}</button><div class="ddp${g==='residential'?' wide wl':''}"><a class="all" href="${GN[g][1]}">All ${GN[g][0].toLowerCase()}</a>${ITEMS.filter(x=>x.g===g).map(navLink).join('')}${g==='residential'?'<span class="ddl">Residential communities</span>'+C.map(c=>navLink({n:c.n,h:'#/c/'+c.s})).join(''):''}</div></div>`).join('')+'<a data-r="about" href="#/about">About</a><a class="cta" href="#enquire">Contact</a>';
+const navLink=(it,c)=>`<a${c?` class="${c}"`:''} href="${hr(it)}">${it.n}</a>`;
+document.getElementById('nav').innerHTML='<button class="menu-x" aria-label="Close menu">&times;</button>'+['residential','commercial','land'].map(g=>`<div class="dd" data-g="${g}"><button class="ddb" aria-expanded="false" aria-haspopup="true">${GN[g][0]}</button><div class="ddp${g==='residential'?' wide wl':''}"><a class="all" href="${GN[g][1]}">All ${GN[g][0].toLowerCase()}</a>${ITEMS.filter(x=>x.g===g).map(x=>navLink(x,g==='residential'?'ty':'')).join('')}${g==='residential'?'<span class="ddl">Residential communities</span>'+C.map(c=>navLink({n:c.n,h:'#/c/'+c.s})).join(''):''}</div></div>`).join('')+'<a data-r="about" href="#/about">About</a><a class="cta" href="#enquire">Contact</a>';
 const closeDD=()=>document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.firstChild.setAttribute('aria-expanded','false')});
 const itCard=it=>`<a class="card" href="${hr(it)}"><div class="ph">${img({s:it.c},it.n+', Dubai')}</div><div class="cb"><h3>${it.n}</h3><p>${it.d}</p><span class="lab">${GN[it.g][0]}</span></div></a>`;
 const MORE={'offices':1,'industrial-assets':3,'staff-accommodation':2,'schools':1,'retail-spaces':1};
