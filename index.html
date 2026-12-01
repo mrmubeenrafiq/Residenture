@@ -176,7 +176,7 @@ header>a>.lg{display:none}
 .ddp.wide a:not(.all)::before{content:'';position:absolute;left:0;top:50%;width:3px;height:14px;margin-top:-7px;background:var(--gold)}
 }
 .hint{font:500 14px Montserrat,Arial,sans-serif;color:#4A4A4A}.pbd.on,.pty.on{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}.pty.on{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}.pg{border-left:2px solid var(--gold);padding:2px 0 2px 14px;margin:14px 0}.pg .lab{margin:0 0 6px}.st i{font-style:normal;font-size:10px;margin-left:4px}
-.sh,.so{padding-left:var(--gut);padding-right:var(--gut)}.sh{padding-top:22px;padding-bottom:20px}
+.sh,.so{padding-left:var(--gut,6vw);padding-right:var(--gut,6vw)}.sh{padding-top:22px;padding-bottom:20px}
 .sh .stabs{padding:0;gap:0;overflow:visible;flex:none}.sh .st.mode{border-color:var(--navy);margin-left:-1px;min-width:92px;text-align:center}.sh .st.mode:first-child{margin-left:0}
 .sr1,.sr2{display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap}.sr2{margin-top:18px}
 .tys{display:flex;gap:6px 24px;flex-wrap:wrap}.pty{font:500 15px Montserrat,Arial,sans-serif;color:var(--navy);text-decoration:none;padding:4px 0 5px;border-bottom:1px solid transparent;white-space:nowrap}
@@ -185,15 +185,16 @@ header>a>.lg{display:none}
 .bds{display:flex;align-items:center;flex-wrap:wrap;gap:8px 0}.bds .lab{margin:0 14px 0 0}#bdp{display:flex}
 .pbd{font:500 13px Montserrat,Arial,sans-serif;color:var(--navy);text-decoration:none;border:1px solid #d9d2c0;margin-left:-1px;padding:0 15px;height:44px;line-height:42px;white-space:nowrap}.pbd:first-child{margin-left:0}
 .pbd:hover,.pbd:active,.pbd.on{border-color:var(--navy);position:relative;z-index:1;text-decoration:none;color:var(--gold);font-weight:700}
-.pal{font:600 12px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px;white-space:nowrap}
+.pal{font:italic 600 19px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;color:var(--navy);text-decoration:none;white-space:nowrap}
 .pal::before{content:'\2192';color:var(--gold);margin-right:8px;letter-spacing:0}.pal.fd{animation:palf .25s ease}@keyframes palf{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.pal.fd{animation:none}}
 .st.f{display:flex;flex-direction:column;align-items:flex-start;gap:3px;position:relative;text-align:left;text-transform:none;letter-spacing:0;border:1px solid #d9d2c0;padding:8px 34px 8px 14px;min-width:200px;flex:1 1 200px;max-width:340px}
 .st.f .fl{font:500 10px Montserrat,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}.st.f .fv{font:600 14px Montserrat,Arial,sans-serif;color:var(--navy)}
 .st.f i{position:absolute;right:12px;top:50%;margin:-6px 0 0;color:var(--navy)}.st.f.on{background:#fff;color:var(--navy);border-color:var(--navy)}
 .so{border-top:1px solid #ece6d8;padding-top:18px;padding-bottom:18px}.sob{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;border-left:3px solid var(--gold);padding-left:16px}
 .sot b{display:block;font:700 12px Montserrat,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}.sot span{display:block;font-size:12px;color:var(--gray);margin-top:4px}
-@media(max-width:699px){.sh .st.mode{flex:1 1 0}.sh .stabs{width:100%}.st.f{max-width:none;flex-basis:100%}.so .st.f{flex:1 1 40%;min-width:0}.pbd{padding:0 13px}.pvx{display:none}}
-.pal.pov{background:var(--navy);color:#fff;border-bottom:0;border-radius:2px;padding:0 20px;height:44px;line-height:44px}.pal.pov::before{content:none}.pal.pov::after{content:'\2192';margin-left:10px;letter-spacing:0}
+@media(max-width:699px){.sh .st.mode{flex:1 1 0}.sh .stabs{width:100%}.st.f{max-width:none;flex-basis:100%}.so .st.f{flex:1 1 40%;min-width:0}.pbd{padding:0 13px}.pvx{display:none}.bds{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:10px}.bds .lab{margin:0}.sr2 .bds .pal{margin-left:0}#bdp{max-width:100%;flex-wrap:wrap}}
+.bds .pal{margin-left:30px}
+.pal.pov{font:600 12px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:var(--navy);color:#fff;border-bottom:0;border-radius:2px;padding:0 20px;height:44px;line-height:44px}.pal.pov::before{content:none}.pal.pov::after{content:'\2192';margin-left:10px;letter-spacing:0}
 body{overflow-x:hidden}@media(min-width:1500px){:root{--gut:calc(50vw - 660px)}
 .photo figcaption,.intro,section,.band,.stabs,.spn,.srch{padding-left:var(--gut);padding-right:var(--gut)}
 section{padding-top:90px;padding-bottom:30px}
@@ -374,7 +375,7 @@ const lrow=(x)=>`<a class="lr" href="#/offplan/${lslug(x.d)}">${x.m===LAUNCH[0].
 const search=()=>{const lk=(h,t)=>`<a href="${h}">${t}</a>`;
 const tkh=(x)=>DEV.map(d=>`<a href="#/offplan/${lslug(d)}"${x?' tabindex="-1" aria-hidden="true"':''}>${d}</a>`).join('').repeat(6);
 return `<div class="stw"><div class="sh"><div class="sr1"><div class="stabs" role="tablist" aria-label="Buy or rent">${['Buy','Rent'].map(m=>`<button class="st mode${MODE===m?' on':''}" role="tab" aria-selected="${MODE===m}" data-m="${m}">${m}</button>`).join('')}</div><div class="tys" aria-label="Home type">${RT.map(x=>`<a href="${hr(x)}" class="pty${x.n==='Apartments'?' on':''}" data-n="${x.n}">${x.n}</a>`).join('')}</div></div>
-<div class="sr2"><div class="bds"><span class="lab">Bedrooms</span><div id="bdp">${bedRow('Apartments')}</div></div><a class="pal" id="pal" href="${hr(RT[0])}">All apartments</a><button class="st f" aria-expanded="false" data-p="pc"><span class="fl">Community</span><span class="fv">Any</span><i>&#9662;</i></button></div></div>
+<div class="sr2"><div class="bds"><span class="lab">Bedrooms</span><div id="bdp">${bedRow('Apartments')}</div><a class="pal" id="pal" href="${hr(RT[0])}">All apartments</a></div><button class="st f" aria-expanded="false" data-p="pc"><span class="fl">Community</span><span class="fv">Any</span><i>&#9662;</i></button></div></div>
 <div class="spn" id="pc" hidden><div class="lab">Choose a community</div><div class="pl">${C.map(c=>lk('#/c/'+c.s,c.n)).join('')}</div></div>
 <div class="so"><div class="sob"><div class="sot"><b>Off-plan</b><span>New launches, direct from developers</span></div><button class="st f" aria-expanded="false" data-p="po"><span class="fl">Developer</span><span class="fv">Any</span><i>&#9662;</i></button><button class="st f" aria-expanded="false" data-p="pl"><span class="fl">Location</span><span class="fv">Any</span><i>&#9662;</i></button><a class="pal pov" href="#/offplan">View off-plan<span class="pvx"> projects</span></a></div></div>
 <div class="spn" id="pl" hidden><div class="lab">Off-plan by location</div><div class="pl">${LOCS.map(l=>lk('#/offplan/in/'+lslug(l),l)).join('')}</div></div>
