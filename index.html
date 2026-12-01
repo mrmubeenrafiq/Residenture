@@ -547,6 +547,16 @@ addEventListener('hashchange',route);route();
 
 /* OPTION F: animated footer icon (remove this line to disable) */
 try{const f=document.querySelector('footer.band');if(f){if('IntersectionObserver' in window){new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){f.classList.add('in');o.disconnect()}},{threshold:.4}).observe(f)}else f.classList.add('in')}}catch(e){}
-try{const gc=()=>+(sessionStorage.getItem('lwp')||0),sc=n=>{try{sessionStorage.setItem('lwp',n)}catch(e){}};const show=()=>{if(gc()>=2||document.getElementById('lwp'))return;const d=document.createElement('div');d.id='lwp';d.setAttribute('role','dialog');d.setAttribute('aria-label','List your property');d.innerHTML='<b>Own a property in Dubai?</b><p>Tell us about it. We reply the same day.</p><div class="r"><a href="#/list">List with us</a><button type="button">Not now</button></div>';document.body.appendChild(d);void d.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('in')));const k=e=>{if(e.key==='Escape')x(0)};let c=0;const x=done=>{if(c)return;c=1;d.classList.remove('in');setTimeout(()=>d.remove(),1700);document.removeEventListener('keydown',k);const n=done?2:gc()+1;sc(n);if(n<2)setTimeout(show,8000)};d.querySelector('button').onclick=()=>x(0);d.querySelector('a').onclick=()=>x(1);document.addEventListener('keydown',k)};if(gc()<2)setTimeout(show,8000)}catch(e){}
+try{const S=sessionStorage,rd=k=>{try{return JSON.parse(S.getItem(k))}catch(e){return null}},wr=(k,v)=>{try{S.setItem(k,JSON.stringify(v))}catch(e){}};
+const key=()=>{const h=location.hash.replace(/^#\/?/,'').split('/').slice(0,2).join('/');return h||'home'};
+let tm=0,cur=null;
+const close=(d,done)=>{if(!d||d._c)return;d._c=1;d.classList.remove('in');setTimeout(()=>d.remove(),1700);if(done)wr('lwp_done',1);if(cur===d)cur=null};
+const show=k=>{const seen=rd('lwp_seen')||[];if(rd('lwp_done')||seen.includes(k)||seen.length>=6||k==='list'||document.getElementById('lwp'))return;const lt=rd('lwp_t')||0;if(lt&&Date.now()-lt<45000){tm=setTimeout(()=>show(k),Math.max(1000,45000-(Date.now()-lt)+200));return}
+seen.push(k);wr('lwp_seen',seen);wr('lwp_t',Date.now());
+const d=document.createElement('div');d.id='lwp';d.setAttribute('role','dialog');d.setAttribute('aria-label','List your property');d.innerHTML='<b>Own a property in Dubai?</b><p>Tell us about it. We reply the same day.</p><div class="r"><a href="#/list">List with us</a><button type="button">Not now</button></div>';document.body.appendChild(d);cur=d;void d.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('in')));
+d.querySelector('button').onclick=()=>close(d,0);d.querySelector('a').onclick=()=>close(d,1)};
+const arm=()=>{clearTimeout(tm);if(cur)close(cur,0);const k=key();tm=setTimeout(()=>show(k),8000)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close(cur,0)});
+addEventListener('hashchange',arm);arm()}catch(e){}
 </script>
 </body></html>
