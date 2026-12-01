@@ -32,6 +32,12 @@ nav a.cta:hover{background:var(--cream);color:var(--navy)}
 .lab{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--gray)}
 h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;color:var(--navy);font-size:clamp(36px,5.5vw,72px);line-height:1.02;margin:14px 0 22px;letter-spacing:-.01em}
 .sub{color:var(--gray);max-width:30em;margin:0 0 34px}
+.lfg{margin-top:26px}.lfg:first-child{margin-top:0}.lfg .lab{margin-bottom:0}
+.lfc{display:flex;flex-wrap:wrap;gap:12px;max-width:46em;margin-top:22px}
+.lfo{font:600 14px Montserrat,Arial,sans-serif;color:var(--navy);background:#fff;border:1px solid #d9d2c0;border-radius:2px;padding:14px 22px;cursor:pointer}
+.lfo:hover,.lfo.on{border-color:var(--navy)}.lfo.on{box-shadow:inset 3px 0 0 var(--gold)}
+.lff{margin-top:32px;max-width:34em;grid-template-columns:1fr}.lfx{border:0;cursor:pointer;font-family:inherit;justify-self:start}
+#lf .note{margin:28px 0 0}
 .btn{display:inline-block;background:var(--navy);color:#fff;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;padding:16px 30px;border-radius:2px;border-bottom:2px solid var(--gold)}
 .photo{margin:0;background:#fff}
 .photo svg{display:block;width:100%;height:auto;aspect-ratio:16/7}
@@ -335,12 +341,47 @@ const ITEMS=[
 const GN={communities:['Communities','#/communities',''],residential:['Residential','#/residential','Homes for every way of living, from apartments to mansions and whole buildings.'],commercial:['Commercial','#/commercial','Offices, industrial assets, staff accommodation, hotels, schools, hospitals and retail spaces.'],land:['Land','#/land','Plots for homes and for commercial use.']};
 const hr=it=>it.h||'#/t/'+it.s;
 const navLink=(it,c)=>`<a${c?` class="${c}"`:''} href="${hr(it)}">${it.n}</a>`;
-document.getElementById('nav').innerHTML='<button class="menu-x" aria-label="Close menu">&times;</button>'+['residential','commercial','land'].map(g=>`<div class="dd" data-g="${g}"><button class="ddb" aria-expanded="false" aria-haspopup="true">${GN[g][0]}</button><div class="ddp${g==='residential'?' wide wl':''}"><a class="all" href="${GN[g][1]}">All ${GN[g][0].toLowerCase()}</a>${ITEMS.filter(x=>x.g===g).map(x=>navLink(x,g==='residential'?'ty':'')).join('')}${g==='residential'?'<span class="ddl">Residential communities</span>'+C.map(c=>navLink({n:c.n,h:'#/c/'+c.s})).join(''):''}</div></div>`).join('')+'<a data-r="about" href="#/about">About</a><a class="ct" href="#enquire">Contact</a><a class="cta" href="#enquire">List with us</a>';
+document.getElementById('nav').innerHTML='<button class="menu-x" aria-label="Close menu">&times;</button>'+['residential','commercial','land'].map(g=>`<div class="dd" data-g="${g}"><button class="ddb" aria-expanded="false" aria-haspopup="true">${GN[g][0]}</button><div class="ddp${g==='residential'?' wide wl':''}"><a class="all" href="${GN[g][1]}">All ${GN[g][0].toLowerCase()}</a>${ITEMS.filter(x=>x.g===g).map(x=>navLink(x,g==='residential'?'ty':'')).join('')}${g==='residential'?'<span class="ddl">Residential communities</span>'+C.map(c=>navLink({n:c.n,h:'#/c/'+c.s})).join(''):''}</div></div>`).join('')+'<a data-r="about" href="#/about">About</a><a class="ct" href="#enquire">Contact</a><a class="cta" data-r="list" href="#/list">List with us</a>';
 const closeDD=()=>document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.firstChild.setAttribute('aria-expanded','false')});
 const itCard=it=>`<a class="card" href="${hr(it)}"><div class="ph">${img({s:it.c},it.n+', Dubai')}</div><div class="cb"><h3>${it.n}</h3><p>${it.d}</p><span class="lab">${GN[it.g][0]}</span></div></a>`;
 const MORE={'offices':1,'industrial-assets':3,'staff-accommodation':2,'schools':1,'retail-spaces':1};
 const gal=it=>MORE[it.c]?`<section class="gal"><div class="g3">${Array.from({length:MORE[it.c]},(_,i)=>`<div class="ph"><img src="dpn-images/dpn_${it.c}-${i+2}.jpg?v=1" alt="${it.n}, Dubai" loading="lazy">${AIT(it.c)}${BD}</div>`).join('')}</div></section>`:'';
 const chips=(base,list,cur)=>`<div class="chips" role="navigation" aria-label="Filter">${list.map(x=>`<a href="#/${base}/${x==='All'?'':x}" class="${(cur||'All')===x?'on':''}">${x}</a>`).join('')}</div>`;
+const LF={a:{},i:0},esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LFB={Apartment:['Studio','1','2','3','4','5+'],Penthouse:['2','3','4','5','6+'],Villa:['3','4','5','6','7+'],Townhouse:['2','3','4','5+'],Mansion:['5','6','7','8+']};
+const LFV=['Sea','Burj Khalifa','Skyline','Canal','Marina','Golf course','Park or garden','Community','Not sure'];
+const LFS={Commercial:['Office','Shop or retail','Showroom','Whole building'],Land:['Residential plot','Commercial plot','Mixed use','Industrial plot'],'Warehouse or industrial':['Warehouse','Factory','Labour camp','Industrial unit']};
+const lfFields=()=>{const a=LF.a,t=a.type,rent=a.goal==='Rent out',res=!!LFB[t],f=[];
+ if(LFS[t])f.push({k:'sub',l:'Which kind',t:'sel',o:LFS[t],r:1});
+ f.push({k:'community',l:res?'Community':'Area or community',t:'text',r:1,ph:'For example Business Bay',dl:1});
+ if(res)f.push({k:'bd',l:'Bedrooms',t:'sel',o:LFB[t],r:1});
+ if(t==='Apartment'||t==='Penthouse')f.push({k:'view',l:'View',t:'sel',o:LFV});
+ if(rent)f.push({k:'vac',l:'When will it be vacant?',t:'sel',o:['Vacant now','Within 1 month','In 2 to 3 months','On a date'],r:1},{k:'vdate',l:'Vacant from',t:'date',w:'vac=On a date',r:1});
+ f.push({k:'name',l:'Your name',t:'text',r:1},{k:'wa',l:'WhatsApp',t:'phone'},{k:'email',l:'Email',t:'email',ph:'you@email.com',n:1});
+ return f};
+const lfField=f=>{const v=LF.a[f.k]||'',l=`<label class="lab" for="lf-${f.k}">${f.l}</label>`;let c;
+ if(f.t==='phone')c=`<div style="display:flex;gap:10px"><input id="lf-cc" name="cc" type="tel" inputmode="tel" list="lf-cc-dl" value="${esc(LF.a.cc||'')}" placeholder="Country code" maxlength="5" pattern="\\+[0-9]{1,4}" title="For example +49" aria-label="Country code" style="width:9em;flex:none"><input id="lf-wa" name="wa" type="tel" inputmode="tel" value="${esc(v)}" placeholder="Your number" maxlength="15" pattern="[0-9 ]{5,15}" aria-label="WhatsApp number"></div>`;
+ else if(f.t==='sel')c=`<select id="lf-${f.k}" name="${f.k}"${f.r?' required':''}><option value="">Choose</option>${f.o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+ else c=`<input id="lf-${f.k}" name="${f.k}" type="${f.t==='num'?'number':f.t}"${f.t==='num'?' min="0" inputmode="numeric"':''}${f.t==='tel'?' inputmode="tel"':''}${f.dl?' list="lf-dl"':''} value="${esc(v)}"${f.ph?` placeholder="${esc(f.ph)}"`:''}${f.r?' required':''}${f.t==='text'||f.t==='email'?' maxlength="120"':''}>`;
+ return `<div${f.w?` data-w="${f.w}"`:''}>${l}${c}</div>`};
+const lfChips=(k,q,o)=>`<div class="lfg"><div class="lab">${q}</div><div class="lfc">${o.map(x=>`<button type="button" class="lfo${LF.a[k]===x?' on':''}" data-k="${k}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;
+const lfRender=()=>{const box=$('#lf');if(!box)return;box.querySelectorAll('[name]').forEach(el=>{if(!el.disabled)LF.a[el.name]=el.value});const a=LF.a;
+ let h=lfChips('goal','I want to',['Sell','Rent out']);
+ if(a.goal)h+=lfChips('type','Property',['Apartment','Villa','Townhouse','Penthouse','Mansion',...Object.keys(LFS)]);
+ if(a.goal&&a.type)h+=`<form class="f lff" novalidate>${lfFields().map(lfField).join('')}<datalist id="lf-cc-dl"><option value="+971">UAE</option><option value="+966">Saudi Arabia</option><option value="+974">Qatar</option><option value="+965">Kuwait</option><option value="+973">Bahrain</option><option value="+968">Oman</option><option value="+91">India</option><option value="+92">Pakistan</option><option value="+44">United Kingdom</option><option value="+49">Germany</option><option value="+33">France</option><option value="+39">Italy</option><option value="+34">Spain</option><option value="+41">Switzerland</option><option value="+31">Netherlands</option><option value="+7">Russia</option><option value="+90">Turkey</option><option value="+20">Egypt</option><option value="+962">Jordan</option><option value="+961">Lebanon</option><option value="+98">Iran</option><option value="+86">China</option><option value="+81">Japan</option><option value="+82">South Korea</option><option value="+65">Singapore</option><option value="+61">Australia</option><option value="+1">USA or Canada</option><option value="+55">Brazil</option><option value="+27">South Africa</option><option value="+234">Nigeria</option></datalist><datalist id="lf-dl">${C.map(c=>`<option value="${esc(c.n)}">`).join('')}</datalist><small class="fh" style="grid-column:1/-1;margin:-8px 0 0">WhatsApp or email, one is enough.</small><button class="btn lfx">Send</button></form>`;
+ box.innerHTML=h;lfShow(box)};
+const lfShow=box=>{box.querySelectorAll('[data-w]').forEach(d=>{const [k,v]=d.dataset.w.split('='),on=(box.querySelector('[name="'+k+'"]')||{}).value===v;d.hidden=!on;d.querySelectorAll('input,select').forEach(x=>x.disabled=!on)});
+ const w=box.querySelector('[name=wa]'),m=box.querySelector('[name=email]');const k=box.querySelector('[name=cc]');if(w&&m){w.required=!m.value.trim();m.required=!w.value.trim();if(k)k.required=w.required||!!w.value.trim()}};
+const lfSend=()=>{const a=LF.a,L=[['I want to',a.goal],['Property',[a.type,a.sub].filter(Boolean).join(', ')],['Community',a.community],['Bedrooms',a.bd],['View',a.view],['Size (sq ft)',a.size],['Vacant',a.vac==='On a date'?a.vdate:a.vac],['Asking price (AED)',a.price],['Name',a.name],['WhatsApp',a.wa?(a.cc||'')+' '+a.wa:''],['Email',a.email]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n'),sub='Listing: '+a.goal+' '+(a.sub||a.type)+(a.community?' ('+a.community+')':'');
+ $('#lf').innerHTML=`<h2 class="lfq">Thank you, ${esc(a.name.split(' ')[0])}</h2><div class="note"><p>Your email app should open with your details.<small>Just press send. If it does not open, use WhatsApp.</small></p><a class="btn" href="https://wa.me/971526866137?text=${encodeURIComponent(sub+'\n'+L)}" target="_blank" rel="noopener">Send on WhatsApp</a></div>`;
+ location.href='mailto:'+E+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(L)};
+const lfInit=()=>{LF.a={};const box=$('#lf');lfRender();
+ box.addEventListener('click',e=>{const o=e.target.closest('.lfo');if(!o)return;const a=LF.a,k=o.dataset.k;box.querySelectorAll('[name]').forEach(el=>{if(!el.disabled)a[el.name]=el.value});
+  if(a[k]!==o.dataset.v){a[k]=o.dataset.v;if(k==='type')['sub','bd','view','size'].forEach(x=>delete a[x]);if(k==='goal')['vac','vdate','price'].forEach(x=>delete a[x])}
+  lfRender();const f=box.querySelector('form');if(f&&k==='type')f.scrollIntoView({behavior:'smooth',block:'nearest'})});
+ box.addEventListener('input',()=>lfShow(box));box.addEventListener('change',()=>lfShow(box));
+ box.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.checkValidity()){f.reportValidity();return}
+  lfFields().forEach(x=>{const el=f.elements[x.k];if(el&&!el.disabled)LF.a[x.k]=el.value.trim();else delete LF.a[x.k]});{const k=f.elements.cc;LF.a.cc=k?k.value.trim():'';lfSend()}})};
 const head=(lab,h,p)=>`<section><div class="lab">${lab}</div><h1 style="font-size:clamp(32px,4.45vw,57px)">${h}</h1>${p?`<p class="sub">${p}</p>`:''}</section>`;
 const opts=(a,sel)=>a.map(x=>{const v=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:x;return `<option value="${v}"${v===sel?' selected':''}>${t}</option>`}).join('');
 const DEV=['Emaar','Damac','Nakheel','Azizi','Sobha','Danube','Binghatti','Al Habtoor','Aldar','Arada','Deyaar','Dubai Properties','Dubai South','Ellington','Expo City Dubai','Imtiaz','London Gate','MAG','Majid Al Futtaim','Meraas','Meydan','Nshama','Object 1','Omniyat','Reportage','Samana','Select Group','Tiger Properties','Union Properties','Vincitore','Wasl'];
@@ -449,10 +490,12 @@ function route(){
   html=`<figure class="photo">${img({s:it.c},it.n+', Dubai')}</figure>`+head(GN[it.g][0],it.n,it.d+(it.x?' '+it.x:'')+(it.g==='commercial'?' New listings are being added. Share your requirements and we will send matching options.':' New listings are being added, so tell us what you need and we will send matching options.'))+gal(it)+(it.g==='commercial'?cf(it):funnel(it.g==='land'?'Buy land':'Buy'));
  }else if(a==='prime'){
   title='Prime Collection | Dubai Property Nest';html=head('Prime Collection','Prime Collection by Dubai Property Nest','Penthouses, mansions and villas in Dubai&rsquo;s most sought-after addresses.')+`<section style="padding-top:0"><div class="grid">${PRIME.map(primeCard).join('')}</div><p class="fact" style="margin:28px 0 0">Guide prices are indicative, based on similar Dubai listings. Availability on request.</p></section>`+funnel();
- }else if(a==='about'){
+ }else if(a==='list'){title='List your property | Dubai Property Nest';desc='Tell us about your Dubai property in a few short steps. We reply the same day.';html=head('List with us','List your property','One short form. We reply the same day.')+'<section id="lf" style="padding-top:0" aria-live="polite"></section>'
+ } else if(a==='about'){
   title='About | Dubai Property Nest';html=`<div class="abt"><div class="abt-mark" aria-hidden="true"><svg viewBox="10 32 82 54" style="--l1:#168F4A;--l2:#D4A017;--vein:#fff"><use href="#dpn-icon"/></svg></div>`+head('About','Homes, land and beyond','Dubai Property Nest helps buyers, owners and investors across Dubai.')+`</div>`+`<section style="padding-top:0"><div class="fact" style="max-width:36em">Dubai Property Nest helps people buy, sell, rent and invest in Dubai property. We look after homes, commercial buildings and land, and we know the communities well.</div><div class="fact" style="max-width:36em;margin-top:18px">We keep things simple. You get clear facts first, honest answers and one clear next step. No pressure and no hidden details.</div><div class="fact" style="max-width:36em;margin-top:18px">Tell us what you are looking for, your area and your budget. We reply with options that fit, and we stay with you until the deal is done.</div></section>`+steps()+funnel();
  }else{location.hash='#/';return}
  $('#v').innerHTML=html;fixH($('#v'));document.title=title;$('meta[name=description]').content=desc;
+ if(a==='list')lfInit();
  const hf0=$('#v').querySelector('form[data-f="hlead"]');if(hf0)hfUpdate(hf0);
  document.querySelectorAll('nav a[data-r]').forEach(n=>n.toggleAttribute('aria-current',n.dataset.r===a||(a==='c'&&n.dataset.r==='communities')));
  const cg=a==='properties'?'residential':a==='t'?(ITEMS.find(x=>x.s===b)||{}).g:(a==='c'||a==='communities')?'residential':a;
@@ -479,7 +522,7 @@ document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');
 const setNav=o=>{document.body.classList.toggle('nav-open',o);document.querySelector('.menu-btn').setAttribute('aria-expanded',o)};
 document.addEventListener('click',e=>{const b=e.target.closest('.ddb');if(b){const d=b.parentNode,o=!d.classList.contains('open');closeDD();d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);return}
 if(e.target.closest('.menu-btn')){setNav(true);return}
-if(e.target.closest('.menu-x,.scrim,nav a')){setNav(false);closeDD();if(e.target.closest('a.cta,a.ct')){e.preventDefault();history.replaceState(null,'','#enquire');setTimeout(()=>document.getElementById('enquire').scrollIntoView({behavior:'smooth'}),60)}return}
+if(e.target.closest('.menu-x,.scrim,nav a')){setNav(false);closeDD();if(e.target.closest('a.ct')){e.preventDefault();history.replaceState(null,'','#enquire');setTimeout(()=>document.getElementById('enquire').scrollIntoView({behavior:'smooth'}),60)}return}
 if(!e.target.closest('.dd'))closeDD()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){setNav(false);closeDD()}});
 matchMedia('(min-width:821px)').addEventListener('change',()=>setNav(false));
@@ -487,6 +530,6 @@ addEventListener('hashchange',route);route();
 
 /* OPTION F: animated footer icon (remove this line to disable) */
 try{const f=document.querySelector('footer.band');if(f){if('IntersectionObserver' in window){new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){f.classList.add('in');o.disconnect()}},{threshold:.4}).observe(f)}else f.classList.add('in')}}catch(e){}
-try{const gc=()=>+(sessionStorage.getItem('lwp')||0),sc=n=>{try{sessionStorage.setItem('lwp',n)}catch(e){}};const show=()=>{if(gc()>=2||document.getElementById('lwp'))return;const d=document.createElement('div');d.id='lwp';d.setAttribute('role','dialog');d.setAttribute('aria-label','List your property');d.innerHTML='<b>Own a property in Dubai?</b><p>Tell us about it. We reply the same day.</p><div class="r"><a href="#enquire">List with us</a><button type="button">Not now</button></div>';document.body.appendChild(d);void d.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('in')));const k=e=>{if(e.key==='Escape')x(0)};let c=0;const x=done=>{if(c)return;c=1;d.classList.remove('in');setTimeout(()=>d.remove(),1700);document.removeEventListener('keydown',k);const n=done?2:gc()+1;sc(n);if(n<2)setTimeout(show,8000)};d.querySelector('button').onclick=()=>x(0);d.querySelector('a').onclick=e=>{e.preventDefault();x(1);history.replaceState(null,'','#enquire');const n=document.getElementById('enquire');if(n)n.scrollIntoView({behavior:'smooth'})};document.addEventListener('keydown',k)};if(gc()<2)setTimeout(show,8000)}catch(e){}
+try{const gc=()=>+(sessionStorage.getItem('lwp')||0),sc=n=>{try{sessionStorage.setItem('lwp',n)}catch(e){}};const show=()=>{if(gc()>=2||document.getElementById('lwp'))return;const d=document.createElement('div');d.id='lwp';d.setAttribute('role','dialog');d.setAttribute('aria-label','List your property');d.innerHTML='<b>Own a property in Dubai?</b><p>Tell us about it. We reply the same day.</p><div class="r"><a href="#/list">List with us</a><button type="button">Not now</button></div>';document.body.appendChild(d);void d.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('in')));const k=e=>{if(e.key==='Escape')x(0)};let c=0;const x=done=>{if(c)return;c=1;d.classList.remove('in');setTimeout(()=>d.remove(),1700);document.removeEventListener('keydown',k);const n=done?2:gc()+1;sc(n);if(n<2)setTimeout(show,8000)};d.querySelector('button').onclick=()=>x(0);d.querySelector('a').onclick=()=>x(1);document.addEventListener('keydown',k)};if(gc()<2)setTimeout(show,8000)}catch(e){}
 </script>
 </body></html>
