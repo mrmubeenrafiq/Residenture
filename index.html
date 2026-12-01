@@ -174,17 +174,21 @@ header>a>.lg{display:none}
 .ddp.wide a:not(.all)::before{content:'';position:absolute;left:0;top:50%;width:3px;height:14px;margin-top:-7px;background:var(--gold)}
 }
 .hint{font:500 14px Montserrat,Arial,sans-serif;color:#4A4A4A}.pbd.on,.pty.on{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}.pty.on{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}.pg{border-left:2px solid var(--gold);padding:2px 0 2px 14px;margin:14px 0}.pg .lab{margin:0 0 6px}.st i{font-style:normal;font-size:10px;margin-left:4px}
-.stabs:not(.s2) .st{border-color:var(--navy);margin-left:-1px;text-align:center}.stabs:not(.s2) .st:first-child{margin-left:0}.stabs:not(.s2){gap:0}
-.stabs.s2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;overflow:visible;padding-top:0}
-.stabs.s2 .st.f{display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:relative;text-align:left;text-transform:none;letter-spacing:0;border:1px solid #d9d2c0;margin:0 -1px -1px 0;padding:12px 30px 12px 14px;min-width:0}
-.stabs.s2 .st.f[hidden]{display:none}
-.stabs.s2 .fl{font:500 11px Montserrat,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
-.stabs.s2 .fv{font:600 14px Montserrat,Arial,sans-serif;color:var(--navy)}
-.stabs.s2 .st.f i{position:absolute;right:12px;top:50%;margin:-6px 0 0;color:var(--navy)}
-.stabs.s2 .st.f:hover,.stabs.s2 .st.f.on{background:#fff;border-color:var(--navy);z-index:1}
-.stabs.s2:has(.op[hidden]) .st.f[href]{grid-column:1/-1}
-@media(min-width:700px){.stabs.s2{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:760px}.stabs.s2:has(.op[hidden]) .st.f[href]{grid-column:auto}}
-@media(max-width:699px){.stabs:not(.s2) .st{flex:1 1 0;padding-left:8px;padding-right:8px}}
+.sh,.so{padding-left:var(--gut);padding-right:var(--gut)}.sh{padding-top:22px;padding-bottom:20px}
+.sh .stabs{padding:0;gap:0;overflow:visible;flex:none}.sh .st.mode{border-color:var(--navy);margin-left:-1px;min-width:92px;text-align:center}.sh .st.mode:first-child{margin-left:0}
+.sr1,.sr2{display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap}.sr2{margin-top:18px}
+.tys{display:flex;gap:6px 24px;flex-wrap:wrap}.pty{font:500 15px Montserrat,Arial,sans-serif;color:var(--navy);text-decoration:none;padding:4px 0 4px 10px;border-left:3px solid transparent;white-space:nowrap}
+.pty.on{border-left-color:var(--gold);font-weight:700;text-decoration:none}
+.bds{display:flex;align-items:center;flex-wrap:wrap;gap:8px 0}.bds .lab{margin:0 14px 0 0}#bdp{display:flex}
+.pbd{font:500 13px Montserrat,Arial,sans-serif;color:var(--navy);text-decoration:none;border:1px solid #d9d2c0;margin-left:-1px;padding:0 15px;height:44px;line-height:42px;white-space:nowrap}.pbd:first-child{margin-left:0}
+.pbd:hover,.pbd.on{border-color:var(--navy);position:relative;z-index:1;text-decoration:none}
+.pal{font:600 12px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px;white-space:nowrap}
+.st.f{display:flex;flex-direction:column;align-items:flex-start;gap:3px;position:relative;text-align:left;text-transform:none;letter-spacing:0;border:1px solid #d9d2c0;padding:8px 34px 8px 14px;min-width:200px;flex:1 1 200px;max-width:340px}
+.st.f .fl{font:500 10px Montserrat,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}.st.f .fv{font:600 14px Montserrat,Arial,sans-serif;color:var(--navy)}
+.st.f i{position:absolute;right:12px;top:50%;margin:-6px 0 0;color:var(--navy)}.st.f.on{background:#fff;color:var(--navy);border-color:var(--navy)}
+.so{border-top:1px solid #ece6d8;padding-top:18px;padding-bottom:18px}.sob{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;border-left:3px solid var(--gold);padding-left:16px}
+.sot b{display:block;font:700 12px Montserrat,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}.sot span{display:block;font-size:12px;color:var(--gray);margin-top:4px}
+@media(max-width:699px){.sh .st.mode{flex:1 1 0}.sh .stabs{width:100%}.st.f{max-width:none;flex-basis:100%}.so .st.f{flex:1 1 40%;min-width:0}.pbd{padding:0 13px}}
 body{overflow-x:hidden}@media(min-width:1500px){:root{--gut:calc(50vw - 660px)}
 .photo figcaption,.intro,section,.band,.stabs,.spn,.srch{padding-left:var(--gut);padding-right:var(--gut)}
 section{padding-top:90px;padding-bottom:30px}
@@ -347,6 +351,7 @@ const LAUNCH=[
 {d:'Sobha',n:'Sobha Sanctuary',l:'Al Yufrah, Dubai',t:'Master community',m:'Jan 2026',s:'Launched'}
 ];
 /* HOT: most in-demand / most marketed projects per developer (snapshot Nov 2026, max 3, fewer if fewer qualify). Monthly refresh with LAUNCH. */
+const lslug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const LOCS=[...new Set(LAUNCH.map(x=>x.l))].sort();
 const HOT={
 Emaar:['Dubai Mansions (Emaar Hills)','Greencrest (Dubai Hills Estate)','Golf Vale (Emaar South)'],
 Damac:['Damac Lagoons','Damac Islands','Damac Riverside Views'],
@@ -358,16 +363,16 @@ Binghatti:['Mercedes-Benz Places','Bugatti Residences','Burj Binghatti Jacob &am
 };
 let MODE='Buy';
 const BED={Apartments:['Studio','1','2','3','4'],Townhouses:['3','4'],Villas:['3','4','5','6','7'],Penthouses:['2','3','4','5+'],Mansions:['5+']},HINT='<span class="hint">Choose a type first</span>';
+const RT=['Apartments','Townhouses','Villas','Mansions','Penthouses'].map(n=>ITEMS.find(x=>x.n===n)).filter(Boolean);const bedRow=n=>BED[n].map(b=>'<a href="#" class="pbd" data-b="'+b+'">'+b+'</a>').join('');
 const bedLbl=b=>b==='Studio'?b:b+(b==='1'?' bedroom':' bedrooms');
 const lrow=(x)=>`<a class="lr" href="#/offplan/${x.d.toLowerCase()}">${x.m===LAUNCH[0].m?'<span class="nw">New</span>':''}<b>${x.n}</b><span class="dv">${x.d}</span><em>${x.l} | ${x.t}</em><small>${x.s} ${x.m}</small></a>`;
 const search=()=>{const lk=(h,t)=>`<a href="${h}">${t}</a>`;
 const tkh=(x)=>DEV.map(d=>`<a href="#/offplan/${d.toLowerCase()}"${x?' tabindex="-1" aria-hidden="true"':''}>${d}</a>`).join('').repeat(6);
-return `<div class="stw"><div class="stabs" role="tablist" aria-label="Find a property">${['Buy','Rent','Off-plan'].map(m=>`<button class="st mode${MODE===m?' on':''}" role="tab" aria-selected="${MODE===m}" data-m="${m}">${m}${m==='Off-plan'?'':' <i>&#9662;</i>'}</button>`).join('')}</div>
-<div class="spn" id="pb" hidden><div class="lab" id="pbl">${MODE==='Rent'?'Rent':'Buy'}: choose a home</div><div class="pg"><div class="lab">Type</div><div class="pl">${ITEMS.filter(x=>['Apartments','Townhouses','Villas','Penthouses','Mansions'].includes(x.n)).map(x=>`<a href="${hr(x)}" class="pty" data-n="${x.n}">${x.n}</a>`).join('')}</div></div><div class="pg"><div class="lab">Bedrooms</div><div class="pl" id="bdp"><span class="hint">Choose a type first</span></div></div></div>
-<div class="stabs s2" aria-label="Filters"><button class="st f" aria-expanded="false" data-p="pc"><span class="fl">Community</span><span class="fv">Any</span><i>&#9662;</i></button><button class="st f" aria-expanded="false" data-p="pt"><span class="fl">Property type</span><span class="fv">Any</span><i>&#9662;</i></button><a class="st f" href="#/t/penthouses"><span class="fl">Penthouses</span><span class="fv">Show all</span></a><button class="st f op" aria-expanded="false" data-p="po"${MODE==='Off-plan'?'':' hidden'}><span class="fl">Developer</span><span class="fv">Any</span><i>&#9662;</i></button></div>
-<div class="tk" id="tk"${MODE==='Off-plan'?'':' hidden'}><div class="tkt">${tkh(0)}${tkh(1)}</div></div>
+return `<div class="stw"><div class="sh"><div class="sr1"><div class="stabs" role="tablist" aria-label="Buy or rent">${['Buy','Rent'].map(m=>`<button class="st mode${MODE===m?' on':''}" role="tab" aria-selected="${MODE===m}" data-m="${m}">${m}</button>`).join('')}</div><div class="tys" aria-label="Home type">${RT.map(x=>`<a href="${hr(x)}" class="pty${x.n==='Apartments'?' on':''}" data-n="${x.n}">${x.n}</a>`).join('')}</div></div>
+<div class="sr2"><div class="bds"><span class="lab">Bedrooms</span><div id="bdp">${bedRow('Apartments')}</div></div><a class="pal" id="pal" href="${hr(RT[0])}">All apartments</a><button class="st f" aria-expanded="false" data-p="pc"><span class="fl">Community</span><span class="fv">Any</span><i>&#9662;</i></button></div></div>
 <div class="spn" id="pc" hidden><div class="lab">Choose a community</div><div class="pl">${C.map(c=>lk('#/c/'+c.s,c.n)).join('')}</div></div>
-<div class="spn" id="pt" hidden>${[['residential','Residential'],['commercial','Commercial'],['land','Land']].map(([g,l])=>`<div class="pg"><div class="lab">${l}</div><div class="pl">${ITEMS.filter(x=>x.g===g).map(x=>lk(hr(x),x.n)).join('')}</div></div>`).join('')}</div>
+<div class="so"><div class="sob"><div class="sot"><b>Off-plan</b><span>New launches, direct from developers</span></div><button class="st f" aria-expanded="false" data-p="po"><span class="fl">Developer</span><span class="fv">Any</span><i>&#9662;</i></button><button class="st f" aria-expanded="false" data-p="pl"><span class="fl">Location</span><span class="fv">Any</span><i>&#9662;</i></button><a class="pal" href="#/offplan">View off-plan</a></div></div>
+<div class="spn" id="pl" hidden><div class="lab">Off-plan by location</div><div class="pl">${LOCS.map(l=>lk('#/offplan/in/'+lslug(l),l)).join('')}</div></div>
 <div class="spn" id="po" hidden><div class="lab">Developers</div><div class="dl">${DEV.map(d=>`<a class="dr" href="#/offplan/${d.toLowerCase()}"><b>${d}</b><span>${(HOT[d]||[]).join('  |  ')}</span></a>`).join('')}</div><div class="lh"><div class="lab">Newly launched</div><span>Updated ${LAUNCH_ASOF}</span></div><div class="lg">${LAUNCH.map(lrow).join('')}</div><div class="nb">Want details on any launch?<a href="#enquire">Enquire</a><a href="#/offplan">See all</a></div></div>
 </div>`};
 /* Heading outline: one H1 per page, no skipped levels. Promoted or demoted tags keep their look through the .as2/.as3 classes. */
@@ -410,7 +415,7 @@ function route(){
  if(!a){
   html=search()+`<section><div class="lab">Search by community</div><h2>Find your place in Dubai</h2><div class="grid">${C.slice(0,6).map(card).join('')}</div><p style="margin:32px 0 0"><a class="lnk" href="#/communities">View all communities &rarr;</a></p></section>`+typesBlock()+`<section><div class="lab">Featured</div><h2>Homes we like right now</h2><div class="grid">${[C[6],{s:'dubai-canal-business-bay',n:'Business Bay Canal',d:'Canal-side apartments with water and skyline views.',t:['Apartments']},C.find(x=>x.s==='downtown-dubai')].map((x,i)=>lst(x,x.t[0],i)).join('')}</div></section>`+primeBlk()+steps()+funnel();
  }else if(a==='offplan'){
-  const d=b?b[0].toUpperCase()+b.slice(1):'';title=(d?d+' off-plan':'Off-plan')+' | Dubai Property Nest';html=head('Off-plan',d?d+' projects':'Off-plan developers','Under-construction homes and payment-plan projects from major Dubai developers.')+`<section style="padding-top:0"><div class="chips"><a href="#/offplan" class="${d?'':'on'}">All</a>${DEV.map(x=>`<a href="#/offplan/${x.toLowerCase()}" class="${x===d?'on':''}">${x}</a>`).join('')}</div>${d&&HOT[d]?`<div class="lab" style="margin:6px 0 0">Top projects</div><div class="dl">${HOT[d].map(x=>`<div class="dr"><b>${x}</b></div>`).join('')}</div><div class="lab" style="margin:26px 0 0">Newly launched</div>`:''}<div class="lg">${(d?LAUNCH.filter(x=>x.d===d):LAUNCH).map(lrow).join('')||'<div class="fact g">No new launches listed for this developer yet. <a href="#enquire">Ask us</a></div>'}</div></section>`+funnel('Buy');
+  const loc=b==='in'?LOCS.find(l=>lslug(l)===c)||'':'',d=b&&b!=='in'?b[0].toUpperCase()+b.slice(1):'';title=(loc?'Off-plan in '+loc:d?d+' off-plan':'Off-plan')+' | Dubai Property Nest';html=head('Off-plan',loc?'Off-plan in '+loc:d?d+' projects':'Off-plan developers','Under-construction homes and payment-plan projects from major Dubai developers.')+`<section style="padding-top:0"><div class="chips"><a href="#/offplan" class="${d||loc?'':'on'}">All</a>${DEV.map(x=>`<a href="#/offplan/${x.toLowerCase()}" class="${x===d?'on':''}">${x}</a>`).join('')}</div><div class="lab" style="margin:6px 0 0">Location</div><div class="chips">${LOCS.map(l=>`<a href="#/offplan/in/${lslug(l)}" class="${l===loc?'on':''}">${l}</a>`).join('')}</div>${d&&HOT[d]?`<div class="lab" style="margin:6px 0 0">Top projects</div><div class="dl">${HOT[d].map(x=>`<div class="dr"><b>${x}</b></div>`).join('')}</div><div class="lab" style="margin:26px 0 0">Newly launched</div>`:''}<div class="lg">${(loc?LAUNCH.filter(x=>x.l===loc):d?LAUNCH.filter(x=>x.d===d):LAUNCH).map(lrow).join('')||'<div class="fact g">No new launches listed here yet. <a href="#enquire">Ask us</a></div>'}</div></section>`+funnel('Buy');
  }else if(a==='communities'){
   title='Dubai Communities | Dubai Property Nest';html=head('Communities','Dubai communities','Choose an area to see the homes we can help you find. More communities are added regularly.')+`<section style="padding-top:2vw"><div class="grid">${C.map(card).join('')}</div></section>`+funnel();
  }else if(a==='c'&&by(b)){
@@ -439,13 +444,9 @@ function route(){
  window.scrollTo(0,0);if(h==="#enquire"){const e=document.getElementById("enquire");if(e)e.scrollIntoView()}
 }
 const q=x=>document.querySelectorAll(x);let pin=null,hT,iT;const shut=()=>{pin=null;q('.spn').forEach(x=>x.hidden=true);q('.st.f').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')})};
-document.addEventListener('click',e=>{if(!e.target.closest('.stw'))return shut();const ty=e.target.closest('.pty'),bd=e.target.closest('.pbd');if(ty){e.preventDefault();q('.pty').forEach(x=>x.classList.toggle('on',x===ty));document.getElementById('bdp').innerHTML=BED[ty.dataset.n].map(b=>'<a href="#" class="pbd" data-b="'+b+'">'+bedLbl(b)+'</a>').join('');return}if(bd){e.preventDefault();const T=document.querySelector('.pty.on');if(!T)return;q('.pbd').forEach(x=>x.classList.toggle('on',x===bd));location.hash=T.getAttribute('href').replace(/^#/,'')+'/'+encodeURIComponent(bd.dataset.b);return}const t=e.target.closest('.st');if(!t)return;
-if(t.dataset.m){MODE=t.dataset.m;const off=MODE==='Off-plan',k=document.getElementById('tk');q('.st.mode').forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});q('.op').forEach(x=>x.hidden=!off);if(k)k.hidden=!off;const was=pin===t.dataset.m;shut();if(!off&&!was){openPb(t.dataset.m);pin=t.dataset.m}idle();if(off){document.getElementById('po').hidden=false;q('.op').forEach(x=>{x.classList.add('on');x.setAttribute('aria-expanded','true')})}return}
+document.addEventListener('click',e=>{if(!e.target.closest('.stw'))return shut();const ty=e.target.closest('.pty'),bd=e.target.closest('.pbd');if(ty){e.preventDefault();q('.pty').forEach(x=>x.classList.toggle('on',x===ty));document.getElementById('bdp').innerHTML=bedRow(ty.dataset.n);const al=document.getElementById('pal');al.href=ty.getAttribute('href');al.textContent='All '+ty.dataset.n.toLowerCase();return}if(bd){e.preventDefault();const T=document.querySelector('.pty.on');if(!T)return;q('.pbd').forEach(x=>x.classList.toggle('on',x===bd));location.hash=T.getAttribute('href').replace(/^#/,'')+'/'+encodeURIComponent(bd.dataset.b);return}const t=e.target.closest('.st');if(!t)return;
+if(t.dataset.m){MODE=t.dataset.m;q('.st.mode').forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});shut();return}
 if(t.dataset.p){const p=document.getElementById(t.dataset.p),o=p.hidden;shut();if(o){p.hidden=false;t.classList.add('on');t.setAttribute('aria-expanded','true')}}});
-const openPb=m=>{const b=document.getElementById('pb'),l=document.getElementById('pbl');if(!b)return;l.textContent=m+': choose a home';b.hidden=false;q('.pty').forEach(x=>x.classList.remove('on'));const bp=document.getElementById('bdp');if(bp)bp.innerHTML=HINT};
-const idle=()=>{clearTimeout(iT);if(pin)iT=setTimeout(()=>{const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select')&&a.closest('.stw'))return idle();shut()},30000)};
-document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('.st.mode:not([data-m="Off-plan"]),#pb');if(!t)return;clearTimeout(hT);if(!pin&&t.dataset.m)openPb(t.dataset.m)});
-document.addEventListener('mouseout',e=>{const t=e.target.closest&&e.target.closest('.st.mode,#pb');if(!t||pin)return;const to=e.relatedTarget;if(to&&to.closest&&to.closest('.st.mode:not([data-m="Off-plan"]),#pb'))return;clearTimeout(hT);hT=setTimeout(()=>{if(!pin){const b=document.getElementById('pb');if(b)b.hidden=true}},250)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 document.addEventListener('input',e=>{const g=e.target.closest&&e.target.closest('.cn');if(!g)return;const a=[...g.querySelectorAll('input')],ok=a.some(x=>x.value.trim());a.forEach(x=>{x.setCustomValidity(ok?'':'Please add a mobile or WhatsApp number');x.required=!ok})});
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const d=Object.fromEntries(new FormData(f));
