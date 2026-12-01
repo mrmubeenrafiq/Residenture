@@ -174,6 +174,17 @@ header>a>.lg{display:none}
 .ddp.wide a:not(.all)::before{content:'';position:absolute;left:0;top:50%;width:3px;height:14px;margin-top:-7px;background:var(--gold)}
 }
 .hint{font:500 14px Montserrat,Arial,sans-serif;color:#4A4A4A}.pbd.on,.pty.on{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}.pty.on{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}.pg{border-left:2px solid var(--gold);padding:2px 0 2px 14px;margin:14px 0}.pg .lab{margin:0 0 6px}.st i{font-style:normal;font-size:10px;margin-left:4px}
+.stabs:not(.s2) .st{border-color:var(--navy);margin-left:-1px;text-align:center}.stabs:not(.s2) .st:first-child{margin-left:0}.stabs:not(.s2){gap:0}
+.stabs.s2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;overflow:visible;padding-top:0}
+.stabs.s2 .st.f{display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:relative;text-align:left;text-transform:none;letter-spacing:0;border:1px solid #d9d2c0;margin:0 -1px -1px 0;padding:12px 30px 12px 14px;min-width:0}
+.stabs.s2 .st.f[hidden]{display:none}
+.stabs.s2 .fl{font:500 11px Montserrat,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.stabs.s2 .fv{font:600 14px Montserrat,Arial,sans-serif;color:var(--navy)}
+.stabs.s2 .st.f i{position:absolute;right:12px;top:50%;margin:-6px 0 0;color:var(--navy)}
+.stabs.s2 .st.f:hover,.stabs.s2 .st.f.on{background:#fff;border-color:var(--navy);z-index:1}
+.stabs.s2:has(.op[hidden]) .st.f[href]{grid-column:1/-1}
+@media(min-width:700px){.stabs.s2{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:760px}.stabs.s2:has(.op[hidden]) .st.f[href]{grid-column:auto}}
+@media(max-width:699px){.stabs:not(.s2) .st{flex:1 1 0;padding-left:8px;padding-right:8px}}
 body{overflow-x:hidden}@media(min-width:1500px){:root{--gut:calc(50vw - 660px)}
 .photo figcaption,.intro,section,.band,.stabs,.spn,.srch{padding-left:var(--gut);padding-right:var(--gut)}
 section{padding-top:90px;padding-bottom:30px}
@@ -353,7 +364,7 @@ const search=()=>{const lk=(h,t)=>`<a href="${h}">${t}</a>`;
 const tkh=(x)=>DEV.map(d=>`<a href="#/offplan/${d.toLowerCase()}"${x?' tabindex="-1" aria-hidden="true"':''}>${d}</a>`).join('').repeat(6);
 return `<div class="stw"><div class="stabs" role="tablist" aria-label="Find a property">${['Buy','Rent','Off-plan'].map(m=>`<button class="st mode${MODE===m?' on':''}" role="tab" aria-selected="${MODE===m}" data-m="${m}">${m}${m==='Off-plan'?'':' <i>&#9662;</i>'}</button>`).join('')}</div>
 <div class="spn" id="pb" hidden><div class="lab" id="pbl">${MODE==='Rent'?'Rent':'Buy'}: choose a home</div><div class="pg"><div class="lab">Type</div><div class="pl">${ITEMS.filter(x=>['Apartments','Townhouses','Villas','Penthouses','Mansions'].includes(x.n)).map(x=>`<a href="${hr(x)}" class="pty" data-n="${x.n}">${x.n}</a>`).join('')}</div></div><div class="pg"><div class="lab">Bedrooms</div><div class="pl" id="bdp"><span class="hint">Choose a type first</span></div></div></div>
-<div class="stabs s2" aria-label="Filters"><button class="st f" aria-expanded="false" data-p="pc">Community <i>&#9662;</i></button><button class="st f" aria-expanded="false" data-p="pt">Property type <i>&#9662;</i></button><a class="st f" href="#/t/penthouses">Penthouses</a><button class="st f op" aria-expanded="false" data-p="po"${MODE==='Off-plan'?'':' hidden'}>Developer <i>&#9662;</i></button></div>
+<div class="stabs s2" aria-label="Filters"><button class="st f" aria-expanded="false" data-p="pc"><span class="fl">Community</span><span class="fv">Any</span><i>&#9662;</i></button><button class="st f" aria-expanded="false" data-p="pt"><span class="fl">Property type</span><span class="fv">Any</span><i>&#9662;</i></button><a class="st f" href="#/t/penthouses"><span class="fl">Penthouses</span><span class="fv">Show all</span></a><button class="st f op" aria-expanded="false" data-p="po"${MODE==='Off-plan'?'':' hidden'}><span class="fl">Developer</span><span class="fv">Any</span><i>&#9662;</i></button></div>
 <div class="tk" id="tk"${MODE==='Off-plan'?'':' hidden'}><div class="tkt">${tkh(0)}${tkh(1)}</div></div>
 <div class="spn" id="pc" hidden><div class="lab">Choose a community</div><div class="pl">${C.map(c=>lk('#/c/'+c.s,c.n)).join('')}</div></div>
 <div class="spn" id="pt" hidden>${[['residential','Residential'],['commercial','Commercial'],['land','Land']].map(([g,l])=>`<div class="pg"><div class="lab">${l}</div><div class="pl">${ITEMS.filter(x=>x.g===g).map(x=>lk(hr(x),x.n)).join('')}</div></div>`).join('')}</div>
