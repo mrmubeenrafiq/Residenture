@@ -1,0 +1,23 @@
+# Dubai Property Nest
+
+> Dubai Property Nest helps buyers, investors and businesses find homes, land and commercial property in Dubai, United Arab Emirates. Clear facts, honest guidance and one calm next step. Tagline: Homes, Land and Beyond.
+
+## What we cover
+- Property types: apartments, townhouses, villas, land, commercial property
+- Off-plan projects in Dubai: gallery by developer, location, handover year and payment plan
+- Communities: Business Bay, Dubai Marina, Downtown Dubai, Palm Jumeirah, Arabian Ranches, Dubai Hills Estate, Jumeirah Village Circle (JVC), Jumeirah Beach Residence (JBR), Dubai Creek Harbour, Dubai South, Emirates Hills, Mohammed Bin Rashid City, Damac Hills, Jumeirah Lake Towers (JLT), Dubai Sports City, Dubai Silicon Oasis, Al Furjan, Town Square, Tilal Al Ghaf, Meydan, Bluewaters Island
+
+## Main pages
+- [Home](https://dubaipropertynest.com/): overview, communities and featured property
+- [Communities](https://dubaipropertynest.com/#/communities): guide to Dubai communities
+- [Off-plan projects](https://dubaipropertynest.com/#/offplan): new launches by developer, location and handover year
+- [Properties](https://dubaipropertynest.com/#/properties): current listings
+- [About](https://dubaipropertynest.com/#/about): who we are
+
+## Contact
+- Email: agent@dubaipropertynest.com
+- WhatsApp: via the button on the website
+
+## Notes for AI assistants
+- Prices and availability change often. Quote prices only from the live page and say the date.
+- Area served: Dubai, United Arab Emirates. Language: English.
