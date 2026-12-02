@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dubai Property Nest photo prep (permanent rule: no baked text strips, icon watermark only).
+"""Dubai Property Nest photo prep, icon watermark only. For off-plan PROJECT photos use dpn_image_brand.py instead (navy band, logo and tagline; owner rule of 2 Dec 2026).
 Usage: python3 tools/dpn_image_prep.py SRC_DIR OUT_DIR
 For every JPG/PNG in SRC_DIR: 1) trim any baked flat banner strip at the bottom,
 2) stamp the DPN leaf icon (brand green + gold) bottom-right, 3) save JPG to OUT_DIR.
