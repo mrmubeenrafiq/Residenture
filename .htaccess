@@ -1,0 +1,6 @@
+# Make browsers re-check the page on every visit, so visitors never see an old copy.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
