@@ -283,7 +283,7 @@ header{padding-top:30px}@media(min-width:1320px){header{padding-top:28px;padding
 <div id="v"><!--pre--><section><div class="lab">List with us</div><h1 style="font-size:clamp(32px,4.45vw,57px)">List your property</h1><p class="sub">One short form. We reply the same day.</p></section><section id="lf" style="padding-top:0" aria-live="polite"><div class="lfg"><div class="lab">I want to</div><div class="lfc"><button type="button" class="lfo" data-k="goal" data-v="Sell">Sell</button><button type="button" class="lfo" data-k="goal" data-v="Rent out">Rent out</button></div></div></section><!--/pre--></div>
 <div class="note" id="enquire">
 <p>Prefer WhatsApp?<small>Message us directly and we will reply with clear options.</small></p>
-<a class="btn" href="https://wa.me/971526866137" target="_blank" rel="noopener">Message us on WhatsApp</a>
+<a class="btn" href="https://wa.me/971565879150" target="_blank" rel="noopener">Message us on WhatsApp</a>
 <a class="lnk" href="#/properties" style="margin-top:4px">Browse current listings &rarr;</a>
 </div>
 </main>
@@ -412,7 +412,7 @@ const lfRender=()=>{const box=$('#lf');if(!box)return;box.querySelectorAll('[nam
 const lfShow=box=>{box.querySelectorAll('[data-w]').forEach(d=>{const [k,v]=d.dataset.w.split('='),on=(box.querySelector('[name="'+k+'"]')||{}).value===v;d.hidden=!on;d.querySelectorAll('input,select').forEach(x=>x.disabled=!on)});
  const w=box.querySelector('[name=wa]'),m=box.querySelector('[name=email]');const k=box.querySelector('[name=cc]');if(w&&m){w.required=!m.value.trim();m.required=!w.value.trim();if(k)k.required=w.required||!!w.value.trim()}};
 const lfSend=()=>{const a=LF.a,L=[['I want to',a.goal],['Property',[a.type,a.sub].filter(Boolean).join(', ')],['Community',a.community],['Bedrooms',a.bd],['View',a.view],['Size (sq ft)',a.size],['Vacant',a.vac==='On a date'?a.vdate:a.vac],['Asking price (AED)',a.price],['Name',a.name],['WhatsApp',a.wa?(a.cc||'')+' '+a.wa:''],['Email',a.email]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n'),sub='Listing: '+a.goal+' '+(a.sub||a.type)+(a.community?' ('+a.community+')':'');
- $('#lf').innerHTML=`<h2 class="lfq">Thank you, ${esc(a.name.split(' ')[0])}</h2><div class="note"><p>Your email app should open with your details.<small>Just press send. If it does not open, use WhatsApp.</small></p><a class="btn" href="https://wa.me/971526866137?text=${encodeURIComponent(sub+'\n'+L)}" target="_blank" rel="noopener">Send on WhatsApp</a></div>`;
+ $('#lf').innerHTML=`<h2 class="lfq">Thank you, ${esc(a.name.split(' ')[0])}</h2><div class="note"><p>Your email app should open with your details.<small>Just press send. If it does not open, use WhatsApp.</small></p><a class="btn" href="https://wa.me/971565879150?text=${encodeURIComponent(sub+'\n'+L)}" target="_blank" rel="noopener">Send on WhatsApp</a></div>`;
  location.href='mailto:'+E+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(L)};
 const lfInit=()=>{LF.a={};const box=$('#lf');lfRender();
  box.addEventListener('click',e=>{const o=e.target.closest('.lfo');if(!o)return;const a=LF.a,k=o.dataset.k;box.querySelectorAll('[name]').forEach(el=>{if(!el.disabled)a[el.name]=el.value});
