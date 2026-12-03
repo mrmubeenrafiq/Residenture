@@ -310,6 +310,35 @@ def parse(text):
     return d
 
 
+# Outreach list spellings -> the names owners and buyers use (same fixes as the outreach templates).
+TFIX = {'aykon city-tower a': 'Aykon City Tower A', 'aykon city-tower b': 'Aykon City Tower B', 'aykon city (2) -tower c': 'Aykon City Tower C',
+        'atria ra': 'The Atria', 'atria sa': 'The Atria', 'ag tower': 'AG Tower', 'mag 318': 'MAG 318', 'dt1': 'DT1', 'xl tower': 'XL Tower',
+        'court': 'The Court Tower', 'prive by damac (a)': 'Prive by Damac', 'prive by damac (b)': 'Prive by Damac',
+        'churchill tower 2-residential': 'Churchill Residency', 'millennium binghatti residences business bay': 'Millennium Binghatti Residences',
+        'kempinski residences business bay': 'Kempinski Residences', 'u-bora tower 1': 'U-Bora Tower'}
+
+
+def tower_name(t):
+    t = (t or '').strip()
+    return TFIX.get(t.lower(), t)
+
+
+def unit_no(u, tower):
+    """'Aykon City-Tower B 1701' -> '1701' (the list repeats the building name before other units)."""
+    u = (u or '').strip()
+    if tower and u.lower().startswith(tower.strip().lower()): u = u[len(tower.strip()):].strip(' -')
+    m = re.search(r'([A-Za-z]?\d{2,5}[A-Za-z]?)$', u)
+    return m.group(1) if m else u
+
+
+def beds_of(rooms):
+    r = str(rooms or '').strip().lower()
+    if not r: return ''
+    if r.startswith('0') or 'studio' in r: return 'Studio'
+    m = re.match(r'(\d)', r)
+    return m.group(1) if m else ''
+
+
 def pool_row(email):
     p = os.path.join(SH, 'pool_safe_to_send.csv')
     if not os.path.exists(p): return None
@@ -362,22 +391,24 @@ def intake():
             done.add(key); continue
         d = parse(body or '')
         pr = pool_row(email)
-        if not pr and not d.get('type') and not d.get('units'):
-            done.add(key); continue           # not about a property: leave it to the Reply Desk
+        if not pr and not (d.get('type') and (d.get('units') or d.get('beds')) and d.get('price')):
+            done.add(key); continue           # not an owner we wrote to, and no clear property: the Reply Desk handles it
         towers = []
         if pr:
             towers.append((pr.get('main_building', ''), pr.get('main_unit', ''), pr.get('rooms', '')))
             ob = [x.strip() for x in (pr.get('other_buildings') or '').split(';')]
             ou = [x.strip() for x in (pr.get('other_units') or '').split(';')]
             for i, u in enumerate(ou):
-                if u: towers.append((ob[i] if i < len(ob) and ob[i] else pr.get('main_building', ''), u, ''))
+                if u:
+                    b_ = ob[i] if i < len(ob) and ob[i] else pr.get('main_building', '')
+                    towers.append((b_, unit_no(u, b_), ''))
         for u in d.get('units', []):
             if not any(u == t[1] for t in towers): towers.append((towers[0][0] if towers else '', u, ''))
         if not towers: towers = [('', '', '')]
         note = re.sub(r'\s+', ' ', body or '')[:600]
         for tw, un, rooms in towers:
-            L = dict(d); L['tower'] = tw; L['unit'] = un; L['notes'] = 'From email: ' + note
-            if rooms and not L.get('beds'): L['beds'] = 'Studio' if str(rooms).strip() in ('0', 'studio', 'Studio') else str(rooms).strip()
+            L = dict(d); L['tower'] = tower_name(tw); L['unit'] = unit_no(un, tw); L['notes'] = 'From email: ' + note
+            if rooms and not L.get('beds'): L['beds'] = beds_of(rooms)
             if tw and not L.get('type'): L['type'] = 'Apartment'
             L['community'] = (pr or {}).get('community', '') or ('Business Bay' if pr else '')  # outreach pool is the Business Bay list
             if not DRY: add_owner_listing(c, (pr or {}).get('full_name', '') or (pr or {}).get('names', '') or name or '', email, d.get('phone') or (pr or {}).get('mobile', ''), 'outreach-reply', L)
