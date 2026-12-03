@@ -354,7 +354,7 @@ def intake():
     sys.path.insert(0, os.path.join(SH, '_tools'))
     import vault_mail
     n = 0
-    for uid, frm, name, body in vault_mail.inbox_replies(since_days=60):
+    for uid, frm, name, body in vault_mail.inbox_replies(since_days=60, skip=done):
         key = str(uid)
         if key in done: continue
         email = (frm or '').strip().lower()
