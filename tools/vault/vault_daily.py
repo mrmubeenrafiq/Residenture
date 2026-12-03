@@ -419,6 +419,24 @@ def intake():
     print('intake done, listings added or updated:', n)
 
 
+def reset_intake():
+    """Rebuilds the entries that came from owner email replies (keeps website listings, notes made on other entries)."""
+    c = con()
+    ids = [r[0] for r in c.execute("SELECT id FROM listings WHERE source='outreach-reply'")]
+    for i in ids:
+        c.execute("DELETE FROM prices WHERE listing_id=?", (i,))
+        c.execute("DELETE FROM events WHERE listing_id=?", (i,))
+    c.execute("DELETE FROM listings WHERE source='outreach-reply'")
+    c.execute("DELETE FROM owners WHERE source='outreach-reply' AND id NOT IN (SELECT owner_id FROM listings)")
+    c.commit()
+    p_ = os.path.join(VD, 'intake_done.json')
+    if os.path.exists(p_): os.remove(p_)
+    print('reset: removed', len(ids), 'email entries')
+    intake()
+    for r in c.execute("SELECT l.id, l.type, l.beds, l.tower, l.unit, l.price FROM listings l WHERE source='outreach-reply'"):
+        print(tuple(r))
+
+
 # ---------------- morning summary ----------------
 def summary():
     c = con()
@@ -468,4 +486,4 @@ def backup():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'run'
-    {'run': run, 'intake': intake, 'summary': summary, 'backup': backup}[cmd]()
+    {'run': run, 'intake': intake, 'summary': summary, 'backup': backup, 'reset-intake': reset_intake}[cmd]()
