@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS owners(id INTEGER PRIMARY KEY, name TEXT DEFAULT '', email TEXT DEFAULT '', phone TEXT DEFAULT '',
+  source TEXT DEFAULT '', notes TEXT DEFAULT '', created TEXT, updated TEXT, token TEXT UNIQUE, unsub INTEGER DEFAULT 0,
+  other_asked_at TEXT, other_asked_n INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS listings(id INTEGER PRIMARY KEY, owner_id INTEGER REFERENCES owners(id), goal TEXT DEFAULT '',
+  type TEXT DEFAULT '', sub TEXT DEFAULT '', segment TEXT DEFAULT 'Residential', community TEXT DEFAULT '', tower TEXT DEFAULT '',
+  unit TEXT DEFAULT '', beds TEXT DEFAULT '', view TEXT DEFAULT '', size INTEGER, price INTEGER, vacant_on TEXT DEFAULT '',
+  lease_end TEXT DEFAULT '', notes TEXT DEFAULT '', status TEXT DEFAULT 'available', source TEXT DEFAULT '', created TEXT, updated TEXT,
+  last_sent_at TEXT, last_sent_what TEXT DEFAULT '', last_reply_at TEXT, last_reply_what TEXT DEFAULT '', silences INTEGER DEFAULT 0,
+  token TEXT UNIQUE);
+CREATE TABLE IF NOT EXISTS prices(id INTEGER PRIMARY KEY, listing_id INTEGER, at TEXT, price INTEGER);
+CREATE TABLE IF NOT EXISTS reqs(id INTEGER PRIMARY KEY, name TEXT DEFAULT '', email TEXT DEFAULT '', phone TEXT DEFAULT '',
+  intent TEXT DEFAULT '', type TEXT DEFAULT '', beds TEXT DEFAULT '', community TEXT DEFAULT '', budget TEXT DEFAULT '',
+  move_in TEXT DEFAULT '', nationality TEXT DEFAULT '', source TEXT DEFAULT '', details TEXT DEFAULT '', status TEXT DEFAULT 'open',
+  hot INTEGER DEFAULT 0, created TEXT, updated TEXT, last_sent_at TEXT, followups INTEGER DEFAULT 0, token TEXT UNIQUE, unsub INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, listing_id INTEGER, owner_id INTEGER, req_id INTEGER, at TEXT, kind TEXT, detail TEXT);
+CREATE TABLE IF NOT EXISTS outbox(id INTEGER PRIMARY KEY, kind TEXT, to_addr TEXT, listing_id INTEGER, owner_id INTEGER, req_id INTEGER,
+  at TEXT, status TEXT, subject TEXT);
+CREATE TABLE IF NOT EXISTS hits(ip TEXT, at INTEGER);
+CREATE INDEX IF NOT EXISTS i_l_owner ON listings(owner_id);
+CREATE INDEX IF NOT EXISTS i_e_l ON events(listing_id);
+CREATE INDEX IF NOT EXISTS i_o_kind ON outbox(kind, listing_id);
