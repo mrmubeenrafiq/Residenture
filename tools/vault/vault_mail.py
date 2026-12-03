@@ -31,6 +31,7 @@ def inbox_replies(since_days=60, skip=()):
         fa = (f.get('address', '') if isinstance(f, dict) else str(f)).lower()
         nm = f.get('name', '') if isinstance(f, dict) else ''
         if not fa or fa.endswith('@dubaipropertynest.com') or re.search(r'mailer-daemon|postmaster|no-?reply', fa): continue
+        if re.search(_AUTO, str(m.get('subject', '')), re.I): continue      # out-of-office and other auto replies
         t = _api('/folders/INBOX/messages/%s/text' % uid)
         t = t.get('data', t)
         body = str(t.get('plain') or t.get('text') or '')
