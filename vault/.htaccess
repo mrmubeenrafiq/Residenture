@@ -1,0 +1,9 @@
+# Private area: no caching, no indexing, never list files.
+Options -Indexes
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-store"
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+<FilesMatch "^(lib\.php|schema\.sql)$">
+  Require all denied
+</FilesMatch>

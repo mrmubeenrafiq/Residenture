@@ -2,6 +2,8 @@
 User-agent: *
 Allow: /
 Disallow: /tools/
+Disallow: /vault/
+Disallow: /api/
 
 # AI search and answer engines (explicitly allowed)
 User-agent: GPTBot
@@ -18,5 +20,7 @@ User-agent: Bingbot
 User-agent: CCBot
 Allow: /
 Disallow: /tools/
+Disallow: /vault/
+Disallow: /api/
 
 Sitemap: https://dubaipropertynest.com/sitemap.xml
