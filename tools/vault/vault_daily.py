@@ -4,6 +4,7 @@
 #   python3 vault_daily.py intake [--dry] owner email replies with property details -> vault entries
 #   python3 vault_daily.py summary [--dry] morning summary to the owner of the business
 #   python3 vault_daily.py backup         dated copy of the database + CSV, keeps 30 days
+#   python3 vault_daily.py snapshot       one JSON line (listings, owners, client needs) for the owner's private Claude artifact; no emails or tokens
 # Tone rule: every message is polite, humble and warm. No pressure, no warnings, one clear next step, stop link always.
 import csv, datetime as dt, json, os, re, secrets, shutil, sqlite3, sys
 
@@ -484,6 +485,25 @@ def backup():
     print('backup ok', day)
 
 
+def snapshot():
+    """Print one line 'VAULTJSON {...}' read by the cloud task that refreshes the owner's private artifact.
+    Leaves out emails, tokens and notes on purpose; keeps names and phones so the owner can WhatsApp from the page."""
+    c = con()
+    pick = lambda rows, keys: [{k: r[k] for k in keys} for r in rows]
+    O = pick(c.execute("SELECT * FROM owners WHERE unsub=0").fetchall(), ['id', 'name', 'phone', 'source', 'created'])
+    L = pick(c.execute("SELECT * FROM listings").fetchall(),
+             ['id', 'owner_id', 'goal', 'type', 'sub', 'segment', 'community', 'tower', 'unit', 'beds', 'view', 'size', 'price',
+              'vacant_on', 'lease_end', 'status', 'source', 'created', 'updated', 'last_sent_at', 'last_sent_what',
+              'last_reply_at', 'last_reply_what'])
+    R = pick(c.execute("SELECT * FROM reqs WHERE unsub=0").fetchall(),
+             ['id', 'name', 'phone', 'intent', 'type', 'beds', 'community', 'budget', 'move_in', 'nationality', 'source', 'status',
+              'hot', 'created', 'last_sent_at', 'followups'])
+    since = (NOW - dt.timedelta(days=7)).strftime('%Y-%m-%d %H:%M:%S')
+    E = pick(c.execute("SELECT listing_id, req_id, at, kind FROM events WHERE at>=? ORDER BY at DESC LIMIT 40", (since,)).fetchall(),
+             ['listing_id', 'req_id', 'at', 'kind'])
+    print('VAULTJSON ' + json.dumps({'at': now(), 'owners': O, 'listings': L, 'reqs': R, 'events': E}, separators=(',', ':'), ensure_ascii=False))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'run'
-    {'run': run, 'intake': intake, 'summary': summary, 'backup': backup, 'reset-intake': reset_intake}[cmd]()
+    {'run': run, 'intake': intake, 'summary': summary, 'backup': backup, 'reset-intake': reset_intake, 'snapshot': snapshot}[cmd]()
