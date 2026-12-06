@@ -487,7 +487,7 @@ def backup():
 
 def snapshot():
     """Print one line 'VAULTJSON {...}' read by the cloud task that refreshes the owner's private artifact.
-    Leaves out tokens and notes; keeps names, emails and phones so the owner can reach people from his private page."""
+    Leaves out tokens and listing notes; keeps names, emails and phones so the owner can reach people from his private page."""
     c = con()
     pick = lambda rows, keys: [{k: r[k] for k in keys} for r in rows]
     O = pick(c.execute("SELECT * FROM owners WHERE unsub=0").fetchall(), ['id', 'name', 'email', 'phone', 'source', 'created'])
@@ -498,8 +498,8 @@ def snapshot():
     for l, r in zip(L, c.execute("SELECT notes FROM listings ORDER BY id").fetchall()):  # only the "Vacant: ..." line of the notes, nothing else
         l['vac'] = next((x[8:].strip() for x in (r['notes'] or '').splitlines() if x.startswith('Vacant: ')), '')
     R = pick(c.execute("SELECT * FROM reqs WHERE unsub=0").fetchall(),
-             ['id', 'name', 'phone', 'intent', 'type', 'beds', 'community', 'budget', 'move_in', 'nationality', 'source', 'status',
-              'hot', 'created', 'last_sent_at', 'followups'])
+             ['id', 'name', 'email', 'phone', 'intent', 'type', 'beds', 'community', 'budget', 'move_in', 'nationality', 'source', 'status',
+              'hot', 'created', 'last_sent_at', 'followups', 'details'])  # details = the form answers, for the master table
     since = (NOW - dt.timedelta(days=7)).strftime('%Y-%m-%d %H:%M:%S')
     E = pick(c.execute("SELECT listing_id, req_id, at, kind FROM events WHERE at>=? ORDER BY at DESC LIMIT 40", (since,)).fetchall(),
              ['listing_id', 'req_id', 'at', 'kind'])
