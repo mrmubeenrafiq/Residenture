@@ -91,7 +91,7 @@ $L = db()->query('SELECT * FROM listings ORDER BY created DESC, id DESC')->fetch
 // Days until vacant: a picked date, else the form's choice kept in notes ("Vacant now" and so on); null when unknown.
 function vac_days(array $l, int $t): ?int { if ($l['vacant_on']) return (int)floor((strtotime($l['vacant_on']) - $t) / 86400);
   $w = ['Vacant now' => 0, 'Within 1 month' => 30, 'In 2 to 3 months' => 75]; return preg_match('/^Vacant: (.+)$/m', (string)$l['notes'], $m) && isset($w[trim($m[1])]) ? $w[trim($m[1])] : null; }
-$R = db()->query('SELECT * FROM reqs ORDER BY created DESC, id DESC')->fetchAll();
+$R = db()->query('SELECT * FROM reqs WHERE status<>"moved" ORDER BY created DESC, id DESC')->fetchAll();
 function ago(?string $t): string { if (!$t) return 'never'; $d = (int)floor((time() - strtotime($t)) / 86400); return $d <= 0 ? 'today' : ($d === 1 ? 'yesterday' : "$d days ago"); }
 function aed($p, string $goal = ''): string { return $p ? 'AED ' . number_format((int)$p) . ($goal === 'Rent out' ? ' per year' : '') : '[PRICE]'; }
 function title(array $l): string { $b = $l['beds'] !== '' ? ($l['beds'] === 'Studio' ? 'Studio' : $l['beds'] . ' bed ') : ''; return trim($b . ' ' . strtolower($l['type'] ?: 'property') . ($l['tower'] ? ', ' . $l['tower'] : '') . ($l['unit'] ? ' ' . $l['unit'] : '')); }
