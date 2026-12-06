@@ -40,7 +40,7 @@ if ($kind === 'list') {
 // An owner offering a property (sell, lease out, sub-lease out) from an enquiry form is a listing, not a need.
 $i = strtolower($g('i', 40));
 $goal = in_array($i, ['sell', 'land-sell'], true) ? 'Sell'
-  : (in_array($i, ['let-home', 'lease-out', 'land-leaseout', 'sub-lease out'], true) ? 'Rent out' : '');
+  : (in_array($i, ['let-home', 'lease-out', 'sub-lease out'], true) ? 'Rent out' : '');
 if ($goal !== '' && in_array($kind, ['xlead', 'clead'], true)) {
   $type = $g('ty') ?: ($g('lt') ?: ($g('ot') ?: ($g('ct') ?: $g('pt'))));
   $notes = []; foreach ($a as $k => $v) if (is_string($v) && trim($v) !== '' && preg_match('/\s/', (string)$k)) $notes[] = clean($k, 40) . ': ' . clean($v, 300);
