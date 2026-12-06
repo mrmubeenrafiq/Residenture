@@ -26,7 +26,20 @@ foreach ($a as $k => $v) { if (!is_string($v)) continue;
 if ($kind === 'list' && $g('wa') !== '') { // add the country code unless the number already starts with it
   $cc = digits($g('cc', 6)); $wa = ltrim(digits($g('wa', 20)), '0');
   $phone = ($cc !== '' && strpos($wa, $cc) !== 0) ? $cc . $wa : $wa; }
+if ($kind !== 'list' && $g('w') !== '' && $g('wc') !== '' && digits($phone) === digits($g('w'))) { // general form: country code box + number box
+  $cc = digits($g('wc', 6)); $w = ltrim(digits($g('w', 20)), '0');
+  $phone = strpos($w, $cc) === 0 ? $w : $cc . $w; }
 if ($email === '' && strlen(digits($phone)) < 7) { http_response_code(422); echo '{"ok":false}'; exit; }
+
+// An owner who wants to sell, rent out or lease out on a general form is a LISTING, not a buyer or tenant need.
+$goal = seller_goal($kind, $g('i', 40));
+if ($goal !== '') {
+  $L = seller_listing($kind, $a, $goal);
+  $o = owner_upsert($g('name', 80), $email, $phone, 'website');
+  $lid = listing_upsert($o, $L, 'website ' . $kind);
+  ev($lid, $o, null, 'form', clean(implode("\n", array_map(fn($k, $v) => "$k: " . (is_string($v) ? $v : ''), array_keys($a), $a)), 2000));
+  echo json_encode(['ok' => true]); exit;
+}
 
 if ($kind === 'list') {
   $vac = $g('vac') === 'On a date' ? $g('vdate', 20) : $g('vac', 40);
