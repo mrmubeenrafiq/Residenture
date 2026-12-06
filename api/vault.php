@@ -41,7 +41,7 @@ if ($kind === 'list') {
 $lines = []; foreach ($a as $k => $v) if (is_string($v) && trim($v) !== '' && $k !== 'hp') $lines[] = clean($k, 40) . ': ' . clean($v, 300);
 $details = implode("\n", array_slice($lines, 0, 30));
 $pick = function (array $keys) use ($a) { foreach ($a as $k => $v) foreach ($keys as $want) if (is_string($v) && stripos((string)$k, $want) !== false) return clean($v); return ''; };
-$name = $pick(['name']); $intent = $pick(['want to', 'intent', 'looking']); $type = $pick(['type', 'property']); $beds = $pick(['bed']);
+$name = $pick(['name']); $intent = $pick(['want to', 'like to', 'intent', 'looking']); $type = $pick(['type', 'property']); $beds = $pick(['bed']);
 $comm = $pick(['communit', 'location', 'area']); $budget = $pick(['budget', 'investment', 'range', 'price']); $move = $pick(['move', 'when']);
 // Same person sending again within a day updates the same need instead of making a copy.
 $q = db()->prepare('SELECT id FROM reqs WHERE ((email<>"" AND email=?) OR (phone<>"" AND phone=?)) AND created>? LIMIT 1');
