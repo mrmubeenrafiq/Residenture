@@ -86,9 +86,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // ---------- helpers ----------
-$owners = []; foreach (db()->query('SELECT * FROM owners') as $o) $owners[$o['id']] = $o;
-$L = db()->query('SELECT * FROM listings')->fetchAll();
-$R = db()->query('SELECT * FROM reqs')->fetchAll();
+$owners = []; foreach (db()->query('SELECT * FROM owners ORDER BY created DESC, id DESC') as $o) $owners[$o['id']] = $o; // newest first everywhere
+$L = db()->query('SELECT * FROM listings ORDER BY created DESC, id DESC')->fetchAll();
+// Days until vacant: a picked date, else the form's choice kept in notes ("Vacant now" and so on); null when unknown.
+function vac_days(array $l, int $t): ?int { if ($l['vacant_on']) return (int)floor((strtotime($l['vacant_on']) - $t) / 86400);
+  $w = ['Vacant now' => 0, 'Within 1 month' => 30, 'In 2 to 3 months' => 75]; return preg_match('/^Vacant: (.+)$/m', (string)$l['notes'], $m) && isset($w[trim($m[1])]) ? $w[trim($m[1])] : null; }
+$R = db()->query('SELECT * FROM reqs ORDER BY created DESC, id DESC')->fetchAll();
 function ago(?string $t): string { if (!$t) return 'never'; $d = (int)floor((time() - strtotime($t)) / 86400); return $d <= 0 ? 'today' : ($d === 1 ? 'yesterday' : "$d days ago"); }
 function aed($p, string $goal = ''): string { return $p ? 'AED ' . number_format((int)$p) . ($goal === 'Rent out' ? ' per year' : '') : '[PRICE]'; }
 function title(array $l): string { $b = $l['beds'] !== '' ? ($l['beds'] === 'Studio' ? 'Studio' : $l['beds'] . ' bed ') : ''; return trim($b . ' ' . strtolower($l['type'] ?: 'property') . ($l['tower'] ? ', ' . $l['tower'] : '') . ($l['unit'] ? ' ' . $l['unit'] : '')); }
@@ -108,7 +111,7 @@ function matches(array $r, array $L): array {
   usort($out, fn($a, $b) => $b[0] <=> $a[0]); return array_slice(array_column($out, 1), 0, 3);
 }
 function card(array $l, array $o, string $WA): void {
-  $mis = missing($l, $o); $d = dot($l); $vac = $l['vacant_on'] ? ' · Vacant ' . date('j M', strtotime($l['vacant_on'])) : '';
+  $mis = missing($l, $o); $d = dot($l); $vac = $l['vacant_on'] ? ' · Vacant ' . date('j M', strtotime($l['vacant_on'])) : (preg_match('/^Vacant: (.+)$/m', (string)$l['notes'], $vm) ? ' · ' . $vm[1] : '');
   $txt = "Hello" . ($o['name'] ? ' ' . explode(' ', $o['name'])[0] : '') . ", this is Dubai Property Nest. Thank you for trusting us with your " . title($l) . ". May I kindly ask if it is still available?"; ?>
   <article class="card" data-s="<?= h(strtolower(implode(' ', [$l['community'], $l['tower'], $l['unit'], $l['type'], $l['beds'], $l['sub'], $o['name']]))) ?>" data-goal="<?= h($l['goal']) ?>" data-seg="<?= h($l['segment']) ?>" data-st="<?= h($l['status']) ?>" data-p="<?= priority($l) ?>" data-mis="<?= $mis ? 1 : 0 ?>" data-vac="<?= h($l['vacant_on']) ?>">
     <div class="lab"><span class="dot <?= $d ?>"></span><?= h($l['community'] ?: $l['tower'] ?: 'Location missing') ?> · <?= h($l['goal'] === 'Rent out' ? 'Rent' : ($l['goal'] ?: 'Sale or rent?')) ?><?= h($vac) ?><?= $l['status'] !== 'available' ? ' · ' . h(strtoupper($l['status'])) : '' ?></div>
@@ -203,10 +206,10 @@ if (isset($_GET['new'])) {
 // ---------- board ----------
 $tab = $_GET['tab'] ?? 'listings'; $t = time();
 $callToday = count(array_filter($L, fn($l) => dot($l) === 'r' && in_array($l['status'], ['available','unconfirmed'], true)));
-$vac45 = count(array_filter($L, fn($l) => $l['vacant_on'] && ($d = (strtotime($l['vacant_on']) - $t) / 86400) >= 0 && $d <= 45));
+$vac45 = count(array_filter($L, fn($l) => ($d = vac_days($l, $t)) !== null && $d >= -1 && $d <= 45));
 $newWeek = count(array_filter($L, fn($l) => $t - strtotime($l['created']) <= 7 * 86400)) + count(array_filter($R, fn($r) => $t - strtotime($r['created']) <= 7 * 86400));
 $openR = array_filter($R, fn($r) => $r['status'] === 'open'); $mcount = 0; foreach ($openR as $r) if (matches($r, $L)) $mcount++;
-usort($L, fn($a, $b) => priority($b) <=> priority($a));
+usort($L, fn($a, $b) => [$b['created'], $b['id']] <=> [$a['created'], $a['id']]); // freshest listing on top
 page_top('Listings Vault', 'GOOD ' . (((int)gmdate('G') + 4) % 24 < 12 ? 'MORNING' : 'DAY')); ?>
 <section class="pad"><h1 class="h1">Today in your vault</h1><p class="gray"><?= count($L) ?> listings · <?= count($openR) ?> buyer and tenant needs</p>
 <div class="tiles"><a href="?tab=listings&f=call" class="lln"><span class="lab">Call today</span><b><?= $callToday ?></b></a><a href="?tab=vacating" class="ll"><span class="lab">Vacant in 45 days</span><b><?= $vac45 ?></b></a>
@@ -222,7 +225,7 @@ page_top('Listings Vault', 'GOOD ' . (((int)gmdate('G') + 4) % 24 < 12 ? 'MORNIN
   <div class="pad"><input id="q" class="srch" placeholder="Search tower, community, beds, owner" autocomplete="off">
   <div class="chips flt"><button class="chip on" data-k="all">All</button><button class="chip" data-k="Rent out">Rent</button><button class="chip" data-k="Sell">Sale</button><button class="chip" data-k="Residential">Residential</button><button class="chip" data-k="Commercial">Commercial</button><button class="chip" data-k="Industrial">Industrial</button><button class="chip" data-k="Land">Land</button><button class="chip" data-k="missing">Details missing</button></div>
   <div class="row"><a class="btn ghost" href="?new=listing">Add a listing</a><a class="btn ghost" href="?export=1">Excel export</a></div></div>
-  <div id="list"><?php foreach ($L as $l) { if ($tab === 'vacating' && !($l['vacant_on'] && strtotime($l['vacant_on']) >= $t - 86400)) continue; if (($_GET['f'] ?? '') === 'call' && dot($l) !== 'r') continue; if (($_GET['f'] ?? '') === 'new' && $t - strtotime($l['created']) > 7 * 86400) continue; card($l, $owners[$l['owner_id']] ?? ['name' => '', 'email' => '', 'phone' => ''], $WA); } ?></div>
+  <div id="list"><?php foreach ($L as $l) { if ($tab === 'vacating' && !(($vd = vac_days($l, $t)) !== null && $vd >= -1)) continue; if (($_GET['f'] ?? '') === 'call' && dot($l) !== 'r') continue; if (($_GET['f'] ?? '') === 'new' && $t - strtotime($l['created']) > 7 * 86400) continue; card($l, $owners[$l['owner_id']] ?? ['name' => '', 'email' => '', 'phone' => ''], $WA); } ?></div>
   <?php if (!$L): ?><p class="pad gray">The vault is empty. New listings from the website, emails and WhatsApp will appear here.</p><?php endif; ?>
 <?php endif; ?>
 <p class="pad small"><a href="?logout=1">Sign out</a></p>

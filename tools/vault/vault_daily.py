@@ -487,10 +487,10 @@ def backup():
 
 def snapshot():
     """Print one line 'VAULTJSON {...}' read by the cloud task that refreshes the owner's private artifact.
-    Leaves out emails, tokens and notes on purpose; keeps names and phones so the owner can WhatsApp from the page."""
+    Leaves out tokens and notes; keeps names, emails and phones so the owner can reach people from his private page."""
     c = con()
     pick = lambda rows, keys: [{k: r[k] for k in keys} for r in rows]
-    O = pick(c.execute("SELECT * FROM owners WHERE unsub=0").fetchall(), ['id', 'name', 'phone', 'source', 'created'])
+    O = pick(c.execute("SELECT * FROM owners WHERE unsub=0").fetchall(), ['id', 'name', 'email', 'phone', 'source', 'created'])
     L = pick(c.execute("SELECT * FROM listings ORDER BY id").fetchall(),
              ['id', 'owner_id', 'goal', 'type', 'sub', 'segment', 'community', 'tower', 'unit', 'beds', 'view', 'size', 'price',
               'vacant_on', 'lease_end', 'status', 'source', 'created', 'updated', 'last_sent_at', 'last_sent_what',
