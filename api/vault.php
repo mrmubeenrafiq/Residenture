@@ -23,7 +23,9 @@ $email = ''; $phone = '';
 foreach ($a as $k => $v) { if (!is_string($v)) continue;
   if ($email === '' && filter_var(trim($v), FILTER_VALIDATE_EMAIL)) $email = strtolower(trim($v));
   if ($phone === '' && preg_match('/^(wa|w|phone|mobile|whatsapp|m)$|whatsapp|mobile/i', (string)$k) && strlen(digits($v)) >= 7) $phone = $v; }
-if ($kind === 'list' && $g('wa') !== '') $phone = $g('cc', 6) . ' ' . $g('wa', 20);
+if ($kind === 'list' && $g('wa') !== '') { // add the country code unless the number already starts with it
+  $cc = digits($g('cc', 6)); $wa = ltrim(digits($g('wa', 20)), '0');
+  $phone = ($cc !== '' && strpos($wa, $cc) !== 0) ? $cc . $wa : $wa; }
 if ($email === '' && strlen(digits($phone)) < 7) { http_response_code(422); echo '{"ok":false}'; exit; }
 
 if ($kind === 'list') {

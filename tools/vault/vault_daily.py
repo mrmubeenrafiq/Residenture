@@ -491,10 +491,12 @@ def snapshot():
     c = con()
     pick = lambda rows, keys: [{k: r[k] for k in keys} for r in rows]
     O = pick(c.execute("SELECT * FROM owners WHERE unsub=0").fetchall(), ['id', 'name', 'phone', 'source', 'created'])
-    L = pick(c.execute("SELECT * FROM listings").fetchall(),
+    L = pick(c.execute("SELECT * FROM listings ORDER BY id").fetchall(),
              ['id', 'owner_id', 'goal', 'type', 'sub', 'segment', 'community', 'tower', 'unit', 'beds', 'view', 'size', 'price',
               'vacant_on', 'lease_end', 'status', 'source', 'created', 'updated', 'last_sent_at', 'last_sent_what',
               'last_reply_at', 'last_reply_what'])
+    for l, r in zip(L, c.execute("SELECT notes FROM listings ORDER BY id").fetchall()):  # only the "Vacant: ..." line of the notes, nothing else
+        l['vac'] = next((x[8:].strip() for x in (r['notes'] or '').splitlines() if x.startswith('Vacant: ')), '')
     R = pick(c.execute("SELECT * FROM reqs WHERE unsub=0").fetchall(),
              ['id', 'name', 'phone', 'intent', 'type', 'beds', 'community', 'budget', 'move_in', 'nationality', 'source', 'status',
               'hot', 'created', 'last_sent_at', 'followups'])
