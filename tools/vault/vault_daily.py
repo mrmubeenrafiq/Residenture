@@ -485,10 +485,45 @@ def backup():
     print('backup ok', day)
 
 
+# One-time corrections: an entry saved as a buyer need that was really an owner offering a property.
+# Keyed by need id and its email, so a wrong id never moves anyone else. Safe to run every hour: a moved need is skipped.
+REQ_TO_LISTING = {1: ('mr.mubeenrafiq1@gmail.com', 'Sell')}   # land page test, form started on "Buy land" (no "Sell my land" option yet)
+
+
+def req_to_listing(c, r, goal):
+    """Copy a need into the listings table as the owner's property; the need stays, marked 'moved', so nothing is lost."""
+    d = dict(re.findall(r'(?m)^\s*([A-Za-z]+):\s*(.*?)\s*$', r['details'] or ''))
+    typ = d.get('lt') or d.get('pt') or d.get('ct') or d.get('ot') or r['type'] or ''
+    seg = 'Land' if re.search(r'land|plot', typ + ' ' + d.get('i', ''), re.I) else 'Commercial' if re.search(r'office|shop|retail|warehouse|hotel|commercial', typ, re.I) else 'Residential'
+    size = re.sub(r'\D', '', d.get('sz', '')) or None
+    em, ph = (r['email'] or '').lower(), re.sub(r'\D', '', (d.get('wc', '') + d.get('w', '')) if d.get('w') else (r['phone'] or ''))
+    o = c.execute("SELECT id FROM owners WHERE (email<>'' AND email=?) OR (phone<>'' AND phone=?)", (em or '-', ph or '-')).fetchone()
+    oid = o['id'] if o else c.execute("INSERT INTO owners(name,email,phone,source,created,updated,token) VALUES(?,?,?,?,?,?,?)",
+                                      (r['name'] or '', em, ph, r['source'] or '', now(), now(), secrets.token_urlsafe(18))).lastrowid
+    lid = c.execute("INSERT INTO listings(owner_id,goal,type,sub,segment,community,beds,size,notes,status,source,created,updated,token) "
+                    "VALUES(?,?,?,?,?,?,?,?,?,'available',?,?,?,?)",
+                    (oid, goal, typ, typ if seg == 'Land' else '', seg, d.get('c') or d.get('ar') or r['community'] or '', d.get('bd') or r['beds'] or '',
+                     size, 'Form: Moved from need: #%d' % r['id'], r['source'] or '', r['created'] or now(), now(), secrets.token_urlsafe(18))).lastrowid
+    if r['last_sent_at']:  # already thanked as a need: no second thank-you as an owner
+        c.execute("INSERT INTO outbox(kind,to_addr,listing_id,owner_id,at,status,subject) VALUES('welcome',?,?,?,?,'covered','Thanked as a need')", (em, lid, oid, now()))
+        c.execute("UPDATE listings SET last_sent_at=?, last_sent_what='Thank you note' WHERE id=?", (r['last_sent_at'], lid))
+    c.execute("UPDATE reqs SET status='moved', updated=? WHERE id=?", (now(), r['id']))
+    c.execute("INSERT INTO events(listing_id,req_id,at,kind,detail) VALUES(?,?,?,?,?)", (lid, r['id'], now(), 'moved', 'need #%d is an owner offer' % r['id']))
+    return lid
+
+
+def apply_fixes(c):
+    for rid, (email, goal) in REQ_TO_LISTING.items():
+        r = c.execute("SELECT * FROM reqs WHERE id=? AND lower(email)=? AND status<>'moved'", (rid, email)).fetchone()
+        if r: req_to_listing(c, r, goal)
+    c.commit()
+
+
 def snapshot():
     """Print one line 'VAULTJSON {...}' read by the cloud task that refreshes the owner's private artifact.
     Leaves out tokens and listing notes; keeps names, emails and phones so the owner can reach people from his private page."""
     c = con()
+    apply_fixes(c)
     pick = lambda rows, keys: [{k: r[k] for k in keys} for r in rows]
     O = pick(c.execute("SELECT * FROM owners WHERE unsub=0").fetchall(), ['id', 'name', 'email', 'phone', 'source', 'created'])
     L = pick(c.execute("SELECT * FROM listings ORDER BY id").fetchall(),
@@ -499,7 +534,7 @@ def snapshot():
         lines = (r['notes'] or '').splitlines()
         l['vac'] = next((x[8:].strip() for x in lines if x.startswith('Vacant: ')), '')
         l['form'] = [x[6:].strip() for x in lines if x.startswith('Form: ')]
-    R = pick(c.execute("SELECT * FROM reqs WHERE unsub=0").fetchall(),
+    R = pick(c.execute("SELECT * FROM reqs WHERE unsub=0 AND status<>'moved'").fetchall(),
              ['id', 'name', 'email', 'phone', 'intent', 'type', 'beds', 'community', 'budget', 'move_in', 'nationality', 'source', 'status',
               'hot', 'created', 'last_sent_at', 'followups', 'details'])  # details = the form answers, for the master table
     since = (NOW - dt.timedelta(days=7)).strftime('%Y-%m-%d %H:%M:%S')
