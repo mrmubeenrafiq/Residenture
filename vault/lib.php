@@ -83,8 +83,8 @@ function listing_upsert(int $owner, array $L, string $source): int {
 // General website forms (xlead, clead, hlead) also let owners offer a property. Returns the listing goal, or '' for a buyer or tenant need.
 function seller_goal(string $kind, string $intent): string {
   $i = strtolower(trim($intent));
-  if ($kind === 'xlead') return ['sell' => 'Sell', 'let-home' => 'Rent out', 'lease-out' => 'Rent out'][$i] ?? '';
-  if ($kind === 'clead' || $kind === 'hlead') return $i === 'sell' ? 'Sell' : '';
+  if ($kind === 'xlead') return ['sell' => 'Sell', 'land-sell' => 'Sell', 'let-home' => 'Rent out', 'lease-out' => 'Rent out'][$i] ?? '';
+  if ($kind === 'clead' || $kind === 'hlead') return ['sell' => 'Sell', 'sub-lease out' => 'Rent out'][$i] ?? '';
   return '';
 }
 
@@ -96,7 +96,7 @@ function seller_listing(string $kind, array $a, string $goal): array {
     $L = ['type' => $type, 'beds' => $s('bd', 20), 'community' => $s('c') ?: $s('ar'), 'size' => $s('sz')];
     $extra = ['Emirate' => $s('Emirate')];             // labelled key only exists when the field was shown
   } else {                                             // clead: n = page item, t = industrial kind, h = hotel category, k = school kind
-    $type = $s('t') ?: $s('n') ?: $s('pt');
+    $type = $s('t') ?: $s('ty') ?: $s('n') ?: $s('pt');
     $L = ['type' => $type, 'beds' => $s('bd', 20), 'community' => $s('l') ?: $s('c'), 'size' => $s('z')];
     $extra = ['Hotel category' => $s('h'), 'Looking for' => $s('k'), 'Rooms' => $s('r'), 'Page' => $s('n')];
   }

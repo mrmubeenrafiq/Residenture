@@ -51,17 +51,6 @@ if ($kind === 'list') {
   echo json_encode(['ok' => true]); exit;
 }
 // An owner offering a property (sell, lease out, sub-lease out) from an enquiry form is a listing, not a need.
-$i = strtolower($g('i', 40));
-$goal = in_array($i, ['sell', 'land-sell'], true) ? 'Sell'
-  : (in_array($i, ['let-home', 'lease-out', 'sub-lease out'], true) ? 'Rent out' : '');
-if ($goal !== '' && in_array($kind, ['xlead', 'clead'], true)) {
-  $type = $g('ty') ?: ($g('lt') ?: ($g('ot') ?: ($g('ct') ?: $g('pt'))));
-  $notes = []; foreach ($a as $k => $v) if (is_string($v) && trim($v) !== '' && preg_match('/\s/', (string)$k)) $notes[] = clean($k, 40) . ': ' . clean($v, 300);
-  $o = owner_upsert('', $email, $phone, 'website');
-  listing_upsert($o, ['goal' => $goal, 'type' => $type, 'segment' => segment_of($type), 'community' => $g('ar') ?: ($g('l') ?: $g('c')),
-    'beds' => $g('bd', 20), 'size' => $g('sz') ?: $g('z'), 'notes' => implode("\n", array_slice($notes, 0, 20))], 'website');
-  echo json_encode(['ok' => true]); exit;
-}
 // Every other form is a buyer or tenant need, kept on the Requirements shelf.
 $lines = []; foreach ($a as $k => $v) if (is_string($v) && trim($v) !== '' && $k !== 'hp') $lines[] = clean($k, 40) . ': ' . clean($v, 300);
 $details = implode("\n", array_slice($lines, 0, 30));
