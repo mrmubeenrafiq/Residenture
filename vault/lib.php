@@ -80,6 +80,34 @@ function listing_upsert(int $owner, array $L, string $source): int {
   ev($id, $owner, null, 'created', $source);
   return $id;
 }
+// General website forms (xlead, clead, hlead) also let owners offer a property. Returns the listing goal, or '' for a buyer or tenant need.
+function seller_goal(string $kind, string $intent): string {
+  $i = strtolower(trim($intent));
+  if ($kind === 'xlead') return ['sell' => 'Sell', 'let-home' => 'Rent out', 'lease-out' => 'Rent out'][$i] ?? '';
+  if ($kind === 'clead' || $kind === 'hlead') return $i === 'sell' ? 'Sell' : '';
+  return '';
+}
+
+// Turns a seller's general form into listing fields. Answers with no listing column are kept as "Form: label: value" note lines.
+function seller_listing(string $kind, array $a, string $goal): array {
+  $s = fn($k, $m = 120) => clean(is_string($a[$k] ?? null) ? $a[$k] : '', $m);
+  if ($kind === 'xlead') {
+    $type = $s('ot') ?: $s('pt') ?: $s('ct') ?: $s('lt');
+    $L = ['type' => $type, 'beds' => $s('bd', 20), 'community' => $s('c') ?: $s('ar'), 'size' => $s('sz')];
+    $extra = ['Emirate' => $s('Emirate')];             // labelled key only exists when the field was shown
+  } else {                                             // clead: n = page item, t = industrial kind, h = hotel category, k = school kind
+    $type = $s('t') ?: $s('n') ?: $s('pt');
+    $L = ['type' => $type, 'beds' => $s('bd', 20), 'community' => $s('l') ?: $s('c'), 'size' => $s('z')];
+    $extra = ['Hotel category' => $s('h'), 'Looking for' => $s('k'), 'Rooms' => $s('r'), 'Page' => $s('n')];
+  }
+  $L['goal'] = $goal; $L['segment'] = segment_of($type);
+  if (preg_match('/land|plot/i', $type)) $L['sub'] = $type;
+  $notes = [];
+  foreach ($extra as $k => $v) if ($v !== '' && !($k === 'Page' && $v === $type)) $notes[] = "Form: $k: $v";
+  $L['notes'] = implode("\n", $notes);
+  return $L;
+}
+
 function price_log(int $id, int $price): void { db()->prepare('INSERT INTO prices(listing_id,at,price) VALUES(?,?,?)')->execute([$id, now(), $price]); }
 
 function segment_of(string $type): string {

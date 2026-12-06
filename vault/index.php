@@ -197,10 +197,11 @@ if (isset($_GET['new'])) {
   page_top('Add to vault', 'ADD'); $isReq = $_GET['new'] === 'need'; ?>
   <section class="pad"><a class="back" href="./">Back</a><h1 class="h1"><?= $isReq ? 'Add a client need' : 'Add a listing' ?></h1>
   <form method="post" class="f grid"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="<?= $isReq ? 'newreq' : 'new' ?>">
-  <?php $fl = $isReq ? ['name' => 'Name','email' => 'Email','phone' => 'WhatsApp with country code','intent' => 'Buy or Rent','type' => 'Type','beds' => 'Bedrooms','community' => 'Communities','budget' => 'Budget','move_in' => 'Move-in date','nationality' => 'Nationality','source' => 'Source','details' => 'Details']
-      : ['name' => 'Owner name','email' => 'Email','phone' => 'WhatsApp with country code','goal' => 'Sell or Rent out','type' => 'Type','community' => 'Community','tower' => 'Tower','unit' => 'Unit','beds' => 'Bedrooms','size' => 'Size (sq ft)','price' => 'Price (AED)','vacant_on' => 'Vacant on (YYYY-MM-DD)','source' => 'Source (email, WhatsApp, referral)','notes' => 'Notes'];
-  foreach ($fl as $k => $lab): ?><label><?= h($lab) ?><input name="<?= $k ?>"<?= $k === 'goal' ? ' list="g"' : '' ?>></label><?php endforeach; ?>
-  <datalist id="g"><option>Sell</option><option>Rent out</option></datalist><button class="btn">Save</button></form></section><?php page_end();
+  <?php $fl = $isReq ? ['name' => 'Name','email' => 'Email','phone' => 'WhatsApp with country code','intent' => 'Buy or Rent','type' => 'Type','beds' => 'Bedrooms','community' => 'Communities','budget' => 'Budget','move_in' => 'Move-in date','nationality' => 'Nationality','source' => 'Source (pick or type any channel)','details' => 'Details']
+      : ['name' => 'Owner name','email' => 'Email','phone' => 'WhatsApp with country code','goal' => 'Sell or Rent out','type' => 'Type','community' => 'Community','tower' => 'Tower','unit' => 'Unit','beds' => 'Bedrooms','size' => 'Size (sq ft)','price' => 'Price (AED)','vacant_on' => 'Vacant on (YYYY-MM-DD)','source' => 'Source (pick or type any channel)','notes' => 'Notes'];
+  foreach ($fl as $k => $lab): ?><label><?= h($lab) ?><input name="<?= $k ?>"<?= $k === 'goal' ? ' list="g"' : ($k === 'source' ? ' list="src"' : '') ?>></label><?php endforeach; ?>
+  <datalist id="g"><option>Sell</option><option>Rent out</option></datalist>
+  <datalist id="src"><?php foreach (['Instagram','Facebook','LinkedIn','X','TikTok','YouTube','WhatsApp','Phone call','Walk-in','Referral','Property portal','Email outreach','Website','Event or exhibition'] as $s) echo '<option>' . h($s) . '</option>'; ?></datalist><button class="btn">Save</button></form></section><?php page_end();
 }
 
 // ---------- board ----------
