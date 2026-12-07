@@ -19,3 +19,8 @@ CREATE TABLE IF NOT EXISTS hits(ip TEXT, at INTEGER);
 CREATE INDEX IF NOT EXISTS i_l_owner ON listings(owner_id);
 CREATE INDEX IF NOT EXISTS i_e_l ON events(listing_id);
 CREATE INDEX IF NOT EXISTS i_o_kind ON outbox(kind, listing_id);
+CREATE TABLE IF NOT EXISTS mail(id INTEGER PRIMARY KEY, uid TEXT UNIQUE, owner_id INTEGER, at TEXT, dir TEXT, addr TEXT, subject TEXT, body TEXT);
+CREATE INDEX IF NOT EXISTS i_m_o ON mail(owner_id);
+CREATE TABLE IF NOT EXISTS mailq(id INTEGER PRIMARY KEY, owner_id INTEGER, to_addr TEXT, subject TEXT, body TEXT, at TEXT, status TEXT DEFAULT 'queued', sent_at TEXT);
+CREATE TABLE IF NOT EXISTS comm(owner_id INTEGER, at TEXT, who TEXT, t TEXT);
+CREATE INDEX IF NOT EXISTS i_c_o ON comm(owner_id);
