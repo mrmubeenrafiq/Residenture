@@ -194,6 +194,7 @@ def msg_req_fu(r, n):
 
 # ---------------- run ----------------
 def run():
+    fix_phones()
     c = con()
     sup = suppressed()
     budget = DAILY_CAP - sent_today(c)
@@ -307,7 +308,8 @@ def parse(text):
     units = re.findall(r'\b(?:unit|apt|apartment|flat|no\.?)\s*#?\s*(\d{3,5})\b', low)
     d['units'] = list(dict.fromkeys(units))
     phones = re.findall(r'(\+?\d[\d \-]{8,16}\d)', t)
-    d['phone'] = next((p for p in phones if len(re.sub(r'\D', '', p)) >= 9), '')
+    # skip our own business numbers (the quoted outreach mail repeats them) so they never become an owner's phone
+    d['phone'] = next((p for p in phones if len(re.sub(r'\D', '', p)) >= 9 and not own_number(p)), '')
     return d
 
 
@@ -348,7 +350,29 @@ def pool_row(email):
     return None
 
 
+OWN9 = ('565879150', '526866137')   # our business WhatsApp numbers (last 9 digits): never an owner's phone
+
+
+def own_number(p):
+    return re.sub(r'\D', '', p or '')[-9:] in OWN9
+
+
+def fix_phones():
+    """Owners wrongly saved with our own number get the outreach list's mobile for their email, else a blank (shown as Phone needed)."""
+    c = con(); n = 0
+    for o in c.execute("SELECT id,email,phone FROM owners").fetchall():
+        if not own_number(o['phone']): continue
+        pr = pool_row((o['email'] or '').strip().lower()) if o['email'] else None
+        mob = re.sub(r'\D', '', (pr or {}).get('mobile', '') or '')
+        if own_number(mob): mob = ''
+        if not DRY: c.execute("UPDATE owners SET phone=?, updated=? WHERE id=?", (mob, now(), o['id']))
+        n += 1
+    if n and not DRY: c.commit()
+    if n: print('fixed owner phones that were our own number:', n)
+
+
 def add_owner_listing(c, name, email, phone, src, L):
+    if own_number(phone): phone = ''
     o = c.execute("SELECT * FROM owners WHERE (email<>'' AND email=?) OR (phone<>'' AND phone=?)", (email or '-', re.sub(r'\D', '', phone) or '-')).fetchone()
     if o:
         oid = o['id']
@@ -522,6 +546,7 @@ def apply_fixes(c):
 def snapshot():
     """Print one line 'VAULTJSON {...}' read by the cloud task that refreshes the owner's private artifact.
     Leaves out tokens and listing notes; keeps names, emails and phones so the owner can reach people from his private page."""
+    fix_phones()
     c = con()
     apply_fixes(c)
     pick = lambda rows, keys: [{k: r[k] for k in keys} for r in rows]

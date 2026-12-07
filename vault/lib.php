@@ -29,6 +29,9 @@ function tok(int $n = 18): string { return rtrim(strtr(base64_encode(random_byte
 function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function clean($v, int $max = 200): string { $v = trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$v)); return mb_substr($v, 0, $max); }
 function digits($v): string { return preg_replace('/\D+/', '', (string)$v); }
+// Our own business WhatsApp numbers (last 9 digits). Never a person's number: a button to them would just open our own chat.
+function own_phone($v): bool { return in_array(substr(digits($v), -9), ['565879150', '526866137'], true); }
+function can_wa($v): bool { return strlen(digits($v)) >= 8 && !own_phone($v); }
 function money($v): ?int { $d = digits($v); return $d === '' ? null : (int)$d; }
 
 function ev(?int $listing, ?int $owner, ?int $req, string $kind, string $detail = ''): void {
