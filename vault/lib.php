@@ -80,6 +80,23 @@ function listing_upsert(int $owner, array $L, string $source): int {
   ev($id, $owner, null, 'created', $source);
   return $id;
 }
+// Where a form was sent from, read from the Referer the browser sends with same-site requests: the page path and any
+// campaign tags (utm_*, Facebook or Google click ids), plus the visitor country when the CDN gives one. Other sites are ignored.
+function form_origin(string $referer, string $country = ''): array {
+  $o = []; $u = parse_url($referer);
+  if (is_array($u) && preg_match('#^(www\.)?dubaipropertynest\.com$#i', $u['host'] ?? '')) {
+    $o['Sent from page'] = clean($u['path'] ?? '/', 120);
+    parse_str($u['query'] ?? '', $q); $t = [];
+    foreach (['source', 'medium', 'campaign', 'content'] as $k) if (isset($q["utm_$k"]) && is_string($q["utm_$k"]) && trim($q["utm_$k"]) !== '') $t[] = "$k=" . clean($q["utm_$k"], 60);
+    if (isset($q['fbclid'])) $t[] = 'click=facebook';
+    if (isset($q['gclid'])) $t[] = 'click=google';
+    if ($t) $o['Campaign'] = implode(', ', $t);
+  }
+  $c = strtoupper(clean($country, 2));
+  if (preg_match('/^[A-Z]{2}$/', $c) && $c !== 'XX' && $c !== 'T1') $o['Visitor country'] = $c;
+  return $o;
+}
+
 // General website forms (xlead, clead, hlead) also let owners offer a property. Returns the listing goal, or '' for a buyer or tenant need.
 function seller_goal(string $kind, string $intent): string {
   $i = strtolower(trim($intent));
