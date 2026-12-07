@@ -5,14 +5,19 @@ require __DIR__ . '/lib.php';
 header('X-Robots-Tag: noindex, nofollow'); header('X-Frame-Options: DENY'); header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'");
 session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 30, 'path' => '/vault/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
-session_name('dpnv'); session_start();
-// A guest never shares the owner's cookie. The owner session (dpnv) is always read first and always wins.
-// Guests get their own cookie (dpng), so a guest link can never replace, block or downgrade an owner sign in.
 function guest_cookie_off(): void { setcookie('dpng', '', ['expires' => 1, 'path' => '/vault/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']); }
-if (empty($_SESSION['ok']) && !isset($_POST['pw']) && !isset($_GET['logout']) && (isset($_GET['g']) || isset($_POST['gclaim']) || isset($_COOKIE['dpng']))) {
-  $gid_c = (string)($_COOKIE['dpng'] ?? ''); session_write_close(); session_name('dpng'); session_id(preg_match('/^[A-Za-z0-9,-]{22,128}$/', $gid_c) ? $gid_c : ''); session_start();
-  if (empty($_SESSION['guest'])) unset($_SESSION['ok']);               // a guest session can only ever be a guest
+// A guest never shares the owner's cookie. The owner session (dpnv) always wins. Guests get their own cookie (dpng).
+$gReq = isset($_GET['g']) || isset($_POST['gclaim']);
+if ($gReq && isset($_COOKIE['dpnv'])) { header('Location: ./'); exit; }   // a device that already has the owner cookie never sees the guest tap page
+if ($gReq) { session_name('dpng'); session_start(); }                       // guest link: own cookie only, no owner cookie is created
+else {
+  session_name('dpnv'); session_start();
+  if (empty($_SESSION['ok']) && !isset($_POST['pw']) && !isset($_GET['logout']) && isset($_COOKIE['dpng'])) {
+    $gid_c = (string)$_COOKIE['dpng']; session_write_close(); session_name('dpng');
+    session_id(preg_match('/^[A-Za-z0-9,-]{22,128}$/', $gid_c) ? $gid_c : ''); session_start();
+  }
 }
+if (session_name() === 'dpng' && empty($_SESSION['guest'])) unset($_SESSION['ok']);   // a guest session can only ever be a guest
 $C = cfg(); $WA = '971565879150';
 require_once __DIR__ . '/mail.php';
 require __DIR__ . '/guest.php'; $GUEST = false; $GUEST_UNTIL = '';
