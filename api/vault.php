@@ -17,6 +17,7 @@ if ((int)$n->fetchColumn() >= 8) { http_response_code(429); echo '{"ok":false}';
 db()->prepare('INSERT INTO hits VALUES(?,?)')->execute([$ip, time()]);
 
 $kind = clean($in['kind'] ?? '', 20); $a = is_array($in['a'] ?? null) ? $in['a'] : [];
+$a += form_origin((string)($_SERVER['HTTP_REFERER'] ?? ''), (string)($_SERVER['HTTP_CF_IPCOUNTRY'] ?? ''));
 $g = fn($k, $m = 120) => clean(is_string($a[$k] ?? null) ? $a[$k] : '', $m);
 // Find contact details whatever the form calls its fields.
 $email = ''; $phone = '';

@@ -24,5 +24,12 @@ $eq([$L['type'], $L['segment'], $L['notes']], ['Offices', 'Commercial', 'Form: E
 $L = seller_listing('clead', ['n' => 'Industrial Assets', 'i' => 'Sell', 't' => 'Warehouse', 'l' => 'Al Quoz', 'z' => '20000'], 'Sell');
 $eq([$L['type'], $L['community'], $L['size'], $L['notes']], ['Warehouse', 'Al Quoz', '20000', 'Form: Page: Industrial Assets'], 'clead warehouse');
 
+// Form origin: page, campaign tags and country, from our own site only.
+$eq(form_origin('https://dubaipropertynest.com/off-plan/shahrukhz-residences/?utm_source=instagram&utm_campaign=dec-launch&fbclid=x1', 'ae'),
+  ['Sent from page' => '/off-plan/shahrukhz-residences/', 'Campaign' => 'source=instagram, campaign=dec-launch, click=facebook', 'Visitor country' => 'AE'], 'origin with tags');
+$eq(form_origin('https://www.dubaipropertynest.com/off-plan/'), ['Sent from page' => '/off-plan/'], 'origin plain page');
+$eq(form_origin('https://evil.example/off-plan/?utm_source=x', 'XX'), [], 'other sites and unknown country ignored');
+$eq(form_origin(''), [], 'no referer');
+
 echo $fail ? "$fail failed\n" : "all passed\n";
 exit($fail ? 1 : 0);
