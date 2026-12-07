@@ -6,6 +6,13 @@ header('X-Robots-Tag: noindex, nofollow'); header('X-Frame-Options: DENY'); head
 header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'");
 session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 30, 'path' => '/vault/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
 session_name('dpnv'); session_start();
+// A guest never shares the owner's cookie. The owner session (dpnv) is always read first and always wins.
+// Guests get their own cookie (dpng), so a guest link can never replace, block or downgrade an owner sign in.
+function guest_cookie_off(): void { setcookie('dpng', '', ['expires' => 1, 'path' => '/vault/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']); }
+if (empty($_SESSION['ok']) && !isset($_POST['pw']) && !isset($_GET['logout']) && (isset($_GET['g']) || isset($_POST['gclaim']) || isset($_COOKIE['dpng']))) {
+  $gid_c = (string)($_COOKIE['dpng'] ?? ''); session_write_close(); session_name('dpng'); session_id(preg_match('/^[A-Za-z0-9,-]{22,128}$/', $gid_c) ? $gid_c : ''); session_start();
+  if (empty($_SESSION['guest'])) unset($_SESSION['ok']);               // a guest session can only ever be a guest
+}
 $C = cfg(); $WA = '971565879150';
 require_once __DIR__ . '/mail.php';
 require __DIR__ . '/guest.php'; $GUEST = false; $GUEST_UNTIL = '';
@@ -23,7 +30,7 @@ function page_end(): void { ?></main><footer class="ft"><span class="fl"><img sr
 $fail = '';
 // ---------- guest demo link (one tap, first use only) ----------
 if (isset($_GET['g']) || isset($_POST['gclaim'])) {
-  if (!empty($_SESSION['ok'])) { header('Location: ./'); exit; }       // never replaces a real sign in and never uses a link up
+  if (!empty($_SESSION['ok']) && empty($_SESSION['guest'])) { header('Location: ./'); exit; }   // an owner is never touched and never uses a link up
   $gt = (string)($_POST['gclaim'] ?? $_GET['g'] ?? ''); $ended = false;
   if (isset($_POST['gclaim'])) {                                      // only a real tap uses the link, so chat previews cannot burn it
     $gid = guest_claim($gt);
@@ -43,12 +50,12 @@ if (isset($_POST['pw'])) {
     if (!empty($C['setup']) && hash_equals((string)$C['setup'], (string)($_POST['setup'] ?? '')) && strlen($pw) >= 10) {
       $C['pw_hash'] = password_hash($pw, PASSWORD_DEFAULT); unset($C['setup']);
       file_put_contents(vdir() . '/config.php', '<?php return ' . var_export($C, true) . ';', LOCK_EX);
-      session_regenerate_id(true); $_SESSION['ok'] = 1; header('Location: ./'); exit;
+      session_regenerate_id(true); $_SESSION['ok'] = 1; guest_cookie_off(); header('Location: ./'); exit;
     } else $fail = 'Please check the setup code, and use at least 10 characters.';
-  } elseif (password_verify($pw, (string)$C['pw_hash'])) { session_regenerate_id(true); $_SESSION['ok'] = 1; header('Location: ./'); exit; }
+  } elseif (password_verify($pw, (string)$C['pw_hash'])) { session_regenerate_id(true); $_SESSION['ok'] = 1; guest_cookie_off(); header('Location: ./'); exit; }
   else { sleep(2); $fail = 'That password did not match.'; }
 }
-if (isset($_GET['logout'])) { $_SESSION = []; session_destroy(); header('Location: ./'); exit; }
+if (isset($_GET['logout'])) { $_SESSION = []; session_destroy(); guest_cookie_off(); header('Location: ./'); exit; }
 if (empty($_SESSION['ok'])) {
   page_top('Vault sign in'); $first = empty($C['pw_hash']); ?>
   <section class="pad"><h1 class="h1"><?= $first ? 'Create your vault password' : 'Welcome back' ?></h1>
@@ -59,7 +66,7 @@ if (empty($_SESSION['ok'])) {
 }
 if (!empty($_SESSION['guest'])) {                                      // guest: checked on the server every single request
   $gr = guest_row((int)$_SESSION['guest']);
-  if (!$gr) { $_SESSION = []; session_destroy(); page_top('Vault guest view', 'GUEST VIEW'); ?>
+  if (!$gr) { $_SESSION = []; session_destroy(); guest_cookie_off(); page_top('Vault guest view', 'GUEST VIEW'); ?>
     <section class="pad"><h1 class="h1">This guest access has ended</h1><p class="gray">Please ask for a new link.</p></section><?php page_end(); }
   $GUEST = true; $GUEST_UNTIL = guest_dubai($gr['expires']);
   if ($_SERVER['REQUEST_METHOD'] !== 'GET') { http_response_code(403); exit('This demo view is read only.'); }
