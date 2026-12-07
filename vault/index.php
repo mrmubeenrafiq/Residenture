@@ -11,7 +11,7 @@ $C = cfg(); $WA = '971565879150';
 // ---------- login ----------
 function page_top(string $title, string $meta = 'LISTINGS VAULT'): void { ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title><?= h($title) ?></title><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com">
+<title><?= h($title) ?></title><link rel="icon" href="/favicon.svg"><link rel="manifest" href="/vault/manifest.webmanifest"><link rel="apple-touch-icon" href="/vault/icons/apple-touch-icon.png"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DPN Vault"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="vault.css?v=1"></head>
 <body><header class="hd"><a href="./"><img src="/favicon.svg" alt="" width="26" height="26"><b>Dubai Property Nest</b></a><span class="meta"><?= h($meta) ?></span></header><main>
 <?php }
