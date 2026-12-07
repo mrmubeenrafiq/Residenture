@@ -145,7 +145,7 @@ function missing(array $l, array $o = []): array {
   if ($l['segment'] !== 'Residential' && !$l['size']) $m[] = 'size';
   if (!$l['price']) $m[] = 'price';
   if ($l['goal'] === 'Rent out' && $l['vacant_on'] === '') $m[] = 'vacancy date';
-  if ($o && ($o['email'] ?? '') === '' && ($o['phone'] ?? '') === '') $m[] = 'contact';
+  if ($o && empty($o['_masked']) && ($o['email'] ?? '') === '' && ($o['phone'] ?? '') === '') $m[] = 'contact';
   return $m;
 }
 

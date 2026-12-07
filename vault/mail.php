@@ -4,11 +4,13 @@ declare(strict_types=1);
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'mail.php') { http_response_code(404); exit; }
 
 function mail_btn(array $o): void {
+  if (!empty($GLOBALS['GUEST'])) return; // demo guests never see owner mail
   if (!empty($o['email']) && empty($o['unsub'])) echo '<div class="row"><a class="btn ghost" href="?m=' . (int)$o['id'] . '">Email owner</a></div>';
 }
 
 // Short "Recent communication" list for one owner: who, when, gist. Rebuilt by the engine every few minutes (table comm).
 function comm_box(int $oid): void {
+  if (!empty($GLOBALS['GUEST'])) return;
   $q = db()->prepare('SELECT * FROM comm WHERE owner_id=? ORDER BY at DESC LIMIT 6'); $q->execute([$oid]); $rows = $q->fetchAll();
   echo '<h2 class="h2">Recent communication</h2>';
   if (!$rows) { echo '<p class="gray small">Nothing recorded yet.</p>'; return; }
@@ -19,6 +21,7 @@ function comm_box(int $oid): void {
 
 // POST: queue a reply. The engine sends it from agent@ within about 5 minutes.
 function mail_queue(int $oid): string {
+  if (!empty($GLOBALS['GUEST'])) return './';
   $q = db()->prepare('SELECT * FROM owners WHERE id=?'); $q->execute([$oid]); $o = $q->fetch();
   $sub = clean($_POST['subject'] ?? '', 150); $body = trim(str_replace("\r", '', (string)($_POST['body'] ?? '')));
   if (!$o || $o['email'] === '' || $o['unsub'] || $sub === '' || mb_strlen($body) < 5) return "?m=$oid&err=1";
@@ -28,6 +31,7 @@ function mail_queue(int $oid): string {
 
 function mail_page(int $oid): void {
   global $owners, $csrf;
+  if (!empty($GLOBALS['GUEST'])) { header('Location: ./'); exit; }
   $o = $owners[$oid] ?? null; if (!$o || $o['email'] === '') { header('Location: ./'); exit; }
   $ms = db()->prepare('SELECT * FROM mail WHERE owner_id=? ORDER BY at DESC LIMIT 15'); $ms->execute([$oid]); $mails = $ms->fetchAll();
   $first = explode(' ', trim($o['name'] ?: 'there'))[0];
