@@ -4,6 +4,7 @@
 #   python3 vault_daily.py intake [--dry] owner email replies with property details -> vault entries
 #   python3 vault_daily.py summary [--dry] morning summary to the owner of the business
 #   python3 vault_daily.py backup         dated copy of the database + CSV, keeps 30 days
+#   python3 vault_daily.py mail           copy owner inbox replies into the vault, send replies typed in the vault, refresh Recent communication (cron every 5 min)
 #   python3 vault_daily.py snapshot       one JSON line (listings, owners, client needs) for the owner's private Claude artifact; no emails or tokens
 # Tone rule: every message is polite, humble and warm. No pressure, no warnings, one clear next step, stop link always.
 import csv, datetime as dt, json, os, re, secrets, shutil, sqlite3, sys
@@ -519,11 +520,110 @@ def apply_fixes(c):
     c.commit()
 
 
+_LOGS = {}
+_LOGLAB = (('emailed_log.csv', 'Outreach email sent'), ('followup_log.csv', 'Follow-up email sent'), ('replies_log.csv', 'Auto reply sent'), ('desk_replies.csv', 'Reply Desk answered'))
+
+
+def log_rows(email):
+    """(at, line) for one address from the outreach logs. Dates in these logs are Dubai time; shown as written."""
+    email = (email or '').strip().lower()
+    if not email: return []
+    if not _LOGS:
+        for fn, lab in _LOGLAB:
+            p = os.path.join(SH, '_logs', fn)
+            if not os.path.exists(p): continue
+            rd = csv.reader(open(p, encoding='utf-8', errors='ignore'))
+            head = [h.strip().lower() for h in next(rd, [])]
+            ie = next((i for i, h in enumerate(head) if h in ('email', 'to', 'to_addr', 'address')), None)
+            ia = next((i for i, h in enumerate(head) if h in ('sent_at', 'at', 'date', 'time', 'timestamp')), 0)
+            ic = next((i for i, h in enumerate(head) if h in ('campaign', 'template', 'kind', 'tpl', 'step')), None)
+            if ie is None: continue
+            for r in rd:
+                if len(r) <= ie: continue
+                e = r[ie].strip().lower()
+                if '@' not in e: continue
+                at = r[ia][:19] if len(r) > ia else ''
+                if not re.match(r'\d{4}-\d\d-\d\d', at): continue
+                if len(at) == 10: at += ' 00:00:00'
+                _LOGS.setdefault(e, []).append((at.replace('T', ' '), lab + (' (' + r[ic] + ')' if ic is not None and len(r) > ic and r[ic] else '')))
+    return _LOGS.get(email, [])[-4:]
+
+
+def rebuild_comm(c):
+    c.execute("DELETE FROM comm")
+    for o in c.execute("SELECT id,email FROM owners").fetchall():
+        for x in comm_lines(c, o['id'], o['email']):
+            c.execute("INSERT INTO comm(owner_id,at,who,t) VALUES(?,?,?,?)", (o['id'], x['at'], x['who'], x['t']))
+    c.commit()
+
+
+def sync_mail(c):
+    """Copy owners' real inbox replies into the vault (read-only mirror) so they can be read before replying."""
+    owners = {r['email'].lower(): r['id'] for r in c.execute("SELECT id,email FROM owners WHERE email<>''")}
+    if not owners: return 0
+    sys.path.insert(0, os.path.join(SH, '_tools'))
+    import vault_mail
+    have = {r[0] for r in c.execute("SELECT uid FROM mail")}
+    n = 0
+    for uid, fa, nm, sub, date, body in vault_mail.inbox_all(3, have, set(owners)):
+        when = now()
+        m = re.search(r'\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}', date)
+        if m: when = m.group(0).replace('T', ' ')
+        body = re.split(r'\n\s*On .{5,80}wrote:|\n>', body)[0].strip()[:4000]
+        c.execute("INSERT OR IGNORE INTO mail(uid,owner_id,at,dir,addr,subject,body) VALUES(?,?,?,?,?,?,?)", (uid, owners[fa], when, 'in', fa, sub[:200], body))
+        n += 1
+    c.commit()
+    return n
+
+
+def send_queue(c):
+    """Send replies typed in the vault (mailq) from agent@dubaipropertynest.com. One tap = one email, no daily cap."""
+    sup = suppressed(); n = 0
+    for q in c.execute("SELECT * FROM mailq WHERE status='queued' ORDER BY id").fetchall():
+        o = c.execute("SELECT unsub FROM owners WHERE id=?", (q['owner_id'],)).fetchone()
+        if q['to_addr'].lower() in sup or (o and o['unsub']):
+            c.execute("UPDATE mailq SET status='skipped' WHERE id=?", (q['id'],)); continue
+        st = send(q['to_addr'], q['subject'], q['body'])
+        c.execute("UPDATE mailq SET status=?, sent_at=? WHERE id=?", ('sent' if st.startswith('2') else 'error ' + st, now(), q['id']))
+        c.execute("INSERT INTO events(owner_id,at,kind,detail) VALUES(?,?,?,?)", (q['owner_id'], now(), 'email_sent', 'Your reply: ' + q['subject'][:80] + ' (' + st + ')'))
+        n += 1
+    c.commit()
+    return n
+
+
+def mail_cmd():
+    c = con()
+    ns, nq = sync_mail(c), send_queue(c)
+    rebuild_comm(c)
+    print('synced', ns, 'sent', nq)
+
+
+def _clip(t, n=110):
+    t = re.sub(r'\s+', ' ', t or '').strip()
+    return t if len(t) <= n else t[:n - 1].rstrip() + '...'
+
+
+def comm_lines(c, oid, email):
+    """Recent communication with one owner, newest first, one line each: {at, who, t}."""
+    out = []
+    for m in c.execute("SELECT at,subject,body FROM mail WHERE owner_id=? ORDER BY at DESC LIMIT 8", (oid,)):
+        out.append({'at': m['at'], 'who': 'Owner', 't': _clip((m['subject'] + ': ' if m['subject'] else '') + m['body'])})
+    for e in c.execute("SELECT at,kind,detail FROM events WHERE owner_id=? AND kind IN ('email_sent','email_in','call','whatsapp','note') ORDER BY at DESC LIMIT 12", (oid,)):
+        who = 'Owner' if e['kind'] == 'email_in' else 'We'
+        lab = {'email_sent': 'Email sent', 'email_in': 'Owner replied', 'call': 'Call note', 'whatsapp': 'WhatsApp note', 'note': 'Note'}[e['kind']]
+        out.append({'at': e['at'], 'who': who, 't': _clip(lab + ': ' + (e['detail'] or ''))})
+    for at, what in log_rows(email):
+        out.append({'at': at, 'who': 'We', 't': what})
+    out.sort(key=lambda x: x['at'], reverse=True)
+    return out[:6]
+
+
 def snapshot():
     """Print one line 'VAULTJSON {...}' read by the cloud task that refreshes the owner's private artifact.
     Leaves out tokens and listing notes; keeps names, emails and phones so the owner can reach people from his private page."""
     c = con()
     apply_fixes(c)
+    rebuild_comm(c)
     pick = lambda rows, keys: [{k: r[k] for k in keys} for r in rows]
     O = pick(c.execute("SELECT * FROM owners WHERE unsub=0").fetchall(), ['id', 'name', 'email', 'phone', 'source', 'created'])
     L = pick(c.execute("SELECT * FROM listings ORDER BY id").fetchall(),
@@ -540,9 +640,12 @@ def snapshot():
     since = (NOW - dt.timedelta(days=7)).strftime('%Y-%m-%d %H:%M:%S')
     E = pick(c.execute("SELECT listing_id, req_id, at, kind FROM events WHERE at>=? ORDER BY at DESC LIMIT 40", (since,)).fetchall(),
              ['listing_id', 'req_id', 'at', 'kind'])
-    print('VAULTJSON ' + json.dumps({'at': now(), 'owners': O, 'listings': L, 'reqs': R, 'events': E}, separators=(',', ':'), ensure_ascii=False))
+    CM = {}
+    for r in c.execute("SELECT owner_id,at,who,t FROM comm ORDER BY at DESC"):
+        CM.setdefault(str(r['owner_id']), []).append({'at': r['at'], 'who': r['who'], 't': r['t']})
+    print('VAULTJSON ' + json.dumps({'at': now(), 'owners': O, 'listings': L, 'reqs': R, 'events': E, 'comm': CM}, separators=(',', ':'), ensure_ascii=False))
 
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'run'
-    {'run': run, 'intake': intake, 'summary': summary, 'backup': backup, 'reset-intake': reset_intake, 'snapshot': snapshot}[cmd]()
+    {'run': run, 'intake': intake, 'summary': summary, 'backup': backup, 'reset-intake': reset_intake, 'snapshot': snapshot, 'mail': mail_cmd}[cmd]()

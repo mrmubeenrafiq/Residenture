@@ -7,6 +7,7 @@ header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style
 session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 30, 'path' => '/vault/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
 session_name('dpnv'); session_start();
 $C = cfg(); $WA = '971565879150';
+require_once __DIR__ . '/mail.php';
 require __DIR__ . '/guest.php'; $GUEST = false; $GUEST_UNTIL = '';
 
 // ---------- login ----------
@@ -102,6 +103,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         clean($_POST['beds'] ?? '', 20), clean($_POST['community'] ?? ''), clean($_POST['budget'] ?? ''), clean($_POST['move_in'] ?? '', 40), clean($_POST['nationality'] ?? '', 60),
         clean($_POST['source'] ?? 'manual', 40), clean($_POST['details'] ?? '', 1500), now(), now(), tok()]);
     $back = '?r=' . db()->lastInsertId();
+  } elseif ($act === 'mailq' && $id) {
+    $back = mail_queue($id);
   } elseif ($act === 'guestnew') {
     $g = guest_issue(); $_SESSION['guest_new'] = [guest_url($g['token']), guest_dubai($g['expires'])]; $back = '?guest=1';
   } elseif ($act === 'guestoff' && $id) {
@@ -193,6 +196,7 @@ if (isset($_GET['l'])) {
   <div class="row"><?php if ($o['phone']): ?><a class="btn" target="_blank" rel="noopener" href="<?= h(wa($o['phone'], 'Hello ' . explode(' ', $o['name'] ?: 'there')[0] . ', this is Dubai Property Nest. Thank you for trusting us with your ' . title($l) . '. May I kindly ask if it is still available?')) ?>">WhatsApp owner</a><a class="btn ghost" href="tel:+<?= h($o['phone']) ?>">Call</a><?php endif; ?></div>
   <?php if (!$GUEST): ?><form method="post" class="row"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="status"><input type="hidden" name="id" value="<?= $id ?>">
     <?php foreach (['available','reserved','rented','sold','unconfirmed','withdrawn'] as $s): ?><button name="status" value="<?= $s ?>" class="chip<?= $l['status'] === $s ? ' on' : '' ?>"><?= ucfirst($s) ?></button><?php endforeach; ?></form>
+  <?php mail_btn($o); comm_box((int)$o['id']); ?>
   <h2 class="h2">Call notes</h2>
   <form method="post" class="f"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="note"><input type="hidden" name="on" value="listing"><input type="hidden" name="id" value="<?= $id ?>">
     <select name="kind"><option value="call">Call</option><option value="whatsapp">WhatsApp</option><option value="note">Note</option></select><textarea name="note" rows="2" placeholder="What did the owner say?"></textarea><button class="btn">Save note</button></form>
@@ -204,6 +208,9 @@ if (isset($_GET['l'])) {
   <?php endif; ?></section><?php page_end();
 }
 
+// ---------- email an owner ----------
+if (isset($_GET['m'])) mail_page((int)$_GET['m']);
+
 // ---------- owner profile ----------
 if (isset($_GET['o'])) {
   $o = $owners[(int)$_GET['o']] ?? null; if (!$o) { header('Location: ./'); exit; }
@@ -213,7 +220,9 @@ if (isset($_GET['o'])) {
   <section class="pad"><a class="back" href="./">All listings</a><h1 class="h1"><?= h($o['name'] ?: 'Owner') ?></h1>
   <div class="lln"><?= h($o['email']) ?><br><?= h($o['phone'] ? '+' . $o['phone'] : '') ?><br><span class="small gray">With us since <?= h(date('j M Y', strtotime($o['created']))) ?> · <?= count($mine) ?> listing(s) · other properties asked <?= (int)$o['other_asked_n'] ?> time(s)</span></div>
   <?php if ($o['phone']): ?><div class="row"><a class="btn" target="_blank" rel="noopener" href="<?= h(wa($o['phone'], 'Hello ' . explode(' ', $o['name'] ?: 'there')[0] . ', this is Dubai Property Nest. We are working on your listing and we have clients looking in many areas. If you ever have another property you would like us to look after, we would be glad to help.')) ?>">Ask about other properties</a></div><?php endif; ?>
+  <?php mail_btn($o); ?>
   <h2 class="h2">Properties</h2><?php foreach ($mine as $l) card($l, $o, $WA); ?>
+  <?php comm_box((int)$o['id']); ?>
   <h2 class="h2">Notes</h2><form method="post" class="f"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="note"><input type="hidden" name="on" value="owner"><input type="hidden" name="id" value="<?= (int)$o['id'] ?>"><input type="hidden" name="kind" value="note"><textarea name="note" rows="2"></textarea><button class="btn">Save note</button></form>
   <ul class="tl"><?php foreach ($ev as $e): ?><li><span class="gray small"><?= h(date('j M Y', strtotime($e['at']))) ?> · <?= h($e['kind']) ?></span><br><?= nl2br(h($e['detail'])) ?></li><?php endforeach; ?></ul>
   </section><?php page_end();
