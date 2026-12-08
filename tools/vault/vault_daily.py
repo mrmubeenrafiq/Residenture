@@ -689,6 +689,14 @@ def snapshot():
     rebuild_comm(c)
     pick = lambda rows, keys: [{k: r[k] for k in keys} for r in rows]
     O = pick(c.execute("SELECT * FROM owners WHERE unsub=0").fetchall(), ['id', 'name', 'email', 'phone', 'source', 'created'])
+    try:   # mailbox labels and one-line summary written by mail_labels.py (absent until it has run once)
+        ML = {r['owner_id']: r for r in c.execute("SELECT owner_id,labels,summary FROM mlabel")}
+        for o in O:
+            m = ML.get(o['id'])
+            o['labels'] = json.loads(m['labels']) if m and m['labels'] else []
+            o['sum'] = m['summary'] if m else ''
+    except sqlite3.Error:
+        pass
     L = pick(c.execute("SELECT * FROM listings ORDER BY id").fetchall(),
              ['id', 'owner_id', 'goal', 'type', 'sub', 'segment', 'community', 'tower', 'unit', 'beds', 'view', 'size', 'price',
               'vacant_on', 'lease_end', 'status', 'source', 'created', 'updated', 'last_sent_at', 'last_sent_what',
