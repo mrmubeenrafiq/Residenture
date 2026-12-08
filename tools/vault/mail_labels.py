@@ -11,6 +11,7 @@ HOME = os.environ.get('VAULT_HOME', '/home/u613347052')
 DB = os.path.join(HOME, 'dpn_private', 'vault', 'vault.sqlite')
 SH = os.path.join(HOME, 'dpn_private', '_Shared')
 CAP = 150          # keyword changes per run; the rest follows on the next run
+BUDGET = 200       # seconds of mailbox changes per run
 DRY = '--dry' in sys.argv
 
 try:
@@ -124,11 +125,13 @@ def call(method, path, body=None):
     if body is not None:
         d = json.dumps(body).encode(); h['Content-Type'] = 'application/json'
     try:
-        r = s['rq'].urlopen(s['rq'].Request(s['B'] + path, data=d, method=method, headers=h), timeout=30)
+        r = s['rq'].urlopen(s['rq'].Request(s['B'] + path, data=d, method=method, headers=h), timeout=60)
         raw = r.read().decode('utf-8', 'ignore')
         return r.status, (json.loads(raw) if raw.strip().startswith(('{', '[')) else raw)
     except s['er'].HTTPError as e:
         return e.code, e.read().decode('utf-8', 'ignore')[:200]
+    except Exception as e:   # timeout or dropped connection: report it, never crash the run
+        return 0, str(e)[:120]
 
 
 def items_of(d):
@@ -212,13 +215,18 @@ def label():
             rm = sorted(k for k in have if managed(k) and k not in lab)
             if add or rm: todo.append((folder, m.get('uid'), add, rm))
     done = 0
+    t0, bad = time.time(), 0
     for folder, uid, add, rm in todo[:CAP]:
         if not DRY:
+            if bad >= 4 or time.time() - t0 > BUDGET: break      # mailbox is slow or unhappy: stop, the next run continues
             body = {}
             if add: body['addFlags'] = add
             if rm: body['removeFlags'] = rm
             st, _r = call('PATCH', '/folders/%s/messages/%s' % (folder, uid), body)
-            if st != 200: continue
+            if st != 200:
+                bad += 1
+                continue
+            bad = 0
             time.sleep(0.15)
         done += 1
     n = 0
