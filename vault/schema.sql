@@ -30,3 +30,4 @@ CREATE TABLE IF NOT EXISTS subs(id INTEGER PRIMARY KEY, email TEXT UNIQUE, name 
   confirm_sent_at TEXT, reminder_sent_at TEXT, last_note_at TEXT, paused_until TEXT, valuation TEXT DEFAULT '', valuation_at TEXT);
 CREATE TABLE IF NOT EXISTS subs_log(id INTEGER PRIMARY KEY, sub_id INTEGER, at TEXT, what TEXT);
 CREATE INDEX IF NOT EXISTS i_sl_s ON subs_log(sub_id);
+CREATE TABLE IF NOT EXISTS mlabel(owner_id INTEGER PRIMARY KEY, labels TEXT, summary TEXT, at TEXT);

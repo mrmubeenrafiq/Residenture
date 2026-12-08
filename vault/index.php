@@ -232,7 +232,7 @@ if (isset($_GET['o'])) {
   <section class="pad"><a class="back" href="./">All listings</a><h1 class="h1"><?= h($o['name'] ?: 'Owner') ?></h1>
   <div class="lln"><?= h($o['email']) ?><br><?= h($o['phone'] ? '+' . $o['phone'] : '') ?><br><span class="small gray">With us since <?= h(date('j M Y', strtotime($o['created']))) ?> · <?= count($mine) ?> listing(s) · other properties asked <?= (int)$o['other_asked_n'] ?> time(s)</span></div>
   <?php if (can_wa($o['phone'])): ?><div class="row"><a class="btn" target="_blank" rel="noopener" href="<?= h(wa($o['phone'], 'Hello ' . explode(' ', $o['name'] ?: 'there')[0] . ', this is Dubai Property Nest. We are working on your listing and we have clients looking in many areas. If you ever have another property you would like us to look after, we would be glad to help.')) ?>">Ask about other properties</a></div><?php endif; ?>
-  <?php mail_btn($o); ?>
+  <?php sum_box((int)$o['id']); mail_btn($o); ?>
   <h2 class="h2">Properties</h2><?php foreach ($mine as $l) card($l, $o, $WA); ?>
   <?php comm_box((int)$o['id']); ?>
   <h2 class="h2">Notes</h2><form method="post" class="f"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="act" value="note"><input type="hidden" name="on" value="owner"><input type="hidden" name="id" value="<?= (int)$o['id'] ?>"><input type="hidden" name="kind" value="note"><textarea name="note" rows="2"></textarea><button class="btn">Save note</button></form>

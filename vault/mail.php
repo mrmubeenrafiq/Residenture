@@ -9,6 +9,22 @@ function mail_btn(array $o): void {
 }
 
 // Short "Recent communication" list for one owner: who, when, gist. Rebuilt by the engine every few minutes (table comm).
+function label_colour(string $k, array $cfg): array {   // [fill, text] from tools/vault/mail_labels.json copied next to the engine; community strong, sub-labels light
+  foreach (($cfg['communities'] ?? []) as $c) { $code = strtolower($c['code']); if ($k === $code) return [$c['strong'], '#FFFFFF']; if (strpos($k, $code . '_') === 0 || strpos($k, $code . '-') === 0) return [$c['light'], $c['light_text']]; }
+  foreach (($cfg['status'] ?? []) as $n => $c) if (strtolower($n) === $k) return [$c['fill'], $c['text']];
+  return ['#E0E0E0', '#333333'];
+}
+
+// One-glance summary and coloured labels for an owner, written by the label engine. Shown above the communication list, never to guests.
+function sum_box(int $oid): void {
+  if (!empty($GLOBALS['GUEST'])) return;
+  try { $q = db()->prepare('SELECT labels,summary FROM mlabel WHERE owner_id=?'); $q->execute([$oid]); $m = $q->fetch(); } catch (Throwable $e) { return; }
+  if (!$m || ($m['summary'] === '' && $m['labels'] === '[]')) return;
+  $cfgf = dirname(__DIR__, 4) . '/dpn_private/_Shared/_tools/mail_labels.json'; $cfg = is_file($cfgf) ? (json_decode((string)file_get_contents($cfgf), true) ?: []) : [];
+  if ($m['summary'] !== '') echo '<div class="miss"><b>Summary:</b> ' . h($m['summary']) . '</div>';
+  foreach ((json_decode((string)$m['labels'], true) ?: []) as $k) { [$f, $t] = label_colour((string)$k, $cfg); echo '<span class="mlab" style="background:' . h($f) . ';color:' . h($t) . '">' . h($k) . '</span> '; }
+}
+
 function comm_box(int $oid): void {
   if (!empty($GLOBALS['GUEST'])) return;
   $q = db()->prepare('SELECT * FROM comm WHERE owner_id=? ORDER BY at DESC LIMIT 6'); $q->execute([$oid]); $rows = $q->fetchAll();
