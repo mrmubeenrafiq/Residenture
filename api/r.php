@@ -26,6 +26,9 @@ if ($L && isset($map[$a])) {
     ev((int)$L['id'], (int)$L['owner_id'], null, 'reply', $label . ($le ? " (lease ends $le)" : ''));
     $msg = $a === 'available' ? 'Thank you, we have noted that it is still available. We will keep sharing it with our clients.'
       : 'Thank you for letting us know, and congratulations. We are always here whenever you need us again.';
+    if ($a === 'available') { // soft, optional invitation to monthly market notes (double opt-in happens on that page)
+      $tw = h(tower_for_token($t)); $form = '<p style="margin-top:28px;border-left:4px solid #D4A017;background:#FFFDF5;padding:12px 14px;font-size:15px"><b style="color:#223777">'
+        . ($tw ?: 'Your tower') . ' notes?</b><br>A calm monthly update on prices and rents. <a href="/subscribe/?t=' . h($t) . '" style="color:#223777;font-weight:600">Yes please</a>, or simply close this page.</p>'; }
   } else {
     $extra = $a === 'rented' ? '<label>When does the new lease end? <small>This helps us support you again next year.</small><input type="date" name="lease_end"></label>' : '';
     $msg = 'Please confirm: ' . h($label) . '.'; $form = '<form method="post">' . $extra . '<button>Confirm</button></form>';

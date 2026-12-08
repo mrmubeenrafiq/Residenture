@@ -24,3 +24,9 @@ CREATE INDEX IF NOT EXISTS i_m_o ON mail(owner_id);
 CREATE TABLE IF NOT EXISTS mailq(id INTEGER PRIMARY KEY, owner_id INTEGER, to_addr TEXT, subject TEXT, body TEXT, at TEXT, status TEXT DEFAULT 'queued', sent_at TEXT);
 CREATE TABLE IF NOT EXISTS comm(owner_id INTEGER, at TEXT, who TEXT, t TEXT);
 CREATE INDEX IF NOT EXISTS i_c_o ON comm(owner_id);
+CREATE TABLE IF NOT EXISTS subs(id INTEGER PRIMARY KEY, email TEXT UNIQUE, name TEXT DEFAULT '', owner_id INTEGER, tower TEXT DEFAULT '',
+  topics TEXT DEFAULT 'tower', status TEXT DEFAULT 'pending', token TEXT UNIQUE, consent_text TEXT DEFAULT '', consent_ip TEXT DEFAULT '',
+  consent_ua TEXT DEFAULT '', source TEXT DEFAULT '', requested_at TEXT, confirmed_at TEXT, confirm_ip TEXT DEFAULT '', changed_at TEXT,
+  confirm_sent_at TEXT, reminder_sent_at TEXT, last_note_at TEXT, paused_until TEXT, valuation TEXT DEFAULT '', valuation_at TEXT);
+CREATE TABLE IF NOT EXISTS subs_log(id INTEGER PRIMARY KEY, sub_id INTEGER, at TEXT, what TEXT);
+CREATE INDEX IF NOT EXISTS i_sl_s ON subs_log(sub_id);
