@@ -23,7 +23,7 @@ if (!is_file($cf)) {
 }
 if (!is_file($vd . '/summary_to.txt')) file_put_contents($vd . '/summary_to.txt', "agent@dubaipropertynest.com\n");
 
-foreach (['vault_daily.py', 'vault_mail.py'] as $f) {
+foreach (['vault_daily.py', 'vault_mail.py', 'mail_labels.py'] as $f) {
   copy(__DIR__ . '/' . $f, $tools . '/' . $f);
   chmod($tools . '/' . $f, 0700);
   echo "installed $f\n";
