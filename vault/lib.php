@@ -169,3 +169,22 @@ function priority(array $l): int {
   if ($l['status'] === 'available') $p += 20;
   return $p;
 }
+
+// ---- Subscribe funnel (double opt-in market notes) ----
+function sub_log(int $id, string $what): void { db()->prepare('INSERT INTO subs_log(sub_id,at,what) VALUES(?,?,?)')->execute([$id, now(), mb_substr($what, 0, 300)]); }
+// True when this address must never be emailed: our suppression list (STOP, complaints, bounces) or an owner/client who unsubscribed.
+function email_blocked(string $email): bool {
+  $email = strtolower(trim($email)); if ($email === '') return true;
+  $f = dirname(vdir()) . '/_Shared/suppression_list.csv';
+  if (is_file($f)) { foreach (file($f, FILE_IGNORE_NEW_LINES) ?: [] as $ln) { if (stripos($ln, $email) !== false) return true; } }
+  foreach (['owners', 'reqs'] as $tb) { $q = db()->prepare("SELECT 1 FROM $tb WHERE lower(email)=? AND unsub=1 LIMIT 1"); $q->execute([$email]); if ($q->fetchColumn()) return true; }
+  return false;
+}
+// Tower name for a link token (listing, owner or client need). Empty when unknown.
+function tower_for_token(string $t): string {
+  if (strlen($t) < 20) return '';
+  $q = db()->prepare('SELECT tower,community FROM listings WHERE token=?'); $q->execute([$t]); if ($r = $q->fetch()) return $r['tower'] ?: $r['community'];
+  $q = db()->prepare('SELECT l.tower,l.community FROM owners o JOIN listings l ON l.owner_id=o.id WHERE o.token=? ORDER BY l.id DESC LIMIT 1'); $q->execute([$t]); if ($r = $q->fetch()) return $r['tower'] ?: $r['community'];
+  $q = db()->prepare('SELECT community FROM reqs WHERE token=?'); $q->execute([$t]); return (string)($q->fetchColumn() ?: '');
+}
+function sub_link(string $t, string $act): string { return 'https://dubaipropertynest.com/subscribe/?' . $act . '=' . $t; }

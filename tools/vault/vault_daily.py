@@ -615,11 +615,49 @@ def send_queue(c):
     return n
 
 
+def send_subs(c):
+    """Market-notes double opt-in: one confirm email per pending request, one soft reminder after 48 h, expire after 7 days.
+    Never mails a suppressed or unsubscribed address. Plain text, one tap, no pressure."""
+    sup = suppressed(); n = 0
+    for s in c.execute("SELECT * FROM subs WHERE status='pending' ORDER BY id").fetchall():
+        em = s['email'].lower()
+        o = c.execute("SELECT unsub FROM owners WHERE lower(email)=?", (em,)).fetchone()
+        age = days_since(s['requested_at'])
+        if em in sup or (o and o['unsub']):
+            c.execute("UPDATE subs SET status='blocked', changed_at=? WHERE id=?", (now(), s['id'])); continue
+        if age is not None and age >= 7:
+            c.execute("UPDATE subs SET status='expired', changed_at=? WHERE id=?", (now(), s['id']))
+            c.execute("INSERT INTO subs_log(sub_id,at,what) VALUES(?,?,?)", (s['id'], now(), 'expired unconfirmed')); continue
+        tw = s['tower'] or 'your tower'
+        conf = SITE + '/subscribe/?c=' + s['token']
+        if not s['confirm_sent_at']:
+            body = ("Dear friend,\n\nThank you for asking for our short monthly note on " + tw + ". Please tap the link below so we know it is really you. It keeps your inbox safe.\n\n"
+                    "Yes, send me the notes: " + conf + "\n\nNothing starts until you tap it, and the link stays open for 7 days. Did you not ask for this? Please simply ignore this email and nothing will be sent."
+                    + SIGN)
+            st = send(s['email'], 'One tap to confirm your ' + tw + ' notes', body); what = 'confirm email'
+            col = 'confirm_sent_at'
+        elif not s['reminder_sent_at'] and age is not None and age >= 2:
+            body = ("Dear friend,\n\nA gentle note in case the first email slipped past. When it suits you, one tap confirms your monthly note on " + tw + ":\n" + conf +
+                    "\n\nNo reply is needed, and we will not write about this again." + SIGN)
+            st = send(s['email'], 'Your ' + tw + ' notes, whenever you are ready', body); what = 'reminder email'
+            col = 'reminder_sent_at'
+        else:
+            continue
+        if not DRY:
+            c.execute("UPDATE subs SET %s=? WHERE id=?" % col, (now(), s['id']))
+            c.execute("INSERT INTO subs_log(sub_id,at,what) VALUES(?,?,?)", (s['id'], now(), what + ' (' + st + ')'))
+            c.execute("INSERT INTO outbox(kind,to_addr,at,status,subject) VALUES(?,?,?,?,?)", ('subs', s['email'], now(), st, what))
+        n += 1
+    c.commit()
+    return n
+
+
 def mail_cmd():
     c = con()
     ns, nq = sync_mail(c), send_queue(c)
+    nsub = send_subs(c)
     rebuild_comm(c)
-    print('synced', ns, 'sent', nq)
+    print('synced', ns, 'sent', nq, 'subs', nsub)
 
 
 def _clip(t, n=110):
