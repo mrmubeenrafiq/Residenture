@@ -35,3 +35,14 @@ class T(unittest.TestCase):
 
 
 if __name__ == '__main__': unittest.main()
+
+
+class Slow(unittest.TestCase):
+    def test_failures_stop_the_run_but_summaries_still_written(self):
+        def bad(method, path, body=None):
+            if method == 'PATCH': return 0, 'timed out'
+            return fake(method, path, body)
+        M.call = bad
+        M.label()   # must not raise
+        n = sqlite3.connect(H + '/dpn_private/vault/vault.sqlite').execute('SELECT count(*) FROM mlabel').fetchone()[0]
+        self.assertEqual(n, 1)
