@@ -1,0 +1,18 @@
+{
+  "note": "Approved preview 7 Dec 2026. Strong colour = community, light = its sub-labels. Status uses grey and gold.",
+  "communities": {
+    "Business Bay": {"code": "BB", "strong": "#D93025", "light": "#F6C9C5", "light_text": "#7A1812"},
+    "Downtown":     {"code": "DT", "strong": "#7B3FBF", "light": "#DCC9F0", "light_text": "#44226B"}
+  },
+  "spare_colours": [
+    {"name": "orange", "strong": "#E8710A", "light": "#FCDDBF"},
+    {"name": "teal",   "strong": "#00897B", "light": "#BFE6E1"},
+    {"name": "blue",   "strong": "#1A73E8", "light": "#C9DDFB"}
+  ],
+  "status": {
+    "Needs-reply": {"fill": "#FFE58A", "text": "#5C4400"},
+    "Answered":    {"fill": "#E0E0E0", "text": "#333333"},
+    "Hot-lead":    {"fill": "#D4A017", "text": "#FFFFFF"},
+    "Auto-reply":  {"fill": "#BDBDBD", "text": "#333333"}
+  }
+}
