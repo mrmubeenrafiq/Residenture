@@ -80,6 +80,11 @@ th{background:var(--navy);color:#fff;font-weight:600}
 .vbrand img{height:30px;width:auto}
 .vbrand span{color:#fff;font:600 12px/1.2 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.5);padding-left:10px}
 .video.on .vbrand{bottom:64px;background:rgba(20,32,74,.55);left:10px;right:auto;border-radius:6px;padding:6px 10px}
+.vend{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#223777,#14204a);text-align:center;padding:16px;cursor:default}
+.vend img{height:54px;width:auto}
+.vend p{margin:0;color:#D4A017;font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.vend .vwa{background:#168F4A;color:#fff;text-decoration:none;font:700 14px Montserrat,sans-serif;padding:11px 18px;border-radius:8px}
+.vend .vre{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:600 12px Montserrat,sans-serif;padding:7px 14px;border-radius:8px;cursor:pointer}
 .vcap{display:flex;align-items:center;gap:10px;margin-top:10px}
 .vcap img{height:26px;width:auto}
 .vcap span{font:600 12px/1.2 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--navy,#223777)}
@@ -300,7 +305,20 @@ footer a{color:#fff}
   location.href='mailto:'+EM+'?subject='+encodeURIComponent('Palm Central price list request')+'&body='+encodeURIComponent(t);
  });
  var v=document.getElementById('vid');
- function play(){var b=v.querySelector('.vbrand');v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/59kOlZ0PXx8?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&fs=0&cc_load_policy=0" title="Palm Central Private Residences" allow="autoplay; encrypted-media; picture-in-picture"></iframe>';v.appendChild(b);v.classList.add('on');v.onclick=null}
+ var poster=v.innerHTML;
+ function endCard(){
+  var w=(document.querySelector('a[href^="https://wa.me"]')||{}).href||'https://wa.me/971565879150';
+  v.classList.remove('on');
+  v.innerHTML='<div class="vend"><img src="https://dubaipropertynest.com/subscribe/logo-w.svg" alt="Dubai Property Nest"><p>Homes, Land and Beyond</p><a class="vwa" href="'+w+'" target="_blank" rel="noopener">Get the price list on WhatsApp</a><button type="button" class="vre">Watch again</button></div>';
+  v.querySelector('.vre').onclick=function(e){e.stopPropagation();play()};
+ }
+ function play(){
+  var b=v.querySelector('.vbrand')||(function(){var d=document.createElement('div');d.innerHTML=poster;return d.querySelector('.vbrand')})();
+  v.innerHTML='<iframe id="ytp" src="https://www.youtube-nocookie.com/embed/59kOlZ0PXx8?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&fs=0&cc_load_policy=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="Palm Central Private Residences" allow="autoplay; encrypted-media; picture-in-picture"></iframe>';
+  v.appendChild(b);v.classList.add('on');v.onclick=null;
+  function hook(){new YT.Player('ytp',{events:{onStateChange:function(e){if(e.data===0)endCard()}}})}
+  if(window.YT&&YT.Player)hook();else{window.onYouTubeIframeAPIReady=hook;if(!document.getElementById('ytapi')){var t=document.createElement('script');t.id='ytapi';t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}}
+ }
  v.onclick=play;v.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}};
 })();
 </script>
