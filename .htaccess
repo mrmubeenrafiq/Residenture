@@ -23,9 +23,9 @@
   RedirectMatch 301 ^/off-plan/in/dubai-islands/?$ /off-plan/
 </IfModule>
 
-# Short links used in the WhatsApp project text: /p/<page> opens the project page (tagged as a WhatsApp share),
+# Short links used in the WhatsApp project text: /p/<page> opens the project page (tagged as a WhatsApp share; link-preview bots get a JPG photo via api/share.php),
 # /chat/<project> opens WhatsApp to +971 56 587 9150 with a message naming the project.
 <IfModule mod_alias.c>
-  RedirectMatch 302 ^/p/([a-z0-9-]+)/?$ /$1/?utm_source=whatsapp&utm_medium=share
+  RedirectMatch 302 ^/p/([a-z0-9-]+)/?$ /api/share.php?p=$1
   RedirectMatch 302 ^/chat/([a-z0-9-]+)/?$ /api/chat.php?p=$1
 </IfModule>
