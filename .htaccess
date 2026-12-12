@@ -15,3 +15,10 @@
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>
+
+# Sold-out projects: send old links to the off-plan list, so no visitor lands on a dead page.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/bay-grove/?$ /off-plan/
+  RedirectMatch 301 ^/off-plan/bay-grove-residences/?$ /off-plan/
+  RedirectMatch 301 ^/off-plan/in/dubai-islands/?$ /off-plan/
+</IfModule>
