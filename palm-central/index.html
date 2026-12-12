@@ -140,6 +140,8 @@ footer a{color:#fff}
    </select>
    <input id="ph" name="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="50 123 4567" required>
   </div>
+  <label for="nat">Nationality (optional)</label>
+  <input id="nat" name="nat" autocomplete="country-name" maxlength="40">
   <label for="br">Interested in</label>
   <select id="br" name="br">
    <option>Any size</option><option>1 bedroom</option><option>2 bedrooms</option><option>3 bedrooms</option><option>4 bedrooms</option><option>5 bedrooms / penthouse</option>
@@ -271,10 +273,15 @@ footer a{color:#fff}
  var base='Hi, I am interested in Palm Central Private Residences (Palm Jebel Ali). Please send me the price list and floor plans.';
  function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
  document.querySelectorAll('.wa').forEach(function(a){a.href=wa(base);a.target='_blank';a.rel='noopener'});
+ // Listings Vault: save every enquiry privately on our server (same format as the other off-plan pages).
+ var K='dpnSrc';
+ try{var o0=JSON.parse(sessionStorage.getItem(K)||'{}');if(!o0.c){var u=new URLSearchParams(location.search),t=['source','medium','campaign','term','content'].filter(function(k){return u.get('utm_'+k)}).map(function(k){return k+'='+u.get('utm_'+k).trim().slice(0,60)});if(u.has('fbclid'))t.push('click=facebook');if(u.has('gclid'))t.push('click=google');var r=document.referrer&&!/^https?:\/\/(www\.)?dubaipropertynest\.com/i.test(document.referrer)?new URL(document.referrer).hostname:'';if(!t.length&&r)t.push('from='+r);if(t.length||!o0.p)sessionStorage.setItem(K,JSON.stringify({c:t.join(', '),p:location.pathname}))}}catch(e){}
+ function save(n,c,p,b){try{var o=JSON.parse(sessionStorage.getItem(K)||'{}'),a={'Name':n,'WhatsApp or mobile':(c==='other'?'':c+' ')+p,'Bedrooms':b,'Project':'Palm Central Private Residences','Nationality':document.getElementById('nat').value.trim()};if(o.c){a['Campaign']=o.c;a['Landing page']=o.p}Object.keys(a).forEach(function(k){if(!a[k])delete a[k]});fetch('/api/vault.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'olead',a:a})}).catch(function(){})}catch(e){}}
  function details(){
   var n=document.getElementById('nm').value.trim(),c=document.getElementById('cc').value,p=document.getElementById('ph').value.trim(),b=document.getElementById('br').value;
   if(!n||!p){document.getElementById('err').style.display='block';return null}
   document.getElementById('err').style.display='none';
+  save(n,c,p,b);
   return base+'\n\nName: '+n+'\nMobile: '+(c==='other'?'':c+' ')+p+'\nInterested in: '+b;
  }
  document.getElementById('lead').addEventListener('submit',function(e){
