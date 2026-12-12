@@ -105,6 +105,6 @@ main{flex:1;width:100%;max-width:520px;padding:6px 20px 30px}h1{color:var(--navy
 .small{font-size:12px;color:var(--gray)}.err{color:#A12;font-size:13px}.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 footer{background:var(--navy);height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 18px}footer img{height:22px}footer span{color:#fff;font-size:9px;letter-spacing:.24em;text-transform:uppercase}
 </style></head><body>
-<header><a href="https://dubaipropertynest.com"><img src="/subscribe/logo.svg" alt="Dubai Property Nest"></a><span class="lab">Market notes</span></header>
+<header><a href="https://dubaipropertynest.com"><img src="/subscribe/logo.svg?v=7" alt="Dubai Property Nest"></a><span class="lab">Market notes</span></header>
 <main><h1><?= $h1 ?></h1><p class="lead"><?= $lead ?></p><?= $body ?></main>
-<footer><img src="/subscribe/logo-w.svg" alt=""><span>Homes, Land and Beyond</span></footer></body></html>
+<footer><img src="/subscribe/logo-w.svg?v=7" alt=""><span>Homes, Land and Beyond</span></footer></body></html>
