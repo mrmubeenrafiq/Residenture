@@ -543,7 +543,7 @@ const cf=it=>{const own=it?it.n:'',nm=it?it.n:'Commercial',oth=ITEMS.filter(x=>x
  +(own==='Industrial Assets'?I('l','Location','Type an area or free zone','Click the box or type one word, for example Quoz or SAIF.',' list="cf-areas"'):I('l','Location','For example Business Bay'))
  +I('z','Size / capacity','Sq ft, or number of persons','One is enough.')
  +I('r','Number of rooms','For example 120','',' inputmode="numeric"','Staff Accommodation|Hotels|Hospitals, Clinics, Pharmacies|Schools')
- +I('nm','Your name','Full name','',' autocomplete="name" maxlength="80" required')
+ +I('nm','Your name','Full name','',' maxlength="80" required')
  +S('na','Nationality','<option value="">Select</option>'+opts(NAT))
  +`<div class="cn"><label class="lab" for="cf-m">Your contact number</label><div class="cn2"><input id="cf-m" name="m" type="tel" inputmode="tel" autocomplete="tel" minlength="7" maxlength="20" data-l="Mobile" placeholder="Mobile" aria-label="Mobile number" required oninvalid="${bad}"><input id="cf-w" name="w" type="tel" inputmode="tel" minlength="7" maxlength="20" data-l="WhatsApp" placeholder="WhatsApp" aria-label="WhatsApp number" required oninvalid="${bad}"></div><span class="fh">Mobile, WhatsApp or both. One is enough.</span></div>`
  +F('e','Your email',`<input id="cf-e" name="e" type="email" data-l="Email" placeholder="you@email.com" autocomplete="email" required>`)
