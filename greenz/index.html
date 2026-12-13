@@ -89,8 +89,8 @@ th{background:var(--navy);color:#fff;font-weight:600}
 .vend .vwa{background:#168F4A;color:#fff;text-decoration:none;font:700 14px Montserrat,sans-serif;padding:11px 18px;border-radius:8px}
 .vend .vre{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:600 12px Montserrat,sans-serif;padding:7px 14px;border-radius:8px;cursor:pointer}
 .vcap{display:flex;align-items:center;gap:10px;margin-top:10px}
-.vcap img{height:26px;width:auto}
-.vcap span{font:600 12px/1.2 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--navy,#223777)}
+.vcap img{height:clamp(20px,6.6vw,26px);width:auto;flex:none}
+.vcap span{font:600 clamp(8px,2.45vw,10px)/1.2 Montserrat,sans-serif;letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;color:var(--navy,#223777)}
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
 .gallery img:first-child{grid-column:span 2}
