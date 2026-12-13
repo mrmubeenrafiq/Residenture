@@ -136,7 +136,7 @@ footer{background:#223777;color:#fff;font-size:.78rem;padding:30px 0 26px}footer
   <a class="btn btn-wa wa" href="#">WhatsApp</a>
  </div>
 </div></header>
-<div class="tvwrap"><div class="topvid" id="tvfilm"><video autoplay muted loop playsinline preload="auto" poster="https://dubaipropertynest.com/dpn-images/films/provenza-residences.jpg?v=2" aria-label="Provenza Residences film"><source src="https://dubaipropertynest.com/dpn-images/films/provenza-residences.mp4?v=2" type="video/mp4"></video></div><div class="tvbrand"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="Dubai Property Nest"><span>Homes, Land and Beyond</span></div></div>
+<div class="tvwrap"><div class="topvid" id="tvbox"><iframe id="tvf" src="https://www.youtube-nocookie.com/embed/mjMV2_Gkx7Y?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=mjMV2_Gkx7Y&amp;playsinline=1&amp;controls=0&amp;rel=0&amp;iv_load_policy=3&amp;cc_load_policy=0&amp;enablejsapi=1" title="Provenza Residences film" allow="autoplay; encrypted-media; picture-in-picture" loading="eager"></iframe><button type="button" class="tvsnd" id="tvsnd" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg><span>Tap for sound</span></button></div><div class="tvbrand"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="Dubai Property Nest"><span>Homes, Land and Beyond</span></div></div>
 <section class="hero" style="padding:0"><div class="bg"></div><div class="wrap">
  <div>
   <span class="badge">Now selling · IKR Development</span>
@@ -316,6 +316,7 @@ footer{background:#223777;color:#fff;font-size:.78rem;padding:30px 0 26px}footer
  });
 })();
 </script>
+<script>(function(){var b=document.getElementById('tvbox'),f=document.getElementById('tvf'),s=document.getElementById('tvsnd');if(!b||!f||!s)return;var on=false;function c(n){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:n,args:[]}),'*')}catch(e){}}function t(){if(b.classList.contains('live'))return;b.classList.add('live');f.src='https://www.youtube-nocookie.com/embed/mjMV2_Gkx7Y?autoplay=1&mute=0&loop=1&playlist=mjMV2_Gkx7Y&playsinline=1&controls=0&rel=0&iv_load_policy=3&cc_load_policy=0&enablejsapi=1'}b.addEventListener('click',t);var v=document.getElementById('vid');if(v)v.addEventListener('click',function(){c('pauseVideo')},true);})();</script>
 <script>(function(){var h=document.getElementById('scrhint');if(!h)return;function g(){if(window.scrollY>40){h.classList.add('gone');window.removeEventListener('scroll',g);setTimeout(function(){h.remove()},400)}}window.addEventListener('scroll',g,{passive:true});h.addEventListener('click',function(){window.scrollBy({top:window.innerHeight*0.75,behavior:'smooth'})});})();</script>
 
 <script>(function(){var b=document.getElementById('vslide');if(!b)return;var im=b.querySelectorAll('img.vs'),d=b.querySelectorAll('.vdots i'),i=0,tm;function go(n){im[i].classList.remove('on');d[i].classList.remove('on');i=(n+im.length)%im.length;im[i].classList.add('on');d[i].classList.add('on')}function auto(){clearInterval(tm);tm=setInterval(function(){go(i+1)},2500)}b.addEventListener('click',function(){go(i+1);auto()});b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i+1);auto()}});auto()})();</script>
