@@ -137,7 +137,7 @@ footer a{color:#fff}
   <a class="btn btn-wa wa" href="#">WhatsApp</a>
  </div>
 </div></header>
-<div class="tvwrap"><div class="topvid" id="tvfilm"><video autoplay muted loop playsinline preload="auto" poster="https://dubaipropertynest.com/dpn-images/films/eden-house-the-park.jpg" aria-label="Eden House The Park film"><source src="https://dubaipropertynest.com/dpn-images/films/eden-house-the-park.mp4?v=1" type="video/mp4"></video></div><div class="tvbrand"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="Dubai Property Nest"><span>Homes, Land and Beyond</span></div></div>
+<div class="tvwrap"><div class="topvid" id="tvfilm"><video autoplay muted loop playsinline preload="auto" poster="https://dubaipropertynest.com/dpn-images/films/eden-house-the-park.jpg?v=2" aria-label="Eden House The Park film"><source src="https://dubaipropertynest.com/dpn-images/films/eden-house-the-park.mp4?v=2" type="video/mp4"></video></div><div class="tvbrand"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="Dubai Property Nest"><span>Homes, Land and Beyond</span></div></div>
 <section class="hero" style="padding:0"><div class="bg"></div><div class="wrap">
  <div>
   <span class="badge">Now selling · H&amp;H Development</span>
@@ -196,8 +196,7 @@ footer a{color:#fff}
  </div>
  </div>
  <div>
-  <h2>A first look</h2>
-  <div class="shot"><img src="https://dubaipropertynest.com/dpn-images/offplan/eden-house-the-park-2.webp" alt="Eden House The Park by H&amp;H Development" loading="lazy"></div>
+   <div class="video vslide" id="vslide" role="button" tabindex="0" aria-label="Eden House The Park photos, tap for the next one"><img class="vs on" src="https://dubaipropertynest.com/dpn-images/offplan/eden-house-the-park-2.webp" alt="Eden House The Park photo 1"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/eden-house-the-park-3.webp" alt="Eden House The Park photo 2" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/eden-house-the-park-4.webp" alt="Eden House The Park photo 3" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/eden-house-the-park-5.webp" alt="Eden House The Park photo 4" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/eden-house-the-park-6.webp" alt="Eden House The Park photo 5" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/eden-house-the-park-7.webp" alt="Eden House The Park photo 6" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/eden-house-the-park-1.webp" alt="Eden House The Park photo 7" loading="lazy"><div class="vdots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="vcap"><img src="https://dubaipropertynest.com/subscribe/logo.svg?v=7" alt="Dubai Property Nest"><span>Homes, Land and Beyond</span></div>
  </div>
 </div></section>
@@ -319,5 +318,6 @@ footer a{color:#fff}
 </script>
 <script>(function(){var h=document.getElementById('scrhint');if(!h)return;function g(){if(window.scrollY>40){h.classList.add('gone');window.removeEventListener('scroll',g);setTimeout(function(){h.remove()},400)}}window.addEventListener('scroll',g,{passive:true});h.addEventListener('click',function(){window.scrollBy({top:window.innerHeight*0.75,behavior:'smooth'})});})();</script>
 
+<script>(function(){var b=document.getElementById('vslide');if(!b)return;var im=b.querySelectorAll('img.vs'),d=b.querySelectorAll('.vdots i'),i=0,tm;function go(n){im[i].classList.remove('on');d[i].classList.remove('on');i=(n+im.length)%im.length;im[i].classList.add('on');d[i].classList.add('on')}function auto(){clearInterval(tm);tm=setInterval(function(){go(i+1)},2500)}b.addEventListener('click',function(){go(i+1);auto()});b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i+1);auto()}});auto()})();</script>
 </body>
 </html>
