@@ -35,6 +35,10 @@ section{padding:48px 0}
 .btn-gold{background:var(--gold);color:var(--navy)}
 .btn-line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
 .top .btn{padding:9px 12px;font-size:.85rem}
+.tvbrand{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy,#223777);padding:9px 16px}.tvbrand img{height:19px;width:auto;display:block;flex:none}.tvbrand span{color:#fff;font:italic 600 15px/1.1 'Cormorant Garamond',Georgia,serif;white-space:nowrap}@media (max-width:370px){.tvbrand{padding:8px 12px}.tvbrand img{height:16px}.tvbrand span{font-size:13px}}@media (min-width:700px){.tvbrand{padding:11px 24px}.tvbrand img{height:26px}.tvbrand span{font-size:20px}}
+.tvwrap{background:#14204a;border-bottom:3px solid var(--gold)}.topvid{position:relative;width:min(100%,calc(72vh*16/9));aspect-ratio:16/9;margin:0 auto;overflow:hidden;background:#14204a url(https://dubaipropertynest.com/dpn-images/offplan/azizi-florence-1.webp) center/cover;cursor:pointer}.topvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}.topvid .tvlab{position:absolute;left:12px;top:12px;background:rgba(20,32,74,.82);color:var(--gold);font:700 10px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:4px}.topvid .tvsnd{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.95);color:var(--navy);border:0;border-radius:18px;font:700 12px Montserrat,sans-serif;padding:8px 14px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25)}.topvid .tvsnd svg{width:16px;height:16px;fill:currentColor}.topvid .tvsnd .x{stroke:#C8102E;stroke-width:2.4;fill:none}.topvid .tvsnd.on .x{display:none}.scrhint{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:51;display:flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;color:var(--navy);border:2px solid var(--gold);border-radius:22px;padding:9px 16px;font:700 12.5px Montserrat,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;animation:scrb 1.8s ease-in-out infinite;transition:opacity .35s}.scrhint svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.scrhint.gone{opacity:0;pointer-events:none}@keyframes scrb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}@media (prefers-reduced-motion:reduce){.scrhint{animation:none}}@media (min-width:701px){.scrhint{display:none}}.topvid.live .tvsnd{display:none}@media (max-width:700px) and (orientation:portrait){.topvid{width:100%;height:35vh;min-height:200px;aspect-ratio:auto}.topvid iframe{left:50%;width:max(100%,calc(35vh*16/9));transform:translateX(-50%)}}
+.vslide{cursor:pointer}.vslide img.vs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}.vslide img.vs.on{opacity:1}.vdots{position:absolute;top:10px;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:6px;pointer-events:none}.vdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}.vdots i.on{background:var(--gold,#c9a24a)}@media (prefers-reduced-motion:reduce){.vslide img.vs{transition:none}}.vcap{display:flex;align-items:center;gap:10px;margin-top:10px}
+.topvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hero{position:relative;color:#fff;background:#14204a}
 .hero .bg{position:absolute;inset:0;background:url(https://dubaipropertynest.com/dpn-images/offplan/azizi-florence-1.webp) center/cover}
 .hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,32,74,.55),rgba(20,32,74,.85))}
@@ -133,6 +137,7 @@ footer a{color:#fff}
   <a class="btn btn-wa wa" href="#">WhatsApp</a>
  </div>
 </div></header>
+<div class="tvwrap"><div class="topvid" id="tvfilm"><video autoplay muted loop playsinline preload="auto" poster="https://dubaipropertynest.com/dpn-images/films/azizi-florence.jpg" aria-label="Azizi Florence film"><source src="https://dubaipropertynest.com/dpn-images/films/azizi-florence.mp4?v=1" type="video/mp4"></video></div><div class="tvbrand"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="Dubai Property Nest"><span>Homes, Land and Beyond</span></div></div>
 
 <section class="hero" style="padding:0"><div class="bg"></div><div class="wrap">
  <div>
@@ -282,6 +287,7 @@ footer a{color:#fff}
  <p>Dubai Property Nest is an independent real estate broker and is not Azizi Developments. Prices, payment plan, floor plans and dates are from Reelly and Azizi's own pages, checked 12 Dec 2026, and may change. Images are developer renders. <a href="/off-plan/azizi-florence/">Project page</a> · <a href="/">dubaipropertynest.com</a></p>
 </div></footer>
 
+<button type="button" class="scrhint" id="scrhint" aria-label="Scroll down for prices and photos">Swipe up for prices and photos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6 6-6M6 13l6 6 6-6"/></svg></button>
 <div class="sticky">
  <a class="btn btn-red" href="#lead">Get the price list</a>
  <a class="btn btn-wa wa" href="#">WhatsApp</a>
@@ -314,5 +320,7 @@ footer a{color:#fff}
  });
 })();
 </script>
+<script>(function(){var h=document.getElementById('scrhint');if(!h)return;function g(){if(window.scrollY>40){h.classList.add('gone');window.removeEventListener('scroll',g);setTimeout(function(){h.remove()},400)}}window.addEventListener('scroll',g,{passive:true});h.addEventListener('click',function(){window.scrollBy({top:window.innerHeight*0.75,behavior:'smooth'})});})();</script>
+
 </body>
 </html>
