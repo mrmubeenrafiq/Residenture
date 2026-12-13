@@ -326,7 +326,7 @@ footer a{color:#fff}
   v.querySelector('.vre').onclick=function(e){e.stopPropagation();play()};
  }
  function play(){
-  v.innerHTML='<iframe id="ytp" src="https://www.youtube-nocookie.com/embed/JS0_-6PIsvI?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="Burj Binghatti Jacob and Co Residences" allow="autoplay; encrypted-media; picture-in-picture"></iframe>';
+  v.innerHTML='<iframe id="ytp" src="https://www.youtube-nocookie.com/embed/6OA8amI3YOg?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="Burj Binghatti Jacob and Co Residences" allow="autoplay; encrypted-media; picture-in-picture"></iframe>';
   v.classList.add('on');v.onclick=null;
   function hook(){new YT.Player('ytp',{events:{onStateChange:function(e){if(e.data===0)endCard()}}})}
   if(window.YT&&YT.Player)hook();else{window.onYouTubeIframeAPIReady=hook;if(!document.getElementById('ytapi')){var t=document.createElement('script');t.id='ytapi';t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}}
