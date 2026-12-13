@@ -123,6 +123,8 @@ footer{background:#223777;color:#fff;font-size:.78rem;padding:30px 0 26px}footer
 .fp img{width:100%;height:230px;object-fit:contain;cursor:zoom-in}
 .fp figcaption{font-size:13px;margin-top:8px;font-weight:600;color:var(--navy)}
 .shot{border-radius:10px;overflow:hidden}.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+
+/* photo brand + film cover (Dec 13) */.gph{position:relative;display:block;border-radius:6px;overflow:hidden;container-type:inline-size}.gallery .gph:first-child{grid-column:span 2}.gallery .gph>img{display:block;border-radius:0}.vslide{container-type:inline-size}.pwm{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:26px 10px 8px;background:linear-gradient(to top,rgba(14,20,45,.55),rgba(14,20,45,0));pointer-events:none}.pwm img,.gallery .pwm img{width:48%;max-width:190px;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0;display:block;flex:none}.pwm i{color:#fff;font:italic 600 clamp(8px,3.9cqw,15px)/1.2 'Cormorant Garamond',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vslide .pwm{z-index:3}.fcov{position:absolute;inset:0;z-index:1;background:inherit;background-color:#14204a;transition:opacity .45s;pointer-events:none}.fcov.off{opacity:0}.topvid .tvsnd{z-index:2}.video .fcov{z-index:2}.video .fcov:before{content:"";position:absolute;inset:0;background:rgba(20,32,74,.35)}.video.on iframe{pointer-events:none}.video.on .fcov .play{display:none}.video.pz .fcov .play{display:flex}
 </style>
 </head>
 <body>
@@ -194,7 +196,7 @@ footer{background:#223777;color:#fff;font-size:.78rem;padding:30px 0 26px}footer
   </div>
  </div>
  <div>
-  <div class="video vslide" id="vslide" role="button" tabindex="0" aria-label="Oceanz photos, tap for the next one"><img class="vs on" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-2.webp" alt="Oceanz photo 1"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-3.webp" alt="Oceanz photo 2" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-4.webp" alt="Oceanz photo 3" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-5.webp" alt="Oceanz photo 4" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-6.webp" alt="Oceanz photo 5" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-7.webp" alt="Oceanz photo 6" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-1.webp" alt="Oceanz photo 7" loading="lazy"><div class="vdots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="video vslide" id="vslide" role="button" tabindex="0" aria-label="Oceanz photos, tap for the next one"><img class="vs on" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-2.webp" alt="Oceanz photo 1"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-3.webp" alt="Oceanz photo 2" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-4.webp" alt="Oceanz photo 3" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-5.webp" alt="Oceanz photo 4" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-6.webp" alt="Oceanz photo 5" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-7.webp" alt="Oceanz photo 6" loading="lazy"><img class="vs" src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-1.webp" alt="Oceanz photo 7" loading="lazy"><span class="pwm"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="" width="300" height="32" loading="lazy"><i>Homes, Land and Beyond</i></span><div class="vdots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="vcap"><img src="https://dubaipropertynest.com/subscribe/logo.svg?v=7" alt="Dubai Property Nest"><span>Homes, Land and Beyond</span></div>
  </div>
 </div></section>
@@ -234,13 +236,13 @@ footer{background:#223777;color:#fff;font-size:.78rem;padding:30px 0 26px}footer
 <section><div class="wrap">
  <h2>Gallery</h2>
  <div class="gallery">
-  <img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-1.webp" alt="Oceanz towers on the waterfront at dusk" loading="lazy">
-  <img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-2.webp" alt="Three linked towers seen from below" loading="lazy">
-  <img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-3.webp" alt="Towers across the water by day" loading="lazy">
-  <img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-4.webp" alt="Curved glass balconies over the sea" loading="lazy">
-  <img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-5.webp" alt="Lobby with a sculpture and aquarium wall" loading="lazy">
-  <img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-6.webp" alt="Bedroom with sea views" loading="lazy">
-  <img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-7.webp" alt="Open living room facing the sea" loading="lazy">
+  <span class="gph"><img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-1.webp" alt="Oceanz towers on the waterfront at dusk" loading="lazy"><span class="pwm"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="" width="300" height="32" loading="lazy"><i>Homes, Land and Beyond</i></span></span>
+  <span class="gph"><img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-2.webp" alt="Three linked towers seen from below" loading="lazy"><span class="pwm"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="" width="300" height="32" loading="lazy"><i>Homes, Land and Beyond</i></span></span>
+  <span class="gph"><img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-3.webp" alt="Towers across the water by day" loading="lazy"><span class="pwm"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="" width="300" height="32" loading="lazy"><i>Homes, Land and Beyond</i></span></span>
+  <span class="gph"><img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-4.webp" alt="Curved glass balconies over the sea" loading="lazy"><span class="pwm"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="" width="300" height="32" loading="lazy"><i>Homes, Land and Beyond</i></span></span>
+  <span class="gph"><img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-5.webp" alt="Lobby with a sculpture and aquarium wall" loading="lazy"><span class="pwm"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="" width="300" height="32" loading="lazy"><i>Homes, Land and Beyond</i></span></span>
+  <span class="gph"><img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-6.webp" alt="Bedroom with sea views" loading="lazy"><span class="pwm"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="" width="300" height="32" loading="lazy"><i>Homes, Land and Beyond</i></span></span>
+  <span class="gph"><img src="https://dubaipropertynest.com/dpn-images/offplan/oceanz-7.webp" alt="Open living room facing the sea" loading="lazy"><span class="pwm"><img src="https://dubaipropertynest.com/subscribe/logo-white.svg?v=1" alt="" width="300" height="32" loading="lazy"><i>Homes, Land and Beyond</i></span></span>
  </div>
 </div></section>
 
@@ -288,6 +290,7 @@ footer{background:#223777;color:#fff;font-size:.78rem;padding:30px 0 26px}footer
  <a class="btn btn-wa wa" href="#">WhatsApp</a>
 </div>
 
+<script src="/js/dpn-film.js?v=1"></script>
 <script>
 (function(){
  var WA='971565879150',EM='agent@dubaipropertynest.com';
@@ -330,7 +333,7 @@ footer{background:#223777;color:#fff;font-size:.78rem;padding:30px 0 26px}footer
  v.onclick=play;v.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}};
 })();
 </script>
-<script>(function(){var b=document.getElementById('tvbox'),f=document.getElementById('tvf'),s=document.getElementById('tvsnd');if(!b||!f||!s)return;var on=false;function c(n){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:n,args:[]}),'*')}catch(e){}}function t(){if(b.classList.contains('live'))return;b.classList.add('live');f.src='https://www.youtube-nocookie.com/embed/GxJv7sJtJik?autoplay=1&mute=0&loop=1&playlist=GxJv7sJtJik&playsinline=1&controls=0&rel=0&iv_load_policy=3&cc_load_policy=0&enablejsapi=1'}b.addEventListener('click',t);var v=document.getElementById('vid');if(v)v.addEventListener('click',function(){c('pauseVideo')},true);})();</script>
+<script>(function(){var b=document.getElementById('tvbox'),f=document.getElementById('tvf'),s=document.getElementById('tvsnd');if(!b||!f||!s||!window.DPNFilm)return;var cv=document.createElement('div');cv.className='fcov';b.insertBefore(cv,s);var h=DPNFilm.attach(f,cv,{loop:true});function t(){if(b.classList.contains('live'))return;b.classList.add('live');h.stop();h.show();var n=document.createElement('iframe');['title','allow','loading'].forEach(function(a){var x=f.getAttribute(a);if(x)n.setAttribute(a,x)});n.id='tvf';n.src='https://www.youtube-nocookie.com/embed/GxJv7sJtJik?autoplay=1&mute=0&loop=1&playlist=GxJv7sJtJik&playsinline=1&controls=0&rel=0&iv_load_policy=3&cc_load_policy=0&enablejsapi=1';f.parentNode.replaceChild(n,f);f=n;h=DPNFilm.attach(f,cv,{loop:true})}b.addEventListener('click',t);var v=document.getElementById('vid');if(v)v.addEventListener('click',function(){h.cmd('pauseVideo')},true);})();</script>
 <script>(function(){var h=document.getElementById('scrhint');if(!h)return;function g(){if(window.scrollY>40){h.classList.add('gone');window.removeEventListener('scroll',g);setTimeout(function(){h.remove()},400)}}window.addEventListener('scroll',g,{passive:true});h.addEventListener('click',function(){window.scrollBy({top:window.innerHeight*0.75,behavior:'smooth'})});})();</script>
 <script>(function(){var b=document.getElementById('vslide');if(!b)return;var im=b.querySelectorAll('img.vs'),d=b.querySelectorAll('.vdots i'),i=0,tm;function go(n){im[i].classList.remove('on');d[i].classList.remove('on');i=(n+im.length)%im.length;im[i].classList.add('on');d[i].classList.add('on')}function auto(){clearInterval(tm);tm=setInterval(function(){go(i+1)},2500)}b.addEventListener('click',function(){go(i+1);auto()});b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i+1);auto()}});auto()})();</script>
 </body>
