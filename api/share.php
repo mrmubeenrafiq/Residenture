@@ -23,7 +23,7 @@ $meta = function ($prop) use ($html) {
 };
 $site = 'https://dubaipropertynest.com';
 $img = is_file($root . '/dpn-images/og/' . $slug . '.jpg')
-    ? $site . '/dpn-images/og/' . $slug . '.jpg'
+    ? $site . '/dpn-images/og/' . $slug . '.jpg?v=' . filemtime($root . '/dpn-images/og/' . $slug . '.jpg')
     : $meta('image');
 $title = $meta('title');
 $desc = $meta('description');
