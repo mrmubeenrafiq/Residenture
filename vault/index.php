@@ -140,12 +140,10 @@ if ($GUEST) { $owners = guest_mask_owners($owners); $R = guest_mask_reqs($R); $L
 function ago(?string $t): string { if (!$t) return 'never'; $d = (int)floor((time() - strtotime($t)) / 86400); return $d <= 0 ? 'today' : ($d === 1 ? 'yesterday' : "$d days ago"); }
 function aed($p, string $goal = ''): string { return $p ? 'AED ' . number_format((int)$p) . ($goal === 'Rent out' ? ' per year' : '') : '[PRICE]'; }
 function title(array $l): string { $b = $l['beds'] !== '' ? ($l['beds'] === 'Studio' ? 'Studio' : $l['beds'] . ' bed ') : ''; return trim($b . ' ' . strtolower($l['type'] ?: 'property') . ($l['tower'] ? ', ' . $l['tower'] : '') . ($l['unit'] ? ' ' . $l['unit'] : '')); }
-// WhatsApp Business first (rule 23 Dec 2026): on Android the link asks the Business app (com.whatsapp.w4b) to open the chat;
-// if it is not installed, Chrome follows browser_fallback_url, the normal wa.me link, which opens personal WhatsApp. Elsewhere plain wa.me.
+// WhatsApp (Mubeen's rule 23 Dec 2026): plain https://wa.me/DIGITS?text=... only. No intent:// or whatsapp:// links and
+// no redirect pages: tested on his Android phone, they do nothing in some viewers. Own numbers never reach here (can_wa).
 function wa(string $phone, string $text): string {
-  $web = 'https://wa.me/' . digits($phone) . '?text=' . rawurlencode($text);
-  if (!preg_match('/Android/i', $_SERVER['HTTP_USER_AGENT'] ?? '')) return $web;
-  return 'intent://send/?phone=' . digits($phone) . '&text=' . rawurlencode($text) . '#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=' . rawurlencode($web) . ';end';
+  return 'https://wa.me/' . digits($phone) . '?text=' . rawurlencode($text);
 }
 function matches(array $r, array $L): array {
   $want = stripos($r['intent'] . ' ' . $r['details'], 'rent') !== false || stripos($r['intent'], 'lease') !== false ? 'Rent out' : 'Sell';
