@@ -52,6 +52,7 @@ function files(pages) {
   }
   const T = Object.fromEntries(L.map(l => [l, D.make(l, { ...src[l].projects, ...src[l].site })])), nb = s => s.replace(/\u00a0/g, ' ');
   ok('fr price', nb(T.fr.t('From AED 3,979,000')) === 'À partir de 3 979 000 AED', nb(T.fr.t('From AED 3,979,000')));
+  ok('zh tab title', T.zh.t('Oceanz by Danube | Off-plan | Dubai Property Nest') === 'Oceanz，由Danube开发 | 期房 | Dubai Property Nest', T.zh.t('Oceanz by Danube | Off-plan | Dubai Property Nest'));
   ok('zh price', /3,979,000迪拉姆/.test(T.zh.t('From AED 3,979,000'))); ok('zh short price', /397万/.test(T.zh.t('AED 3.97M')), T.zh.t('AED 3.97M'));
   ok('ru date', nb(T.ru.t('Q4 2029')) === '4 кв. 2029'); ok('ar price', nb(T.ar.t('AED 3,979,000')) === '3,979,000 درهم');
   const msg = T.ru.url('https://wa.me/971565879150?text=' + encodeURIComponent('Nationality: Russia')); ok('WhatsApp text keeps English under the line', decodeURIComponent(msg).endsWith('———\nNationality: Russia'), decodeURIComponent(msg));
@@ -88,6 +89,10 @@ function files(pages) {
     price('USD and rupee in India', '/off-plan/greenz-by-danube/', { cc: 'IN' }, ['AED ' + C, '$' + grp(usd, ','), '₹' + lakh(own('INR'))]),
     price('only USD in the UAE', '/off-plan/greenz-by-danube/', { cc: 'AE' }, ['AED ' + C, '$' + grp(usd, ',')], ['Exchange Rate API', '·  '])]);
   ratesDown = true; await price('no rate: AED and USD only', '/fr/off-plan/greenz-by-danube/', { cc: 'FR' }, [F + ' AED', grp(usd, ' ') + ' $US'], ['€']); ratesDown = false;
+  // the tab title stays translated after the page scripts have run, and after moving to another page
+  for (const [l, u, a, b] of [['fr', '/fr/off-plan/', 'Sur plan', 'À propos'], ['ar', '/ar/communities/dubai-marina/', 'عقارات في دبي مارينا', null], ['ru', '/ru/off-plan/greenz-by-danube/', 'Greenz by Danube', null]]) await one(l + ' tab title', async () => { const p = await open(u, {}), sent = fs.readFileSync(path.join(ROOT, u, 'index.html'), 'utf8').match(/<title>([^<]*)/)[1].replace(/&nbsp;/g, '\u00a0');
+    ok(l + ' tab title and search text', await p.title() === sent.trim() && sent.includes(a) && !/[Ff]ind apartments|Off-plan homes/.test(await p.evaluate(() => document.querySelector('meta[name=description]').content)), await p.title());
+    if (b) { await p.evaluate(() => { location.hash = '#/about'; }); await p.waitForTimeout(500); ok(l + ' tab title on the next page', (await p.title()).includes(b), await p.title()); } await p.context().close(); });
   // forms: the vault still gets English field names and values
   for (const l of L) await one(l + ' ad form', async () => { vault = []; const p = await open(`/${l}/greenz/?utm_source=test&utm_campaign=c1`, {}); await p.evaluate(() => { window.__o = []; window.open = u => { window.__o.push(u); return null; }; });
     await p.evaluate(() => { const f = document.querySelector('form'); f.querySelectorAll('input:not([type=hidden])').forEach(i => { i.value = i.type === 'tel' ? '501234567' : 'Test Visitor'; }); f.querySelectorAll('select').forEach(s => { s.selectedIndex = Math.min(3, s.options.length - 1); s.dispatchEvent(new Event('change', { bubbles: true })); }); f.requestSubmit(); }).catch(() => {});
