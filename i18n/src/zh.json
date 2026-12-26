@@ -522,6 +522,7 @@
   "Penthouse": "顶层公寓",
   "Penthouses": "顶层公寓",
   "Penthouses, mansions and villas in Dubai’s most sought-after addresses.": "位于迪拜备受青睐地段的顶层公寓、大宅和别墅。",
+  "Permit no. {n1}": "许可证号 {n1}",
   "Phase {n1}": "{n1}期",
   "Phase {n1} EOI now open": "{n1}期EOI意向登记现已开放",
   "Phase {n1} EOI open {d2}": "{n1}期EOI意向登记开放，{d2}",
@@ -819,6 +820,7 @@
   "price, floor plan and project tour": "价格、户型图和项目导览",
   "townhouses": "联排别墅",
   "villas": "别墅",
+  "you@email.com": "=",
   "{a} Studio floor plan": "{a}开间户型图",
   "{a} across Dubai communities.": "遍布迪拜各社区的{a}。",
   "{a} by {b}": "{a}，由{b}开发",
@@ -873,8 +875,7 @@
   "{n1}/{n2}, post-handover": "{n1}/{n2}，交房后付款",
   "{n1}/{n2}, pre-handover": "{n1}/{n2}，交房前付款",
   "© {n1} Dubai Property Nest": "=",
-  "📍 Location": "📍 位置",
-  "you@email.com": "="
+  "📍 Location": "📍 位置"
  },
  "projects": {
   "+{n1} Bahrain": "+{n1} 巴林",
