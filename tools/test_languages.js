@@ -77,14 +77,17 @@ function files(pages) {
     await p.goto(base + '/greenz/'); await p.waitForTimeout(1200); ok('English is remembered', at(p) === '/greenz/', at(p));
     await p.click('.lng summary'); await p.click('.lng a[data-l=zh]'); await p.waitForTimeout(1200); ok('and any other language', at(p) === '/zh/greenz/', at(p)); await p.context().close(); });
   const price = async (n, u, o, want, not) => one(n, async () => { const p = await open(u, o), t = nb(await p.evaluate(() => (document.querySelector('.pdpr') || document.querySelector('.tiles')).textContent)).replace(/[\u2066-\u2069\u200e\u200f\u202f]/g, m => m === '\u202f' ? ' ' : ''); ok(n, want.every(x => t.includes(x)) && !(not || []).some(x => t.includes(x)), t); await p.context().close(); });
+  // the expected prices follow the price in index.html, so a corrected price does not break this check
+  const P = +fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/n:'Greenz by Danube'[^\n]*?fp:'([\d,]+)'/)[1].replace(/,/g, '');
+  const grp = (n, s) => String(n).replace(/\B(?=(\d{3})+$)/g, s), four = n => Number(n.toPrecision(4)), C = grp(P, ','), F = grp(P, ' '), usd = four(P / 3.6725), own = c => four(P * RATE[c]), lakh = n => { const t = String(n); return t.slice(0, -3).replace(/\B(?=(\d{2})+$)/g, ',') + ',' + t.slice(-3); };
   await Promise.all([
-    price('USD and euro in France', '/fr/off-plan/greenz-by-danube/', { cc: 'FR' }, ['3 979 000 AED', '1 083 000 $US', '994 800 €', 'Exchange Rate API']),
-    price('USD and rouble in Russia', '/ru/off-plan/greenz-by-danube/', { cc: 'RU' }, ['3 979 000 AED', '1 083 000 $', '87 540 000 ₽']),
-    price('USD and riyal in Saudi', '/ar/off-plan/greenz-by-danube/', { cc: 'SA' }, ['3,979,000 درهم', '1,083,000 دولار', '4,063,000 ريال']),
-    price('USD and yuan in China', '/zh/off-plan/greenz-by-danube/', { cc: 'CN' }, ['3,979,000迪拉姆', 'US$1,083,000', '¥7,162,000']),
-    price('USD and rupee in India', '/off-plan/greenz-by-danube/', { cc: 'IN' }, ['AED 3,979,000', '$1,083,000', '₹9,94,80,000']),
-    price('only USD in the UAE', '/off-plan/greenz-by-danube/', { cc: 'AE' }, ['AED 3,979,000', '$1,083,000'], ['Exchange Rate API', '·  '])]);
-  ratesDown = true; await price('no rate: AED and USD only', '/fr/off-plan/greenz-by-danube/', { cc: 'FR' }, ['3 979 000 AED', '1 083 000 $US'], ['€']); ratesDown = false;
+    price('USD and euro in France', '/fr/off-plan/greenz-by-danube/', { cc: 'FR' }, [F + ' AED', grp(usd, ' ') + ' $US', grp(own('EUR'), ' ') + ' €', 'Exchange Rate API']),
+    price('USD and rouble in Russia', '/ru/off-plan/greenz-by-danube/', { cc: 'RU' }, [F + ' AED', grp(usd, ' ') + ' $', grp(own('RUB'), ' ') + ' ₽']),
+    price('USD and riyal in Saudi', '/ar/off-plan/greenz-by-danube/', { cc: 'SA' }, [C + ' درهم', grp(usd, ',') + ' دولار', grp(own('SAR'), ',') + ' ريال']),
+    price('USD and yuan in China', '/zh/off-plan/greenz-by-danube/', { cc: 'CN' }, [C + '迪拉姆', 'US$' + grp(usd, ','), '¥' + grp(own('CNY'), ',')]),
+    price('USD and rupee in India', '/off-plan/greenz-by-danube/', { cc: 'IN' }, ['AED ' + C, '$' + grp(usd, ','), '₹' + lakh(own('INR'))]),
+    price('only USD in the UAE', '/off-plan/greenz-by-danube/', { cc: 'AE' }, ['AED ' + C, '$' + grp(usd, ',')], ['Exchange Rate API', '·  '])]);
+  ratesDown = true; await price('no rate: AED and USD only', '/fr/off-plan/greenz-by-danube/', { cc: 'FR' }, [F + ' AED', grp(usd, ' ') + ' $US'], ['€']); ratesDown = false;
   // forms: the vault still gets English field names and values
   for (const l of L) await one(l + ' ad form', async () => { vault = []; const p = await open(`/${l}/greenz/?utm_source=test&utm_campaign=c1`, {}); await p.evaluate(() => { window.__o = []; window.open = u => { window.__o.push(u); return null; }; });
     await p.evaluate(() => { const f = document.querySelector('form'); f.querySelectorAll('input:not([type=hidden])').forEach(i => { i.value = i.type === 'tel' ? '501234567' : 'Test Visitor'; }); f.querySelectorAll('select').forEach(s => { s.selectedIndex = Math.min(3, s.options.length - 1); s.dispatchEvent(new Event('change', { bubbles: true })); }); f.requestSubmit(); }).catch(() => {});
