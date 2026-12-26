@@ -21,10 +21,7 @@ ol{padding-inline-start:22px}ol li{margin-bottom:8px}ol li::marker{color:var(--n
 .q{margin-bottom:18px;max-width:760px}.q h3{font:700 17px/1.4 Montserrat,Arial,sans-serif;color:var(--navy);margin-bottom:3px}
 .end a{color:var(--navy);font-weight:700;text-underline-offset:4px}
 .n{font-size:13px;color:var(--gray);margin-top:14px}
-[dir=rtl] body{font-family:'Noto Kufi Arabic',Montserrat,Arial,sans-serif;line-height:1.85}
-[dir=rtl] h1,[dir=rtl] h2{font-family:'Noto Naskh Arabic',Georgia,serif;font-weight:700;line-height:1.35}
-[dir=rtl] h1{font-size:36px}[dir=rtl] .q h3{font-family:'Noto Kufi Arabic',Arial,sans-serif}
-@media(min-width:800px){h1{font-size:62px}[dir=rtl] h1{font-size:52px}h2{font-size:38px}
+@media(min-width:800px){h1{font-size:62px}h2{font-size:38px}
 .facts{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}.two>*+*{margin-top:0}
 .film{height:43.75vw}.band{padding:14px 28px}.band img{height:34px}.band span{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
