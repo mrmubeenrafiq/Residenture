@@ -7,7 +7,8 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..'), SITE = 'https://dubaipropertynest.com';
 const LANGS = { fr: { n: 'Français', h: 'fr', tag: 'fr', loc: 'fr_FR', s: 'FR' }, ar: { n: 'العربية', h: 'ar', tag: 'ar', loc: 'ar_SA', s: 'ع' }, zh: { n: '中文', h: 'zh', tag: 'zh-CN', loc: 'zh_CN', s: '中' }, ru: { n: 'Русский', h: 'ru', tag: 'ru', loc: 'ru_RU', s: 'RU' } };
-const SKIP_DIRS = /^(\..*|vault|tools|api|js|geo|i18n|subscribe|dpn-images|dpn-video|lands-cards|node_modules|fr|ar|zh|ru)$/;
+// Folders that are not translated here: tools and files, the owner's board, and /guides/ (each guide is written for one country already).
+const SKIP_DIRS = /^(\..*|vault|tools|api|js|geo|i18n|subscribe|guides|dpn-images|dpn-video|lands-cards|node_modules|fr|ar|zh|ru)$/;
 const MAX_MISSING = 0.15;
 const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 10);
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -49,6 +50,7 @@ function dress(html, p, cur, has, v) {
   html = html.replace(/<!--i18n-->[\s\S]*?<!--\/i18n-->\n?/g, '').replace(/<!--lng-->[\s\S]*?<!--\/lng-->/g, '');
   if (!/<link rel="canonical"/.test(html)) throw new Error('No canonical link on ' + p);
   html = html.replace(/<\/head>/, () => headBlock(p, cur, has, v, /<div class="call">/.test(html)) + '\n</head>');
+  if (!Object.keys(LANGS).some(has)) return html;
   const m = '<!--lng-->' + menu(p, cur, has) + '<!--/lng-->';
   if (/<nav id="nav"[^>]*><\/nav>/.test(html)) return html.replace(/<nav id="nav"[^>]*><\/nav>/, x => x + m);
   if (/<div class="call">/.test(html)) return html.replace('<div class="call">', x => x + m);
@@ -57,7 +59,7 @@ function dress(html, p, cur, has, v) {
 
 async function buildLanguages(browser) {
   let rtl; try { rtl = require('rtlcss'); } catch (e) { throw new Error('Run: npm install --no-save rtlcss'); }
-  const pages = findPages().sort(), dict = {}, flat = {}, v = { engine: hash(read('js/dpn-i18n.js')) };
+  const pages = findPages().sort().filter(p => /<link rel="canonical"/.test(read(path.join('.', p, 'index.html'))) || console.log('Not translated, no canonical link: ' + p)), dict = {}, flat = {}, v = { engine: hash(read('js/dpn-i18n.js')) };
   for (const l in LANGS) { dict[l] = JSON.parse(read(`i18n/src/${l}.json`)); flat[l] = Object.assign({}, dict[l].projects, dict[l].site); }
   const tab = await browser.newPage(); await tab.goto('about:blank');
   await tab.evaluate(() => { window.DPN_BUILD = 1; }); await tab.addScriptTag({ content: read('js/dpn-i18n.js') });
