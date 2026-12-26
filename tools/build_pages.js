@@ -2,9 +2,10 @@
 // Run after ANY change to index.html:  node tools/build_pages.js
 // It renders every route in a headless browser, then writes
 //   /<path>/index.html  for each route, the prerendered home into index.html,
-//   and a fresh sitemap.xml. A GitHub Action runs it on every push to main.
+//   and a fresh sitemap.xml, then the language copies (tools/build_languages.js). A GitHub Action runs it on every push to main.
 const fs = require('fs'), path = require('path'), http = require('http');
-const { chromium } = require('playwright');
+const chromium = process.env.DPN_BROWSER ? require(process.env.DPN_BROWSER) : require('playwright').chromium;
+const { buildLanguages } = require('./build_languages');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://dubaipropertynest.com';
@@ -34,6 +35,7 @@ function serve() {
 
   const server = await serve(), base = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch(), page = await browser.newPage();
+  await page.addInitScript(() => { window.DPN_BUILD = 1; }); // no language switch and no converted prices while building
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${base}/index.html`); await page.waitForTimeout(300);
   const RP = await page.evaluate(() => RP);
@@ -65,9 +67,11 @@ function serve() {
     fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, out);
     urls.push(url);
   }
-  await browser.close(); server.close();
+  server.close();
   if (errors.length) throw new Error('Page errors: ' + errors.join('; '));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
   console.log(`Built ${urls.length} pages and sitemap.xml`);
+  await buildLanguages(browser); // French, Arabic, Chinese and Russian copies, language button, currency display
+  await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });

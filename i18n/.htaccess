@@ -1,0 +1,6 @@
+# These files carry a version in their address (?v= or in the name), so browsers can keep them for a year.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

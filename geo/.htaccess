@@ -1,0 +1,2 @@
+# Country lookup for this folder only, so nothing else on the site depends on it.
+GeoIPEnable On
