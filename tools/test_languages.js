@@ -52,6 +52,7 @@ function files(pages) {
   }
   const T = Object.fromEntries(L.map(l => [l, D.make(l, { ...src[l].projects, ...src[l].site })])), nb = s => s.replace(/\u00a0/g, ' ');
   ok('fr price', nb(T.fr.t('From AED 3,979,000')) === 'À partir de 3 979 000 AED', nb(T.fr.t('From AED 3,979,000')));
+  ok('zh tab title', T.zh.t('Oceanz by Danube | Off-plan | Dubai Property Nest') === 'Oceanz，由Danube开发 | 期房 | Dubai Property Nest', T.zh.t('Oceanz by Danube | Off-plan | Dubai Property Nest'));
   ok('zh price', /3,979,000迪拉姆/.test(T.zh.t('From AED 3,979,000'))); ok('zh short price', /397万/.test(T.zh.t('AED 3.97M')), T.zh.t('AED 3.97M'));
   ok('ru date', nb(T.ru.t('Q4 2029')) === '4 кв. 2029'); ok('ar price', nb(T.ar.t('AED 3,979,000')) === '3,979,000 درهم');
   const msg = T.ru.url('https://wa.me/971565879150?text=' + encodeURIComponent('Nationality: Russia')); ok('WhatsApp text keeps English under the line', decodeURIComponent(msg).endsWith('———\nNationality: Russia'), decodeURIComponent(msg));

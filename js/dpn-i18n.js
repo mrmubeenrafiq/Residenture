@@ -56,7 +56,7 @@ function make(l,D,P){
   if(!/[A-Za-z]{2,}/.test(k.replace(/\{[nmdqp]\d+\}/g,'')))return put(k,L.t,mark);
   if(deep>3)return null;
   for(var i=0;i<S.pat.length;i++){var p=S.pat[i],m=k.match(p[0]);if(!m)continue;var sl={},tk=[],ok=1;
-   p[1].forEach(function(x,j){if(typeof x==='number'){tk[x-1]=L.t[m[j+1]-1];return}var raw=m[j+1].replace(/\{([nmdqp])(\d+)\}/g,function(_,t,q){return L.t[q-1][1]}),r=x==='x'?raw:look(raw,mark,(deep||0)+1);if(r===null)ok=0;sl[x]=r});
+   p[1].forEach(function(x,j){if(typeof x==='number'){tk[x-1]=L.t[m[j+1]-1];return}if(m[j+1].indexOf(' | ')>-1&&p[0].source.indexOf('\\|')<0)ok=0;var raw=m[j+1].replace(/\{([nmdqp])(\d+)\}/g,function(_,t,q){return L.t[q-1][1]}),r=x==='x'?raw:look(raw,mark,(deep||0)+1);if(r===null)ok=0;sl[x]=r});
    if(ok)return put(p[2],tk,mark,sl)}
   var pr=s.match(/^(.+) \(([^()]+)\)$/);if(pr){var p1=look(pr[1],mark,(deep||0)+1),p2=look(pr[2],mark,(deep||0)+1);if(p1!==null&&p2!==null)return l==='zh'?p1+'（'+p2+'）':p1+' ('+p2+')'}
   var seps=[' | ','  |  ',' · ','; ',', ',': '];

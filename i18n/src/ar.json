@@ -522,6 +522,7 @@
   "Penthouse": "بنتهاوس",
   "Penthouses": "وحدات بنتهاوس",
   "Penthouses, mansions and villas in Dubai’s most sought-after addresses.": "وحدات بنتهاوس وقصور وفلل في أكثر عناوين دبي طلبًا.",
+  "Permit no. {n1}": "رقم التصريح {n1}",
   "Phase {n1}": "المرحلة {n1}",
   "Phase {n1} EOI now open": "باب تسجيل الاهتمام بالمرحلة {n1} مفتوح الآن",
   "Phase {n1} EOI open {d2}": "باب تسجيل الاهتمام بالمرحلة {n1} مفتوح، {d2}",
@@ -819,6 +820,7 @@
   "price, floor plan and project tour": "السعر والمخطط الداخلي وجولة المشروع",
   "townhouses": "تاون هاوس",
   "villas": "فلل",
+  "you@email.com": "=",
   "{a} Studio floor plan": "{a}، المخطط الداخلي للاستوديو",
   "{a} across Dubai communities.": "{a} في مختلف مجتمعات دبي السكنية.",
   "{a} by {b}": "{a} من {b}",
@@ -873,8 +875,7 @@
   "{n1}/{n2}, post-handover": "{n1}/{n2} إلى ما بعد التسليم",
   "{n1}/{n2}, pre-handover": "{n1}/{n2} حتى التسليم",
   "© {n1} Dubai Property Nest": "=",
-  "📍 Location": "📍 الموقع",
-  "you@email.com": "="
+  "📍 Location": "📍 الموقع"
  },
  "projects": {
   "+{n1} Bahrain": "+{n1} البحرين",
