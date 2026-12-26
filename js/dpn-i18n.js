@@ -10,17 +10,17 @@ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
  MF={fr:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],ru:['янв.','февр.','марта','апр.','мая','июня','июля','авг.','сент.','окт.','нояб.','дек.'],
   ruN:['янв.','февр.','март','апр.','май','июнь','июль','авг.','сент.','окт.','нояб.','дек.'],ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']},
  QA=['الأول','الثاني','الثالث','الرابع'],QZ=['一','二','三','四'],NB='\u00a0',A='\ue000',B='\ue001';
-var TOK=/\+\d{1,3}(?: \d{2,4}){2,}|AED ?\d+(?:,\d{3})*(?:\.\d+)?(?:M|K)?(?![\w])|\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:uary|ruary|ch|il|e|y|ust|tember|ober|ember)? \d{4}|Q[1-4] \d{4}|\d+(?:,\d{3})*(?:\.\d+)?(?:M(?!\w)|K(?!\w)|%)?(?![A-Za-z\d])/g;
+var TOK=/\+\d{1,3}(?: \d{2,4}){2,}|AED ?\d+(?:,\d{3})*(?:\.\d+)?(?:M|K| million| billion)?(?![\w])|\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:uary|ruary|ch|il|e|y|ust|tember|ober|ember)? \d{4}|Q[1-4] \d{4}|\d+(?:,\d{3})*(?:\.\d+)?(?:M(?!\w)|K(?!\w)|%)?(?![A-Za-z\d])/g;
 function num(s,l){
  var m=String(s).match(/^([\d,]+(?:\.\d+)?)(M|K|%)?$/);if(!m)return s;var x=m[1],u=m[2]||'';
  if(l==='fr'||l==='ru'){x=x.replace(/,/g,NB).replace('.',',');return x+(u==='%'?NB+'%':u==='M'?NB+(l==='fr'?'M':'млн'):u==='K'?NB+(l==='fr'?'k':'тыс.'):'')}
  if(l==='ar')return x+(u==='M'?NB+'مليون':u==='K'?NB+'ألف':u);
  if(l==='zh'&&(u==='M'||u==='K')){var v=parseFloat(x.replace(/,/g,''))*(u==='M'?100:.1);return v>=1e4?+(v/1e4).toFixed(4)+'亿':String(+v.toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'万'}
  return x+u}
-function aedOf(s){var m=s.match(/([\d,]+(?:\.\d+)?)(M|K)?/);return Math.round(parseFloat(m[1].replace(/,/g,''))*(m[2]==='M'?1e6:m[2]==='K'?1e3:1)*100)/100}
+function aedOf(s){var m=s.match(/([\d,]+(?:\.\d+)?)(M|K| million| billion)?/);return Math.round(parseFloat(m[1].replace(/,/g,''))*({M:1e6,K:1e3,' million':1e6,' billion':1e9}[m[2]]||1)*100)/100}
 function fmt(t,s,l,mark){
  if(t==='p'){s=s.replace(/ /g,NB);return l==='ar'?'\u2066'+s+'\u2069':s}
- if(t==='m'){var n=s.replace(/^AED ?/,''),o=l==='ar'?num(n,l)+NB+'درهم':l==='zh'?num(n,l)+'迪拉姆':l==='en'?s:num(n,l)+NB+'AED';return mark?o+A+aedOf(n)+(/[MK]$/.test(n)?'s':'f')+B:o}
+ if(t==='m'){var n=s.replace(/^AED ?/,''),v0=aedOf(n);if(l!=='en')n=n.replace(' million','M').replace(/^([\d.]+) billion$/,function(_,x){return x*1000+'M'});var o=l==='ar'?num(n,l)+NB+'درهم':l==='zh'?num(n,l)+'迪拉姆':l==='en'?s:num(n,l)+NB+'AED';return mark?o+A+v0+(/[MK]$/.test(n)?'s':'f')+B:o}
  if(l==='en')return s;
  if(t==='q'){var q=+s[1],y=s.slice(3);return l==='fr'?'T'+q+NB+y:l==='ru'?q+NB+'кв.'+NB+y:l==='ar'?'الربع '+QA[q-1]+' '+y:y+'年第'+QZ[q-1]+'季度'}
  if(t==='d'){var p=s.split(' '),d=p.length===3?p[0]:'',mo=MON.indexOf(p[p.length-2].slice(0,3)),yr=p[p.length-1];
@@ -138,11 +138,12 @@ var EU='AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MC MT NL PT SI SK RE GP MQ 
 EU.split(' ').forEach(function(c){CC[c]='EUR'});
 function src(){ /* keep the campaign and landing page before we change address (same format as the page scripts) */
  try{var K='dpnSrc',o=JSON.parse(sessionStorage.getItem(K)||'{}');if(o.c)return;var u=new URLSearchParams(location.search+'&'+(location.hash.split('?')[1]||'')),t=['source','medium','campaign','term','content'].filter(function(k){return u.get('utm_'+k)}).map(function(k){return k+'='+u.get('utm_'+k).trim().slice(0,60)});if(u.has('fbclid'))t.push('click=facebook');if(u.has('gclid'))t.push('click=google');var r=document.referrer&&!/^https?:\/\/(www\.)?dubaipropertynest\.com/i.test(document.referrer)?new URL(document.referrer).hostname:'';if(!t.length&&r)t.push('from='+r);if(t.length||!o.p)sessionStorage.setItem(K,JSON.stringify({c:t.join(', '),p:location.pathname}))}catch(e){}}
-function go(x){var a=document.querySelector('link[rel=alternate][hreflang="'+x+'"]');if(!a)return false;src();location.replace(new URL(a.href).pathname+location.search+location.hash);return true}
+function alt(x){return document.querySelector('link[rel=alternate][hreflang="'+x+'"],link[rel=alternate][hreflang^="'+x+'-"]')}
+function go(x){var a=alt(x);var to=a&&new URL(a.href).pathname;if(!a||to===location.pathname)return false;src();location.replace(to+location.search+location.hash);return true}
 var ch=get('dpnLang'),auto=l==='en'&&!ch&&!bot&&get('dpnAgent')!=='on',hid=0;
 function shown(){if(hid){clearTimeout(hid);hid=0;H.style.visibility=''}}
 if(l==='en'&&ch&&ch!=='en'&&!bot&&go(ch))return;
-if(auto&&CL[tc]&&document.querySelector('link[hreflang="'+CL[tc]+'"]')){H.style.visibility='hidden';hid=setTimeout(function(){if(!go(CL[tc]))shown()},900)}
+if(auto&&CL[tc]&&alt(CL[tc])){H.style.visibility='hidden';hid=setTimeout(function(){if(!go(CL[tc]))shown()},900)}
 function country(cb){var c=null;try{c=JSON.parse(get('dpnGeo')||'null')}catch(e){}
  if(c&&Date.now()-c.t<432e5)return cb(c.c);if(bot||!W.fetch)return cb('');
  fetch('/geo/',{credentials:'omit'}).then(function(r){return r.ok?r.json():{}}).then(function(j){var x=/^[A-Z]{2}$/.test(j.c||'')?j.c:'';if(x)set('dpnGeo',JSON.stringify({c:x,t:Date.now()}));cb(x)}).catch(function(){cb('')})}

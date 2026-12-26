@@ -56,6 +56,7 @@ function files(pages) {
   ok('ru date', nb(T.ru.t('Q4 2029')) === '4 кв. 2029'); ok('ar price', nb(T.ar.t('AED 3,979,000')) === '3,979,000 درهم');
   const msg = T.ru.url('https://wa.me/971565879150?text=' + encodeURIComponent('Nationality: Russia')); ok('WhatsApp text keeps English under the line', decodeURIComponent(msg).endsWith('———\nNationality: Russia'), decodeURIComponent(msg));
 
+  { const e = D.make('en', {}); ok('AED 2 million is read as two million', /\ue0002000000f\ue001/.test(e.t('worth AED 2 million or more', 1)), e.t('worth AED 2 million or more', 1)); ok('fr million', nb(T.fr.t('AED 2 million')) === '2 M AED', T.fr.t('AED 2 million')); }
   ok('a visitor called Marina keeps the name', decodeURIComponent(T.zh.url('https://wa.me/971565879150?text=' + encodeURIComponent('Your name: Marina\nCommunity: Dubai Marina'))).includes('：Marina\n'));
 
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + srv.address().port, b = await chromium.launch();

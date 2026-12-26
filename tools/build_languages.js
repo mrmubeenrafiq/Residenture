@@ -89,6 +89,12 @@ async function buildLanguages(browser) {
   // 3. English pages get the button, the language links and the engine
   for (const p of pages) write(path.join('.', p, 'index.html'), dress(eng[p], p, 'en', l => ok[l].includes(p), v));
 
+  // Country guides (/guides/) are written per country, so they are not translated. They get the price conversion, and visitors are sent to a guide's own Arabic page when it has one.
+  (function guides(d) { for (const e of fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }) : []) {
+    const f = path.join(d, e.name); if (e.isDirectory()) { guides(f); continue; } if (e.name !== 'index.html') continue;
+    write(f, strip(read(f)).replace('</head>', () => `<!--i18n--><style>${CSS.slice(CSS.indexOf('.fx{'))}</style><script src="/js/dpn-i18n.js?v=${v.engine}"></script><!--/i18n-->\n</head>`));
+  } })('guides');
+
   // 4. language pages: right-to-left styles, fonts, addresses, and big shared scripts and styles moved to files the browser keeps
   const gen = new Set(), genFile = (kind, body) => { const f = `i18n/gen/${kind}-${hash(body)}.${kind === 's' ? 'css' : 'js'}`; if (!gen.has(f)) { gen.add(f); write(f, body); } return '/' + f; };
   for (const l in LANGS) {
