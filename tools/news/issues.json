@@ -1,6 +1,6 @@
 {
  "about": "Off-plan films by email. One issue = one main film and two short ones. 'main' and 'more' are project names from the off-plan list (last part of /off-plan/<name>/). Set 'address' before the first send: marketing emails to the USA must print a postal address. 'checked' is the day the prices were compared with Reelly; write the new day after each check.",
- "address": "",
+ "address": "Office 101, Mardoof Building, Al Safa 1, Dubai, UAE",
  "checked": "2026-12-27",
  "homes": {
   "oceanz": {"en": "1 bed, one home left on the list", "fr": "1 chambre, un seul logement restant sur la liste", "ar": "غرفة نوم واحدة، بقي منزل واحد في القائمة", "zh": "一居室，清单上仅剩一套", "ru": "1 спальня, в списке осталась одна квартира"},

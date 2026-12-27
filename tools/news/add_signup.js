@@ -18,9 +18,11 @@ function inAdPage(html, slug) {
   return html.slice(0, at) + `<!--films--><style>${CSS}</style><section class="nws" id="films"><div class="wrap">${box(slug)}</div></section><!--/films-->\n\n` + html.slice(at);
 }
 function inIndex(html) {
-  html = html.replace(/<style id="nwcss">[\s\S]*?<\/style>/, '').replace(/\/\*films\*\/[\s\S]*?\/\*\/films\*\/\n?/, '');
+  html = html.replace(/\/\*films\*\/[\s\S]*?\/\*\/films\*\/\n?/, '');
   if (html.split('offForm()').length !== 3) throw new Error('index.html: expected offForm() on the project pages and on the lists, found ' + (html.split('offForm()').length - 1));
-  html = html.replace('</head>', () => `<style id="nwcss">${CSS}</style></head>`);
+  // the page build adds its own tags after this style, so an existing one is changed where it stands
+  const css = `<style id="nwcss">${CSS}</style>`, old = /<style id="nwcss">[\s\S]*?<\/style>/;
+  html = old.test(html) ? html.replace(old, () => css) : html.replace('</head>', () => css + '</head>');
   const fn = '/*films*/const filmBox=s=>`<section class="nws" id="films">' + box('${s}') + '</section>`;/*/films*/\n';
   html = html.replace('const offForm=()=>', () => fn + 'const offForm=()=>');
   // project page: its own name goes with the sign-up; list pages: "off-plan"

@@ -7,6 +7,7 @@ for (const is of cfg.issues) {
   for (const l of ['en', 'fr', 'ar', 'zh', 'ru']) {
     const h = r.files[l].html, t = r.files[l].txt, w = `issue ${is.no} ${l}: `;
     assert(h.includes('{{UNSUB}}') && t.includes('{{UNSUB}}'), w + 'stop link'); assert(!/undefined|NaN|\[PRICE|\u2014/.test(h + t), w + 'gap or long dash');
+    assert(cfg.address && h.replace(/&nbsp;/g, ' ').split(cfg.address).length === 2 && t.split(cfg.address).length === 2, w + 'postal address once in the footer');
     assert(Buffer.byteLength(h) < 100000, w + 'Gmail cuts emails over 102 KB');
     const refs = new Set([...h.matchAll(/Ref%20(NL-[A-Z0-9]+)/g)].map(m => m[1])); assert.strictEqual(refs.size, slugs.length, w + 'one WhatsApp ref per project');
     for (const m of h.matchAll(/wa\.me\/(\d+)/g)) assert.strictEqual(m[1], '971565879150');
