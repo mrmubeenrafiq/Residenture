@@ -366,18 +366,33 @@ def own_number(p):
     return re.sub(r'\D', '', p or '')[-9:] in OWN9
 
 
+def clean_mobile(v):
+    """Digits of a number from the outreach list. A spreadsheet can save it as 971501234567.0: drop that .0 first, or it turns into an extra 0."""
+    return re.sub(r'\D', '', re.sub(r'\.0+$', '', (v or '').strip()))
+
+
 def fix_phones():
-    """Owners wrongly saved with our own number get the outreach list's mobile for their email, else a blank (shown as Phone needed)."""
-    c = con(); n = 0
-    for o in c.execute("SELECT id,email,phone FROM owners").fetchall():
-        if not own_number(o['phone']): continue
+    """Owners wrongly saved with our own number get the outreach list's mobile for their email, else a blank (shown as Phone needed).
+    Owners saved with the extra 0 of a spreadsheet's .0 get that 0 taken off; a number the owner typed is never touched."""
+    c = con(); n = z = 0
+    for o in c.execute("SELECT id,email,phone,source FROM owners").fetchall():
+        own = own_number(o['phone'])
+        long_ae = o['source'] == 'outreach-reply' and re.match(r'9715\d{8}0$', o['phone'] or '')
+        if not own and not (o['phone'] or '').endswith('0'): continue
         pr = pool_row((o['email'] or '').strip().lower()) if o['email'] else None
-        mob = re.sub(r'\D', '', (pr or {}).get('mobile', '') or '')
-        if own_number(mob): mob = ''
+        raw = (pr or {}).get('mobile', '') or ''
+        if own:
+            mob = clean_mobile(raw); n += 1
+            if own_number(mob): mob = ''
+        elif raw and re.sub(r'\D', '', raw) == o['phone'] and clean_mobile(raw) != o['phone']:
+            mob = clean_mobile(raw); z += 1
+        elif long_ae:
+            mob = o['phone'][:-1]; z += 1
+        else: continue
         if not DRY: c.execute("UPDATE owners SET phone=?, updated=? WHERE id=?", (mob, now(), o['id']))
-        n += 1
-    if n and not DRY: c.commit()
+    if (n or z) and not DRY: c.commit()
     if n: print('fixed owner phones that were our own number:', n)
+    if z: print('fixed owner phones with an extra 0 at the end:', z)
 
 
 def add_owner_listing(c, name, email, phone, src, L):
@@ -445,7 +460,7 @@ def intake():
             if rooms and not L.get('beds'): L['beds'] = beds_of(rooms)
             if tw and not L.get('type'): L['type'] = 'Apartment'
             L['community'] = (pr or {}).get('community', '') or ('Business Bay' if pr else '')  # outreach pool is the Business Bay list
-            if not DRY: add_owner_listing(c, (pr or {}).get('full_name', '') or (pr or {}).get('names', '') or name or '', email, d.get('phone') or (pr or {}).get('mobile', ''), 'outreach-reply', L)
+            if not DRY: add_owner_listing(c, (pr or {}).get('full_name', '') or (pr or {}).get('names', '') or name or '', email, d.get('phone') or clean_mobile((pr or {}).get('mobile', '')), 'outreach-reply', L)
             n += 1
         done.add(key)
     if not DRY:
