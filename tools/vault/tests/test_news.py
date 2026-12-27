@@ -39,9 +39,9 @@ def subs():
 
 def issue(n, checked=None, address='Test address'):
     d = os.path.join(TMP, 'out', '%02d' % n); os.makedirs(d, exist_ok=True)
-    json.dump({'checked': checked or V.NOW.strftime('%Y-%m-%d'), 'address': address, 'subject': {'en': 'Films', 'ar': 'AR films'}}, open(os.path.join(d, 'meta.json'), 'w'))
+    json.dump({'checked': checked or V.NOW.strftime('%Y-%m-%d'), 'address': address, 'subject': {'en': 'Films', 'ar': 'AR films'}, 'hi': {'en': ['Hi {name},', 'Hello,'], 'ar': ['مرحباً {name}،', 'مرحباً،']}}, open(os.path.join(d, 'meta.json'), 'w'))
     for l in ('en', 'ar'):
-        for e in ('html', 'txt'): open(os.path.join(d, l + '.' + e), 'w').write(l + ' {{UNSUB}}')
+        for e in ('html', 'txt'): open(os.path.join(d, l + '.' + e), 'w').write('{{HI}} ' + l + ' {{UNSUB}}')
 
 
 def news(n, really=True, most=50):
@@ -139,6 +139,21 @@ class Flow(unittest.TestCase):
 
     def test_10_counts_hold_numbers_only(self):
         c = V.con(); n = V.list_counts(c); c.close(); self.assertEqual(set(n), {'films', 'tower', 'waiting', 'left'}); self.assertTrue(all(isinstance(v, int) for v in n.values()))
+
+    def test_11_first_name_is_optional_and_only_a_name(self):
+        for i, (typed, kept) in enumerate([('  Sara ', 'Sara'), ("Jean-Luc O'Neil", "Jean-Luc O'Neil"), ('سارة', 'سارة'), ('李娜', '李娜'), ('Анна', 'Анна'), ('', ''), ('Win 500', ''), ('visit www.evil.example', ''), ('evil.com', ''), ('<b>x</b>', ''), ('{{UNSUB}}', ''), ('a' * 41, '')]):
+            self.setUp(); self.ask('nm%d@example.com' % i, name=typed); self.assertEqual(one('nm%d@example.com' % i)['name'], kept, typed)
+
+    def test_12_greeting_uses_the_name_and_reads_well_without_one(self):
+        self.join('g1@example.com', name="Zoë O'Neil"); self.join('g2@example.com'); self.join('g3@example.com', name='سارة', lang='ar')
+        issue(9); to = {x[0]: x for x in news(9)[0]}
+        self.assertTrue(to['g1@example.com'][2].startswith("Hi Zoë O'Neil, en")); self.assertTrue(to['g1@example.com'][3].startswith('Hi Zoë O&#x27;Neil, en'))
+        self.assertTrue(to['g2@example.com'][2].startswith('Hello, en')); self.assertTrue(to['g3@example.com'][2].startswith('مرحباً سارة، ar')); self.assertNotIn('{', to['g1@example.com'][3])
+        self.assertEqual(V.hello(['Hi {name},', 'Hello,'], '{{UNSUB}} http://x'), 'Hello,')
+
+    def test_13_nobody_can_rename_a_confirmed_person(self):
+        self.join('keep@example.com', name='Sara'); self.ask('keep@example.com', name='Rude Word'); self.assertEqual(one('keep@example.com')['name'], 'Sara')
+        subs(); self.assertNotIn('Sara', ''.join(m[2] for m in MAIL))
 
 
 class Texts(unittest.TestCase):

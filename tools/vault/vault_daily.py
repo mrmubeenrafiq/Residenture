@@ -9,7 +9,7 @@
 #   python3 vault_daily.py subs           how many people are on each list (numbers only)
 #   python3 vault_daily.py snapshot       one JSON line (listings, owners, client needs) for the owner's private Claude artifact; no emails or tokens
 # Tone rule: every message is polite, humble and warm. No pressure, no warnings, one clear next step, stop link always.
-import csv, datetime as dt, json, os, re, secrets, shutil, sqlite3, sys
+import csv, datetime as dt, html, json, os, re, secrets, shutil, sqlite3, sys, unicodedata
 
 HOME = os.environ.get('VAULT_HOME', '/home/u613347052')
 VD = os.path.join(HOME, 'dpn_private', 'vault')
@@ -32,7 +32,7 @@ def con():
     if os.path.exists(SCHEMA):
         c.executescript(open(SCHEMA).read())
     have = [r[1] for r in c.execute('PRAGMA table_info(subs)')]      # columns added Dec 2026 (off-plan films); same step as vault/lib.php
-    for col, kind in (('lang', "TEXT DEFAULT 'en'"), ('want', "TEXT DEFAULT ''"), ('last_issue', 'INTEGER DEFAULT 0')):
+    for col, kind in (('name', "TEXT DEFAULT ''"), ('lang', "TEXT DEFAULT 'en'"), ('want', "TEXT DEFAULT ''"), ('last_issue', 'INTEGER DEFAULT 0')):
         if have and col not in have:
             try: c.execute('ALTER TABLE subs ADD COLUMN %s %s' % (col, kind))
             except sqlite3.OperationalError as e:
@@ -709,6 +709,13 @@ def news_people(c, issue):
     return out
 
 
+def hello(pair, name):
+    """Greeting line: 'Hi Sara,' or, without a usable first name, 'Hello,'. Letters, spaces, hyphen and apostrophe only."""
+    nm = re.sub(r'\s+', ' ', name or '').strip()
+    ok = 0 < len(nm) <= 40 and all(ch.isalpha() or ch in " '\u2019-" or unicodedata.category(ch)[0] == 'M' for ch in nm)
+    return pair[0].replace('{name}', nm) if ok else pair[1]
+
+
 def news(issue, really=False, most=50):
     """Off by default: without --send it only says how many people are waiting for this issue.
     Stops when the prices in the issue are older than 2 days or when the postal address is missing."""
@@ -730,7 +737,9 @@ def news(issue, really=False, most=50):
         u = SITE + '/subscribe/?u=' + s['token']
         # Marked before sending: if the run breaks, a person may miss one issue but never gets it twice.
         c.execute("UPDATE subs SET last_issue=?, last_note_at=? WHERE id=?", (issue, now(), s['id'])); c.commit()
-        try: st = str(vault_mail.send_html(s['email'], meta['subject'][l], files[l][1].replace('{{UNSUB}}', u), files[l][0].replace('{{UNSUB}}', u)))
+        hi = hello(meta['hi'][l], s['name'])
+        fill = lambda t, g: t.replace('{{HI}}', g).replace('{{UNSUB}}', u)
+        try: st = str(vault_mail.send_html(s['email'], meta['subject'][l], fill(files[l][1], hi), fill(files[l][0], html.escape(hi))))
         except Exception as e: st = 'error ' + type(e).__name__
         c.execute("INSERT INTO outbox(kind,to_addr,at,status,subject) VALUES(?,?,?,?,?)", ('news', s['email'], now(), st, 'Off-plan films %d' % issue))
         c.execute("INSERT INTO subs_log(sub_id,at,what) VALUES(?,?,?)", (s['id'], now(), 'off-plan films issue %d (%s)' % (issue, st))); c.commit()

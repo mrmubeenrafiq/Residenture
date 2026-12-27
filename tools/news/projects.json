@@ -1,0 +1,216 @@
+{
+ "about": "The newsletter's words and payment steps for each off-plan project. 'checked' is the day steps, homes left and built figures were compared with Reelly and the Dubai Land Department inspection it shows; it must be the same day as 'checked' in issues.json, or the issue is not built. steps: b = on booking, w = within n months, c = while it is built (n payments, each %), h = with the keys, p = over n months after the keys. alt = other plans offered: booking, building, keys (or months after the keys when a fourth number is given). angle: invest or home. No price goes into these texts, no old price, no promised growth, no deadline that the developer has not published.",
+ "checked": "2026-12-27",
+ "grow": {
+  "air": {"en": "The first phase of the new Al Maktoum airport is planned to open in 2032 (Dubai Media Office, June 2026).", "fr": "La première phase du nouvel aéroport Al Maktoum doit ouvrir en 2032 (Dubai Media Office, juin 2026).", "ar": "من المخطط افتتاح المرحلة الأولى من مطار آل مكتوم الجديد في 2032 (المكتب الإعلامي لحكومة دبي، يونيو 2026).", "zh": "新阿勒马克图姆机场一期计划于 2032 年启用（迪拜政府媒体办公室，2026 年 6 月）。", "ru": "Первая очередь нового аэропорта Аль-Мактум должна открыться в 2032 году (Dubai Media Office, июнь 2026)."},
+  "blue": {"en": "The new Metro Blue Line, with stations at Dubai Silicon Oasis and International City, is planned to open on 9 September 2029 (RTA, July 2026).", "fr": "La nouvelle ligne bleue du métro, avec des stations à Dubai Silicon Oasis et International City, doit ouvrir le 9 septembre 2029 (RTA, juillet 2026).", "ar": "من المخطط افتتاح الخط الأزرق الجديد للمترو، بمحطات في واحة دبي للسيليكون والمدينة العالمية، في 9 سبتمبر 2029 (هيئة الطرق والمواصلات، يوليو 2026).", "zh": "新地铁蓝线计划于 2029 年 9 月 9 日开通，在迪拜硅绿洲和国际城设站（迪拜道路交通管理局 RTA，2026 年 7 月）。", "ru": "Новая Синяя линия метро со станциями в Дубай Силикон Оазис и Интернэшнл Сити должна открыться 9 сентября 2029 года (RTA, июль 2026)."},
+  "sea": {"en": "The district plan adds a metro station, a shopping mall, a beach and a sunset promenade by the water.", "fr": "Le plan du quartier prévoit une station de métro, un centre commercial, une plage et une promenade au bord de l'eau.", "ar": "تشمل خطة المنطقة محطة مترو ومركز تسوق وشاطئاً وممشى على الماء.", "zh": "区域规划还包括地铁站、购物中心、海滩和水岸步道。", "ru": "План района включает станцию метро, торговый центр, пляж и набережную."},
+  "y": {"en": "Average gross rental yield for apartments in {area}: {y}% (Bayut, first half of 2026, from advertised prices, before costs).", "fr": "Rendement locatif brut moyen des appartements à {area} : {y} % (Bayut, premier semestre 2026, prix annoncés, avant frais).", "ar": "متوسط العائد الإيجاري الإجمالي للشقق في {area}: {y}% (بيوت، النصف الأول من 2026، حسب الأسعار المعلنة وقبل التكاليف).", "zh": "{area}公寓平均毛租金回报率：{y}%（Bayut，2026 年上半年，按挂牌价计算，未扣除费用）。", "ru": "Средняя валовая доходность аренды квартир, {area}: {y}% (Bayut, первое полугодие 2026, по объявленным ценам, до расходов)."}
+ },
+ "market": {
+  "pop": {"en": "4.85 million people lived in Dubai at the end of November 2026, about 270,000 more than at the start of the year. Source: Dubai Data and Statistics Establishment.", "fr": "4,85 millions de personnes vivaient à Dubaï fin novembre 2026, soit environ 270 000 de plus qu'au début de l'année. Source : Dubai Data and Statistics Establishment.", "ar": "بلغ عدد سكان دبي 4.85 مليون نسمة في نهاية نوفمبر 2026، بزيادة نحو 270 ألفاً منذ بداية العام. المصدر: مؤسسة دبي للبيانات والإحصاء.", "zh": "截至 2026 年 11 月底，迪拜人口达 485 万，比年初增加约 27 万。来源：迪拜数据与统计局。", "ru": "4,85 млн человек жили в Дубае в конце ноября 2026 года, примерно на 270 000 больше, чем в начале года. Источник: Dubai Data and Statistics Establishment."},
+  "deals": {"en": "AED 574 billion of property transactions were recorded in Dubai from January to September 2026. Source: Dubai Land Department data, reported on 2 October 2026.", "fr": "574 milliards d'AED de transactions immobilières ont été enregistrés à Dubaï de janvier à septembre 2026. Source : données du Dubai Land Department, publiées le 2 octobre 2026.", "ar": "سجلت دبي معاملات عقارية بقيمة 574 مليار درهم من يناير إلى سبتمبر 2026. المصدر: بيانات دائرة الأراضي والأملاك في دبي، نُشرت في 2 أكتوبر 2026.", "zh": "2026 年 1 月至 9 月，迪拜登记的房产交易总额达 5,740 亿迪拉姆。来源：迪拜土地局数据，2026 年 10 月 2 日报道。", "ru": "С января по сентябрь 2026 года в Дубае зарегистрировано сделок с недвижимостью на 574 млрд AED. Источник: данные Dubai Land Department, публикация от 2 октября 2026."},
+  "air": {"en": "The new Al Maktoum airport is planned to handle more than 260 million passengers a year when complete, with its first phase due in 2032. Source: Dubai Media Office, 15 June 2026.", "fr": "Le nouvel aéroport Al Maktoum est prévu pour plus de 260 millions de passagers par an une fois terminé, avec une première phase en 2032. Source : Dubai Media Office, 15 juin 2026.", "ar": "من المخطط أن يستوعب مطار آل مكتوم الجديد أكثر من 260 مليون مسافر سنوياً عند اكتماله، والمرحلة الأولى في 2032. المصدر: المكتب الإعلامي لحكومة دبي، 15 يونيو 2026.", "zh": "新阿勒马克图姆机场全部建成后，计划年接待旅客超过 2.6 亿人次，一期定于 2032 年。来源：迪拜政府媒体办公室，2026 年 6 月 15 日。", "ru": "Новый аэропорт Аль-Мактум после завершения рассчитан более чем на 260 млн пассажиров в год, первая очередь намечена на 2032 год. Источник: Dubai Media Office, 15 июня 2026."},
+  "blue": {"en": "Dubai's Metro Blue Line will have 14 stations over 30 km, with opening planned for 9 September 2029. Source: RTA, July 2026.", "fr": "La ligne bleue du métro de Dubaï aura 14 stations sur 30 km, avec une ouverture prévue le 9 septembre 2029. Source : RTA, juillet 2026.", "ar": "سيضم الخط الأزرق لمترو دبي 14 محطة على امتداد 30 كيلومتراً، والافتتاح مخطط في 9 سبتمبر 2029. المصدر: هيئة الطرق والمواصلات، يوليو 2026.", "zh": "迪拜地铁蓝线全长 30 公里，设 14 座车站，计划于 2029 年 9 月 9 日开通。来源：RTA，2026 年 7 月。", "ru": "Синяя линия метро Дубая: 14 станций на 30 км, открытие намечено на 9 сентября 2029 года. Источник: RTA, июль 2026."}
+ },
+ "p": {
+  "palm-central-private-residences": {
+   "angle": "invest",
+   "hook": {"en": "Beach living on Palm Jebel Ali, with only three buildings", "fr": "Vivre à la plage sur Palm Jebel Ali, dans trois immeubles seulement", "ar": "الحياة على الشاطئ في نخلة جبل علي، في ثلاثة مبانٍ فقط", "zh": "杰贝阿里棕榈岛的海滩生活，仅三栋楼", "ru": "Жизнь у пляжа на Палм-Джебель-Али, всего три корпуса"},
+   "case": {"en": "Beachfront is always limited, and this collection is just three low-rise buildings above a private beach. Nakheel, the developer of Palm Jumeirah, adds an infinity pool, padel courts and beach volleyball.", "fr": "Le front de mer est toujours limité, et cette collection ne compte que trois immeubles bas au-dessus d'une plage privée. Nakheel, le promoteur de Palm Jumeirah, y ajoute une piscine à débordement, des courts de padel et du beach-volley.", "ar": "الواجهة البحرية محدودة دائماً، وهذه المجموعة ثلاثة مبانٍ منخفضة فقط فوق شاطئ خاص. تضيف نخيل، مطوّرة نخلة جميرا، مسبحاً لا متناهياً وملاعب بادل وكرة طائرة شاطئية.", "zh": "海滨土地永远有限，而这个系列只有三栋低层建筑，下方就是私人海滩。朱美拉棕榈岛的开发商 棕榈岛集团 还配备了无边泳池、板式网球场和沙滩排球场。", "ru": "Первой линии у моря всегда мало, а здесь только три малоэтажных корпуса над частным пляжем. Nakheel, застройщик Палм-Джумейра, добавляет бассейн инфинити, корты для падела и пляжный волейбол."},
+   "steps": [["b", 20], ["c", 50, 7], ["h", 30]],
+   "alt": [[20, 40, 40]],
+   "grow": ["air"],
+   "left": 12,
+   "loc": {"en": "On Palm Jebel Ali: about 16 minutes from the metro, 24 from Al Maktoum airport and Expo City, and 25 from Dubai Marina.", "fr": "Sur Palm Jebel Ali : à environ 16 minutes du métro, 24 de l'aéroport Al Maktoum et d'Expo City, et 25 de Dubai Marina.", "ar": "في نخلة جبل علي: نحو 16 دقيقة إلى المترو، و24 إلى مطار آل مكتوم وإكسبو سيتي، و25 إلى دبي مارينا.", "zh": "位于杰贝阿里棕榈岛：距地铁约 16 分钟，距阿勒马克图姆机场和世博城约 24 分钟，距迪拜码头约 25 分钟。", "ru": "На Палм-Джебель-Али: около 16 минут до метро, 24 до аэропорта Аль-Мактум и Экспо Сити, 25 до Дубай Марина."}
+  },
+  "shahrukhz-residences": {
+   "angle": "home",
+   "hook": {"en": "A furnished seaside home, with 40% left for after the keys", "fr": "Un logement meublé au bord de la mer, avec 40 % à payer après les clés", "ar": "منزل مفروش قرب البحر، و40% من السعر بعد استلام المفاتيح", "zh": "海边精装带家具住宅，40% 房款交房后再付", "ru": "Меблированная квартира у моря: 40% цены уже после ключей"},
+   "case": {"en": "You move in first and keep paying later: 40% of the price is spread over 30 months after handover. The home comes fully furnished, with a cinema, padel and a kids' water park in the building.", "fr": "Vous emménagez d'abord et vous payez le reste plus tard : 40 % du prix est étalé sur 30 mois après la remise des clés. Le logement est livré entièrement meublé, avec cinéma, padel et parc aquatique pour enfants dans l'immeuble.", "ar": "تسكنون أولاً وتكملون الدفع لاحقاً: 40% من السعر موزعة على 30 شهراً بعد التسليم. المنزل مفروش بالكامل، وفي المبنى سينما وملعب بادل وحديقة مائية للأطفال.", "zh": "先入住，后付款：40% 的房款在交房后 30 个月内分期支付。住宅配齐家具，楼内设有影院、板式网球场和儿童水上乐园。", "ru": "Сначала вы въезжаете, а остаток платите потом: 40% цены распределены на 30 месяцев после передачи ключей. Квартира сдаётся полностью с мебелью, в доме есть кинотеатр, падел и детский аквапарк."},
+   "steps": [["b", 10], ["c", 50], ["p", 40, 30]],
+   "alt": [[10, 20, 70]],
+   "grow": ["sea"]
+  },
+  "six-senses-residences": {
+   "angle": "invest",
+   "hook": {"en": "Dubai Marina from the 109th floor", "fr": "Dubai Marina vue du 109e étage", "ar": "دبي مارينا من الطابق 109", "zh": "从 109 层俯瞰迪拜码头", "ru": "Дубай Марина с высоты 109-го этажа"},
+   "case": {"en": "The first stand-alone residences in the world by Six Senses, the wellness hotel name. There is one tower like it, with a lap pool on the 109th floor and views of Palm Jumeirah, the Marina and the Gulf.", "fr": "Les premières résidences indépendantes au monde de Six Senses, le nom de l'hôtellerie bien-être. Une seule tour de ce type, avec un couloir de nage au 109e étage et des vues sur Palm Jumeirah, la Marina et le Golfe.", "ar": "أول مساكن مستقلة في العالم تحمل اسم Six Senses، علامة فنادق العافية. برج واحد من نوعه، بمسبح سباحة في الطابق 109 وإطلالات على نخلة جميرا والمارينا والخليج.", "zh": "这是康养酒店品牌 Six Senses 在全球的首个独立品牌住宅。同类大楼仅此一栋，109 层设有泳道泳池，可眺望朱美拉棕榈岛、迪拜码头和海湾。", "ru": "Первые в мире отдельно стоящие резиденции Six Senses, бренда велнес-отелей. Такая башня одна: бассейн с дорожками на 109-м этаже и виды на Палм-Джумейра, Марину и залив."},
+   "steps": [["b", 20], ["w", 10, 6], ["w", 10, 12], ["h", 60]],
+   "grow": [["y", "Dubai Marina", "5.88"]],
+   "left": 32,
+   "built": [27, "2026-09-25"]
+  },
+  "azizi-milan": {
+   "angle": "home",
+   "hook": {"en": "Your own home in Dubai, booked with 10%", "fr": "Votre propre logement à Dubaï, avec 10 % pour réserver", "ar": "منزلكم في دبي، والحجز بنسبة 10%", "zh": "在迪拜拥有自己的家，10% 即可预订", "ru": "Своё жильё в Дубае: бронь за 10%"},
+   "case": {"en": "A simple plan: 10% to book, 40% while it is built and the other half only when you get the keys. Studios to 3 bedrooms around a lagoon, with more than 30 shared facilities.", "fr": "Un plan simple : 10 % à la réservation, 40 % pendant la construction et l'autre moitié seulement à la remise des clés. Du studio au 3 chambres autour d'un lagon, avec plus de 30 équipements communs.", "ar": "خطة بسيطة: 10% للحجز، و40% أثناء البناء، والنصف الآخر فقط عند استلام المفاتيح. من الاستوديو إلى 3 غرف نوم حول بحيرة، مع أكثر من 30 مرفقاً مشتركاً.", "zh": "方案简单：预订付 10%，建设期间付 40%，另一半交房时才付。从开间到三居室环绕潟湖，共享设施超过 30 项。", "ru": "Простой план: 10% при бронировании, 40% за время строительства и вторая половина только при получении ключей. От студий до 3 спален вокруг лагуны, более 30 общих удобств."},
+   "steps": [["b", 10], ["c", 40], ["h", 50]]
+  },
+  "azizi-venice": {
+   "angle": "home",
+   "hook": {"en": "Lagoon living beside Dubai's next main airport", "fr": "Vivre au bord d'un lagon, à côté du futur grand aéroport de Dubaï", "ar": "حياة على البحيرة بجانب مطار دبي الرئيسي القادم", "zh": "潟湖生活，毗邻迪拜未来的主机场", "ru": "Жизнь у лагуны рядом с будущим главным аэропортом Дубая"},
+   "case": {"en": "Half of the price is due only when you get the keys. A lagoon, a boulevard, an opera house and schools are planned in one community, and homes come with fitted kitchens and wardrobes.", "fr": "La moitié du prix n'est due qu'à la remise des clés. Un lagon, un boulevard, un opéra et des écoles sont prévus dans le même quartier, et les logements sont livrés avec cuisine équipée et placards.", "ar": "نصف السعر لا يستحق إلا عند استلام المفاتيح. بحيرة وبوليفارد ودار أوبرا ومدارس مخططة في مجتمع واحد، والمنازل تُسلَّم بمطابخ مجهزة وخزائن.", "zh": "一半房款交房时才付。同一社区内规划有潟湖、林荫大道、歌剧院和学校，住宅配备整体厨房和衣柜。", "ru": "Половину цены вы платите только при получении ключей. В одном районе запланированы лагуна, бульвар, опера и школы, а квартиры сдаются с кухней и шкафами."},
+   "steps": [["b", 10], ["c", 40, 4, 10], ["h", 50]],
+   "alt": [[10, 20, 70]],
+   "grow": ["air", ["y", "Dubai South", "7.24"]]
+  },
+  "provenza-residences": {
+   "angle": "home",
+   "hook": {"en": "French style in one of Dubai's most popular home areas", "fr": "L'esprit français dans l'un des quartiers les plus demandés de Dubaï", "ar": "طراز فرنسي في واحدة من أكثر مناطق دبي طلباً", "zh": "法式风格，坐落于迪拜热门居住区", "ru": "Французский стиль в одном из самых востребованных районов Дубая"},
+   "case": {"en": "Half of the price waits until the keys. For 1 bedroom homes there is an even softer plan, with 30% paid at 1% a month after handover.", "fr": "La moitié du prix attend la remise des clés. Pour les 1 chambre, il existe un plan encore plus doux : 30 % payés à raison de 1 % par mois après la remise des clés.", "ar": "نصف السعر ينتظر حتى استلام المفاتيح. ولمنازل الغرفة الواحدة خطة أسهل: 30% تُدفع بنسبة 1% شهرياً بعد التسليم.", "zh": "一半房款等到交房时再付。一居室还有更轻松的方案：30% 在交房后按每月 1% 支付。", "ru": "Половина цены ждёт до ключей. Для квартир с 1 спальней есть план ещё мягче: 30% по 1% в месяц после передачи ключей."},
+   "steps": [["b", 20], ["w", 10, 2], ["c", 20, 2, 10], ["h", 50]],
+   "grow": [["y", "Jumeirah Village Circle", "7.15"]],
+   "left": 28,
+   "built": [20, "2026-08-06"]
+  },
+  "bugatti-residences": {
+   "angle": "invest",
+   "hook": {"en": "The home that carries the Bugatti name", "fr": "La résidence qui porte le nom Bugatti", "ar": "المنزل الذي يحمل اسم بوغاتي", "zh": "冠以布加迪之名的家", "ru": "Дом, который носит имя Bugatti"},
+   "case": {"en": "There is one Bugatti residential tower in Dubai, and it cannot be repeated at the same address. Homes come with private pools, and some with a private garage.", "fr": "Il n'y a qu'une tour résidentielle Bugatti à Dubaï, et elle ne peut pas être refaite à la même adresse. Les logements ont des piscines privées, et certains un garage privé.", "ar": "في دبي برج سكني واحد يحمل اسم بوغاتي، ولا يمكن تكراره في العنوان نفسه. تأتي المنازل بمسابح خاصة، ولبعضها كراج خاص.", "zh": "迪拜只有一栋布加迪住宅大楼，同一地址无法复制。住宅配有私人泳池，部分还带私人车库。", "ru": "В Дубае одна жилая башня Bugatti, и повторить её по этому адресу нельзя. В резиденциях частные бассейны, а в некоторых и частный гараж."},
+   "steps": [["b", 20], ["c", 50], ["h", 30]],
+   "grow": [["y", "Business Bay", "6.29"]],
+   "left": 39,
+   "built": [70, "2026-12-17"]
+  },
+  "mercedes-benz-places": {
+   "angle": "invest",
+   "hook": {"en": "A Mercedes-Benz address in Downtown Dubai", "fr": "Une adresse Mercedes-Benz à Downtown Dubai", "ar": "عنوان من مرسيدس-بنز في وسط مدينة دبي", "zh": "迪拜市中心的梅赛德斯-奔驰住址", "ru": "Адрес Mercedes-Benz в Даунтаун Дубай"},
+   "case": {"en": "Two names people know everywhere: Mercedes-Benz and Downtown Dubai. The tower is far along in construction, so you can see what you are buying take shape.", "fr": "Deux noms connus partout : Mercedes-Benz et Downtown Dubai. La construction est bien avancée : vous voyez déjà prendre forme ce que vous achetez.", "ar": "اسمان يعرفهما الجميع: مرسيدس-بنز ووسط مدينة دبي. البرج في مرحلة متقدمة من البناء، فترون ما تشترونه وهو يكتمل.", "zh": "两个举世皆知的名字：梅赛德斯-奔驰与迪拜市中心。大楼施工进度已相当靠前，您可以亲眼看到所购住宅逐渐成形。", "ru": "Два имени, которые знают везде: Mercedes-Benz и Даунтаун Дубай. Строительство зашло далеко, и вы видите, как растёт то, что вы покупаете."},
+   "steps": [["b", 20], ["c", 50], ["h", 30]],
+   "grow": [["y", "Downtown Dubai", "5.46"]],
+   "left": 34,
+   "built": [82, "2026-12-09"]
+  },
+  "burj-binghatti-jacob-and-co-residences": {
+   "angle": "invest",
+   "hook": {"en": "Above the city, with the name of Jacob & Co", "fr": "Au-dessus de la ville, avec le nom Jacob & Co", "ar": "فوق المدينة، باسم Jacob & Co", "zh": "俯瞰全城，冠名 Jacob & Co", "ru": "Над городом, под именем Jacob & Co"},
+   "case": {"en": "A tower planned as one of the tallest residential buildings in the world, with the watch and jewellery house Jacob & Co. There is one tower with this name and height, and only a set number of homes in it.", "fr": "Une tour prévue parmi les plus hauts immeubles résidentiels du monde, avec la maison d'horlogerie et de joaillerie Jacob & Co. Une seule tour porte ce nom à cette hauteur, avec un nombre fixe de logements.", "ar": "برج مخطط ليكون من أعلى المباني السكنية في العالم، مع دار الساعات والمجوهرات Jacob & Co. برج واحد بهذا الاسم والارتفاع، وعدد محدد من المنازل فيه.", "zh": "按规划，这将跻身全球最高住宅大楼之列，与钟表珠宝世家 Jacob & Co 合作。以此名称和高度命名的大楼仅此一栋，住宅数量固定。", "ru": "По проекту это одно из самых высоких жилых зданий в мире, вместе с домом часов и украшений Jacob & Co. Башня с таким именем и высотой одна, и число квартир в ней ограничено."},
+   "steps": [["b", 50], ["c", 20], ["h", 30]],
+   "grow": [["y", "Business Bay", "6.29"]],
+   "built": [52, "2026-08-31"]
+  },
+  "tilal-binghatti": {
+   "angle": "home",
+   "hook": {"en": "A gated villa life, with 10% to start", "fr": "Une vie en villa dans une résidence fermée, avec 10 % pour commencer", "ar": "حياة الفلل في مجتمع مسوّر، والبداية بنسبة 10%", "zh": "封闭式别墅社区生活，10% 即可起步", "ru": "Жизнь на вилле в закрытом посёлке: 10% для начала"},
+   "case": {"en": "Four to seven bedrooms, so the whole family fits under one roof. Lagoons, a man-made beach and parks sit inside the gates.", "fr": "De quatre à sept chambres : toute la famille tient sous un même toit. Lagons, plage aménagée et parcs sont à l'intérieur de la résidence.", "ar": "من أربع إلى سبع غرف نوم، فتجتمع العائلة كلها تحت سقف واحد. البحيرات والشاطئ الاصطناعي والحدائق كلها داخل المجتمع.", "zh": "四至七居室，一家人同住一个屋檐下。潟湖、人造沙滩和公园都在社区之内。", "ru": "От четырёх до семи спален: вся семья под одной крышей. Лагуны, искусственный пляж и парки находятся внутри посёлка."},
+   "steps": [["b", 10], ["c", 50], ["h", 40]]
+  },
+  "greenz-by-danube": {
+   "angle": "home",
+   "hook": {"en": "A family house that comes furnished, with 30 months to pay after the keys", "fr": "Une maison familiale déjà meublée, avec 30 mois pour payer après les clés", "ar": "بيت عائلي مفروش، و30 شهراً للدفع بعد المفاتيح", "zh": "带家具的家庭住宅，交房后 30 个月分期", "ru": "Семейный дом с мебелью и 30 месяцев оплаты после ключей"},
+   "case": {"en": "10% to book, then 40% of the price is spread over 30 months after handover. Every house comes fully furnished and has a rooftop garden.", "fr": "10 % pour réserver, puis 40 % du prix étalé sur 30 mois après la remise des clés. Chaque maison est livrée entièrement meublée, avec un jardin sur le toit.", "ar": "10% للحجز، ثم 40% من السعر موزعة على 30 شهراً بعد التسليم. كل بيت مفروش بالكامل وله حديقة على السطح.", "zh": "预订付 10%，40% 的房款在交房后 30 个月内分期支付。每栋住宅均配齐家具，并带屋顶花园。", "ru": "10% при бронировании, а 40% цены распределены на 30 месяцев после передачи ключей. Каждый дом сдаётся полностью с мебелью и с садом на крыше."},
+   "steps": [["b", 10], ["c", 50], ["p", 40, 30]],
+   "alt": [[10, 20, 70]],
+   "grow": ["blue"]
+  },
+  "palm-springs": {
+   "angle": "home",
+   "hook": {"en": "A green family home on the way to Palm Jebel Ali", "fr": "Une maison familiale au vert, en route vers Palm Jebel Ali", "ar": "منزل عائلي وسط الخضرة على الطريق إلى نخلة جبل علي", "zh": "通往杰贝阿里棕榈岛途中的绿意家园", "ru": "Зелёный семейный дом на пути к Палм-Джебель-Али"},
+   "case": {"en": "Nakheel, the developer of Palm Jumeirah, plans a park, a country club and a racquet club here. The first 60% is split into small steps until handover.", "fr": "Nakheel, le promoteur de Palm Jumeirah, y prévoit un parc, un country club et un club de raquette. Les premiers 60 % sont répartis en petites étapes jusqu'à la remise des clés.", "ar": "تخطط نخيل، مطوّرة نخلة جميرا، لحديقة ونادٍ ريفي ونادٍ لرياضات المضرب هنا. أول 60% مقسمة على دفعات صغيرة حتى التسليم.", "zh": "朱美拉棕榈岛的开发商 棕榈岛集团 在此规划了公园、乡村俱乐部和球拍运动俱乐部。前 60% 房款分成多笔小额，直至交房。", "ru": "Nakheel, застройщик Палм-Джумейра, планирует здесь парк, загородный клуб и клуб ракеточных видов спорта. Первые 60% разбиты на небольшие шаги до передачи ключей."},
+   "steps": [["b", 10], ["c", 50, 6], ["h", 40]],
+   "grow": ["air"]
+  },
+  "golf-vale": {
+   "angle": "home",
+   "hook": {"en": "Wake up to an 18-hole golf course", "fr": "Se réveiller face à un golf de 18 trous", "ar": "استيقظوا على ملعب غولف من 18 حفرة", "zh": "推窗即见 18 洞高尔夫球场", "ru": "Просыпаться с видом на поле для гольфа на 18 лунок"},
+   "case": {"en": "10% to book, then seven steps of 10% while it is built. Emaar, the developer of Burj Khalifa, is building it beside the fairways at Emaar South.", "fr": "10 % pour réserver, puis sept étapes de 10 % pendant la construction. Emaar, le promoteur de Burj Khalifa, le construit au bord des fairways d'Emaar South.", "ar": "10% للحجز، ثم سبع دفعات بنسبة 10% أثناء البناء. تبنيه إعمار، مطوّرة برج خليفة، بجوار ملاعب الغولف في إعمار الجنوب.", "zh": "预订付 10%，建设期间分七次各付 10%。由哈利法塔的开发商 伊玛尔 在 伊玛尔南城 球道旁兴建。", "ru": "10% при бронировании, затем семь шагов по 10% за время строительства. Строит Emaar, застройщик Бурдж-Халифы, у фервеев Эмаар Саут."},
+   "steps": [["b", 10], ["c", 70, 7, 10], ["h", 20]],
+   "grow": ["air", ["y", "Dubai South", "7.24"]],
+   "left": 9
+  },
+  "damac-islands-phase-2": {
+   "angle": "home",
+   "hook": {"en": "A family townhouse with the lagoon outside", "fr": "Une maison familiale avec le lagon dehors", "ar": "تاون هاوس عائلي والبحيرة أمامكم", "zh": "门外就是潟湖的家庭联排别墅", "ru": "Семейный таунхаус с лагуной у порога"},
+   "case": {"en": "Four and five bedroom homes in a community planned around lagoons and botanic gardens. Only 25% is left for the day you get the keys.", "fr": "Des maisons de quatre et cinq chambres dans un quartier conçu autour de lagons et de jardins botaniques. Il ne reste que 25 % pour le jour des clés.", "ar": "منازل من أربع وخمس غرف نوم في مجتمع مخطط حول البحيرات والحدائق النباتية. لا يبقى إلا 25% ليوم استلام المفاتيح.", "zh": "四居和五居住宅，社区围绕潟湖和植物园规划。交房当天只剩 25% 需付。", "ru": "Дома с четырьмя и пятью спальнями в районе с лагунами и ботаническими садами. На день получения ключей остаётся только 25%."},
+   "steps": [["b", 20], ["c", 55], ["h", 25]]
+  },
+  "lagoons-valencia": {
+   "angle": "home",
+   "hook": {"en": "Start with 5% and live by the lagoon", "fr": "Commencez avec 5 % et vivez au bord du lagon", "ar": "ابدأوا بنسبة 5% وعيشوا على البحيرة", "zh": "5% 起步，住在潟湖边", "ru": "Начните с 5% и живите у лагуны"},
+   "case": {"en": "One of the smallest first payments on our list: 5% to book. After that it is mostly 5% every three months, so you can plan each step.", "fr": "L'un des plus petits premiers paiements de notre liste : 5 % pour réserver. Ensuite, c'est surtout 5 % tous les trois mois : chaque étape se prévoit.", "ar": "من أصغر الدفعات الأولى في قائمتنا: 5% للحجز. بعدها غالباً 5% كل ثلاثة أشهر، فتخططون لكل خطوة.", "zh": "这是我们清单上首付最低的项目之一：预订只需 5%。之后主要是每三个月付 5%，每一步都可提前安排。", "ru": "Один из самых маленьких первых платежей в нашем списке: 5% при бронировании. Дальше в основном по 5% каждые три месяца, и каждый шаг легко спланировать."},
+   "steps": [["b", 5], ["w", 10, 1], ["c", 45, 9, 5], ["h", 40]],
+   "left": 13
+  },
+  "damac-district": {
+   "angle": "home",
+   "hook": {"en": "A first home inside a golf community", "fr": "Un premier logement dans un quartier de golf", "ar": "منزلكم الأول داخل مجتمع غولف", "zh": "高尔夫社区里的第一个家", "ru": "Первое жильё в гольф-посёлке"},
+   "case": {"en": "Golf, parks and pools are already around you in Damac Hills. If the first payment matters most, ask about the second plan, which starts at 5%.", "fr": "Golf, parcs et piscines sont déjà autour de vous à Damac Hills. Si le premier paiement compte le plus, demandez le second plan, qui commence à 5 %.", "ar": "الغولف والحدائق والمسابح موجودة حولكم في داماك هيلز. وإن كانت الدفعة الأولى هي الأهم، فاسألوا عن الخطة الثانية التي تبدأ بنسبة 5%.", "zh": "在达马克山庄，高尔夫、公园和泳池已在身边。如果您最看重首付，请询问第二种方案，5% 起。", "ru": "Гольф, парки и бассейны в Дамак Хиллс уже рядом. Если важнее всего первый платёж, спросите о втором плане: он начинается с 5%."},
+   "steps": [["b", 20], ["c", 40], ["h", 40]],
+   "alt": [[5, 45, 50], [20, 50, 30]]
+  },
+  "creek-views-iv": {
+   "angle": "home",
+   "hook": {"en": "By the Creek, a short ride from the airport and Downtown", "fr": "Au bord du Creek, à quelques minutes de l'aéroport et de Downtown", "ar": "على خور دبي، قريب من المطار ووسط المدينة", "zh": "迪拜河畔，距机场和市中心不远", "ru": "У Дубай-Крик, недалеко от аэропорта и Даунтаун"},
+   "case": {"en": "10% to book, and half of the price only when you get the keys. Al Jaddaf metro station is close by, and there are three rooftop infinity pools.", "fr": "10 % pour réserver, et la moitié du prix seulement à la remise des clés. La station de métro Al Jaddaf est proche, et il y a trois piscines à débordement sur le toit.", "ar": "10% للحجز، ونصف السعر فقط عند استلام المفاتيح. محطة مترو الجداف قريبة، وعلى السطح ثلاثة مسابح لا متناهية.", "zh": "预订付 10%，一半房款交房时才付。阿尔贾达夫地铁站就在附近，屋顶设有三座无边泳池。", "ru": "10% при бронировании, а половина цены только при получении ключей. Станция метро Аль-Джаддаф рядом, на крыше три бассейна инфинити."},
+   "steps": [["b", 10], ["c", 40, 4, 10], ["h", 50]]
+  },
+  "damac-riverside-views": {
+   "angle": "home",
+   "hook": {"en": "Life by the water, with half to pay at the keys", "fr": "La vie au bord de l'eau, avec la moitié à payer à la remise des clés", "ar": "حياة على الماء، والنصف عند استلام المفاتيح", "zh": "临水生活，一半房款交房时才付", "ru": "Жизнь у воды, половина цены при получении ключей"},
+   "case": {"en": "1 and 2 bedroom homes along a riverside walk with water features. Half of the price stays in your pocket until handover.", "fr": "Des 1 et 2 chambres le long d'une promenade au bord de l'eau. La moitié du prix reste dans votre poche jusqu'à la remise des clés.", "ar": "منازل من غرفة وغرفتي نوم على ممشى مائي. يبقى نصف السعر معكم حتى التسليم.", "zh": "一居和两居住宅，沿水岸步道而建。一半房款可留到交房时再付。", "ru": "Квартиры с 1 и 2 спальнями вдоль прогулочной набережной. Половина цены остаётся у вас до передачи ключей."},
+   "steps": [["b", 20], ["c", 30], ["h", 50]],
+   "grow": ["air"]
+  },
+  "eden-house-the-park": {
+   "angle": "invest",
+   "hook": {"en": "Low-rise living between the canal and Jumeirah", "fr": "Des immeubles bas entre le canal et Jumeirah", "ar": "مبانٍ منخفضة بين القناة وجميرا", "zh": "运河与朱美拉之间的低层住宅", "ru": "Малоэтажный дом между каналом и Джумейрой"},
+   "case": {"en": "Low buildings set in gardens are rare this close to Downtown. 70% of the price is due only at handover, so most of your money stays with you while it is built.", "fr": "Des immeubles bas dans des jardins sont rares si près de Downtown. 70 % du prix n'est dû qu'à la remise des clés : l'essentiel de votre argent reste chez vous pendant la construction.", "ar": "المباني المنخفضة وسط الحدائق نادرة بهذا القرب من وسط المدينة. 70% من السعر لا يستحق إلا عند التسليم، فتبقى معظم أموالكم معكم أثناء البناء.", "zh": "离市中心这么近的花园低层住宅并不多见。70% 的房款交房时才付，建设期间您的大部分资金仍在自己手中。", "ru": "Невысокие дома среди садов так близко к Даунтаун встречаются редко. 70% цены платят только при передаче ключей, и большая часть денег остаётся у вас на время строительства."},
+   "steps": [["b", 10], ["w", 10, 1], ["c", 10, 2, 5], ["h", 70]],
+   "left": 32,
+   "built": [64, "2026-07-30"]
+  },
+  "greencrest": {
+   "angle": "home",
+   "hook": {"en": "A park, a golf course and a mall, all in your neighbourhood", "fr": "Un parc, un golf et un centre commercial dans votre quartier", "ar": "حديقة وملعب غولف ومركز تسوق في حيّكم", "zh": "公园、高尔夫球场和购物中心，都在您的社区", "ru": "Парк, гольф и торговый центр в вашем районе"},
+   "case": {"en": "10% to book, then steps of 10% you can plan ahead. Emaar, the developer of Burj Khalifa, builds it in Dubai Hills Estate, a community that already works day to day.", "fr": "10 % pour réserver, puis des étapes de 10 % faciles à prévoir. Emaar, le promoteur de Burj Khalifa, le construit à Dubai Hills Estate, un quartier déjà bien vivant.", "ar": "10% للحجز، ثم دفعات بنسبة 10% يمكنكم التخطيط لها. تبنيه إعمار، مطوّرة برج خليفة، في دبي هيلز استيت، وهو مجتمع قائم ونابض بالحياة.", "zh": "预订付 10%，之后每次 10%，可提前安排。由哈利法塔的开发商 伊玛尔 在 迪拜山庄 兴建，这里已是成熟社区。", "ru": "10% при бронировании, затем шаги по 10%, которые легко спланировать. Строит Emaar, застройщик Бурдж-Халифы, в Дубай Хиллс Эстейт, где район уже живёт полной жизнью."},
+   "steps": [["b", 10], ["c", 70, 7, 10], ["h", 20]],
+   "grow": [["y", "Dubai Hills Estate", "6.30"]],
+   "left": 19
+  },
+  "the-willows-sobha-sanctuary": {
+   "angle": "home",
+   "hook": {"en": "A garden villa with forest trails at the door", "fr": "Une villa avec jardin et des sentiers en forêt à la porte", "ar": "فيلا بحديقة ومسارات غابية عند بابكم", "zh": "花园别墅，门口就是林间小径", "ru": "Вилла с садом и лесными тропами у дома"},
+   "case": {"en": "Four bedrooms, a private garden and a community with a beach lagoon and its own mall. 60% is paid until handover and 40% with the keys.", "fr": "Quatre chambres, un jardin privé et un quartier avec lagon, plage et centre commercial. 60 % se paie jusqu'à la remise des clés et 40 % avec les clés.", "ar": "أربع غرف نوم وحديقة خاصة ومجتمع فيه بحيرة شاطئية ومركز تسوق خاص به. 60% تُدفع حتى التسليم و40% مع المفاتيح.", "zh": "四间卧室、私家花园，社区内有沙滩潟湖和自己的购物中心。交房前付 60%，交房时付 40%。", "ru": "Четыре спальни, свой сад и район с пляжной лагуной и собственным торговым центром. 60% до передачи ключей и 40% вместе с ключами."},
+   "steps": [["b", 20], ["c", 40], ["h", 40]],
+   "grow": ["air"]
+  },
+  "chelsea-residences-final-tower": {
+   "angle": "invest",
+   "hook": {"en": "Sea views and the Chelsea FC name, in the last tower", "fr": "Vue sur la mer et le nom Chelsea FC, dans la dernière tour", "ar": "إطلالات بحرية واسم تشيلسي في البرج الأخير", "zh": "海景与切尔西之名，最后一栋大楼", "ru": "Вид на море и имя Chelsea FC, последняя башня"},
+   "case": {"en": "This is the final tower of the collection, so there is no next one to wait for. You start with 5%, and the club's name is one that football fans know worldwide.", "fr": "C'est la dernière tour de la collection : il n'y en aura pas d'autre à attendre. Vous commencez avec 5 %, et le nom du club est connu des supporters du monde entier.", "ar": "هذا البرج الأخير في المجموعة، ولا يوجد برج بعده لتنتظروه. تبدأون بنسبة 5%، واسم النادي يعرفه عشاق كرة القدم في العالم.", "zh": "这是该系列的最后一栋，之后不再有下一栋。5% 即可起步，而切尔西是全球球迷熟知的名字。", "ru": "Это последняя башня коллекции, следующей уже не будет. Начать можно с 5%, а имя клуба знают болельщики по всему миру."},
+   "steps": [["b", 5], ["c", 55], ["h", 40]],
+   "grow": ["sea"]
+  },
+  "oceanz": {
+   "angle": "invest",
+   "hook": {"en": "One home left on the list, furnished with Tonino Lamborghini Casa", "fr": "Un seul logement restant sur la liste, meublé par Tonino Lamborghini Casa", "ar": "منزل واحد باقٍ في القائمة، بأثاث Tonino Lamborghini Casa", "zh": "清单上仅剩一套，Tonino Lamborghini Casa 家具", "ru": "В списке осталась одна квартира, с мебелью Tonino Lamborghini Casa"},
+   "case": {"en": "The list shows a single home, a furnished 1 bedroom by the sea. The interiors are by Tonino Lamborghini Casa, and a plan with payments after the keys is offered too.", "fr": "La liste ne montre plus qu'un logement : un 1 chambre meublé au bord de la mer. L'intérieur est signé Tonino Lamborghini Casa, et un plan avec paiements après les clés est aussi proposé.", "ar": "القائمة تعرض منزلاً واحداً: غرفة نوم مفروشة قرب البحر. التصميم الداخلي من Tonino Lamborghini Casa، وتتوفر أيضاً خطة بدفعات بعد المفاتيح.", "zh": "清单上只剩一套海边一居室，配齐家具。室内由 Tonino Lamborghini Casa 设计，也提供交房后付款的方案。", "ru": "В списке одна квартира: меблированная, с 1 спальней, у моря. Интерьеры от Tonino Lamborghini Casa, есть и план с платежами после ключей."},
+   "steps": [["b", 10], ["c", 20], ["h", 70]],
+   "alt": [[10, 50, 40, 30]],
+   "grow": ["sea"]
+  },
+  "the-wilds": {
+   "angle": "invest",
+   "hook": {"en": "A mansion inside nature, one of a small number", "fr": "Un hôtel particulier dans la nature, parmi très peu", "ar": "قصر وسط الطبيعة، من عدد قليل", "zh": "自然中的豪宅，数量稀少", "ru": "Особняк среди природы, один из немногих"},
+   "case": {"en": "Moringa Mansions are the rare homes of The Wilds, with five and six bedrooms and private rooftop terraces, designed by Nabil Gholam Architects. Half of the price is due only at handover.", "fr": "Les Moringa Mansions sont les logements rares de The Wilds : cinq et six chambres, terrasses privées sur le toit, dessinées par Nabil Gholam Architects. La moitié du prix n'est due qu'à la remise des clés.", "ar": "قصور مورينغا هي المنازل النادرة في The Wilds، بخمس وست غرف نوم وشرفات خاصة على السطح، من تصميم Nabil Gholam Architects. نصف السعر لا يستحق إلا عند التسليم.", "zh": "Moringa Mansions 是 The Wilds 中的稀有住宅，五居和六居，带私人屋顶露台，由 Nabil Gholam Architects 设计。一半房款交房时才付。", "ru": "Moringa Mansions: редкие дома в The Wilds: пять и шесть спален, частные террасы на крыше, проект Nabil Gholam Architects. Половину цены платят только при передаче ключей."},
+   "steps": [["b", 10], ["c", 40], ["h", 50]],
+   "left": 12
+  },
+  "azizi-florence": {
+   "angle": "home",
+   "hook": {"en": "A private pool, a furnished house and 70% only at the end", "fr": "Piscine privée, maison meublée et 70 % seulement à la fin", "ar": "مسبح خاص وبيت مفروش، و70% في النهاية فقط", "zh": "私人泳池、配齐家具，70% 最后才付", "ru": "Свой бассейн, дом с мебелью и 70% только в конце"},
+   "case": {"en": "10% to book and small steps of 5% while it is built. The other 70% waits until your house is complete. Homes come furnished, with a private pool and a maid's room.", "fr": "10 % pour réserver et de petites étapes de 5 % pendant la construction. Les 70 % restants attendent que votre maison soit finie. Les maisons sont meublées, avec piscine privée et chambre de service.", "ar": "10% للحجز ودفعات صغيرة بنسبة 5% أثناء البناء. تنتظر نسبة 70% الباقية حتى يكتمل بيتكم. المنازل مفروشة، بمسبح خاص وغرفة خادمة.", "zh": "预订付 10%，建设期间每次只付 5%。其余 70% 等房子建好再付。住宅配齐家具，带私人泳池和保姆房。", "ru": "10% при бронировании и небольшие шаги по 5% за время строительства. Остальные 70% ждут, пока дом не будет готов. Дома с мебелью, частным бассейном и комнатой для персонала."},
+   "steps": [["b", 10], ["c", 20, 4, 5], ["h", 70]]
+  },
+  "the-grounds-by-aldar": {
+   "angle": "home",
+   "hook": {"en": "Start a family home with 5%", "fr": "Une maison familiale avec 5 % pour commencer", "ar": "ابدأوا منزل العائلة بنسبة 5%", "zh": "5% 起步，安一个家", "ru": "Семейный дом: начните с 5%"},
+   "case": {"en": "Three and four bedroom homes in a new green community with a central park, trails and planned schools. You book with 5% and pay 40% with the keys.", "fr": "Des maisons de trois et quatre chambres dans un nouveau quartier vert, avec parc central, sentiers et écoles prévues. Vous réservez avec 5 % et payez 40 % avec les clés.", "ar": "منازل من ثلاث وأربع غرف نوم في مجتمع أخضر جديد، فيه حديقة مركزية ومسارات ومدارس مخططة. تحجزون بنسبة 5% وتدفعون 40% مع المفاتيح.", "zh": "三居和四居住宅，位于全新绿色社区，设有中央公园、步道，并规划了学校。预订付 5%，交房时付 40%。", "ru": "Дома с тремя и четырьмя спальнями в новом зелёном районе с центральным парком, дорожками и запланированными школами. Бронь 5%, а 40% вместе с ключами."},
+   "steps": [["b", 5], ["c", 55], ["h", 40]],
+   "alt": [[10, 70, 20]],
+   "grow": ["blue"],
+   "loc": {"en": "Between Dubai Silicon Oasis and Academic City, about 5 minutes from each and 20 from Downtown Dubai.", "fr": "Entre Dubai Silicon Oasis et Academic City, à environ 5 minutes de chacun et 20 de Downtown Dubai.", "ar": "بين واحة دبي للسيليكون والمدينة الأكاديمية، نحو 5 دقائق إلى كل منهما و20 دقيقة إلى وسط مدينة دبي.", "zh": "位于迪拜硅绿洲与学术城之间，距两地各约 5 分钟，距迪拜市中心约 20 分钟。", "ru": "Между Дубай Силикон Оазис и Академик Сити: около 5 минут до каждого и 20 до Даунтаун Дубай."}
+  }
+ }
+}

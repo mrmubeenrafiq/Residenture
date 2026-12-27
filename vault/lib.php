@@ -24,7 +24,7 @@ function db(): PDO {
   $p->exec(file_get_contents(__DIR__ . '/schema.sql'));
   // Columns added later (off-plan films list, Dec 2026). An older database gets them once; both the website and the engine do this.
   $have = array_column($p->query('PRAGMA table_info(subs)')->fetchAll(), 'name');
-  foreach (['lang' => "TEXT DEFAULT 'en'", 'want' => "TEXT DEFAULT ''", 'last_issue' => 'INTEGER DEFAULT 0'] as $c => $def)
+  foreach (['name' => "TEXT DEFAULT ''", 'lang' => "TEXT DEFAULT 'en'", 'want' => "TEXT DEFAULT ''", 'last_issue' => 'INTEGER DEFAULT 0'] as $c => $def)
     if (!in_array($c, $have, true)) { try { $p->exec("ALTER TABLE subs ADD COLUMN $c $def"); } catch (PDOException $e) { if (!str_contains($e->getMessage(), 'duplicate column')) throw $e; } }
   return $p;
 }

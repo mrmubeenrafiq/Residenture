@@ -8,11 +8,33 @@
   "six-senses-residences"
  ],
  "subject": {
-  "en": "Homes by the water: 3 projects on film",
-  "fr": "Vivre au bord de l’eau : 3 projets en film",
-  "ar": "منازل على الماء: 3 مشاريع في أفلام",
-  "zh": "临水而居：3个项目影片",
-  "ru": "Жизнь у воды: 3 проекта в фильмах"
+  "en": "Homes by the water: films and full payment plans",
+  "fr": "Vivre au bord de l’eau : films et plans de paiement complets",
+  "ar": "منازل على الماء: أفلام وخطط سداد كاملة",
+  "zh": "临水而居：影片与完整付款方案",
+  "ru": "Жизнь у воды: фильмы и планы оплаты"
+ },
+ "hi": {
+  "en": [
+   "Hi {name},",
+   "Hello,"
+  ],
+  "fr": [
+   "Bonjour {name},",
+   "Bonjour,"
+  ],
+  "ar": [
+   "مرحباً {name}،",
+   "مرحباً،"
+  ],
+  "zh": [
+   "{name}，您好！",
+   "您好！"
+  ],
+  "ru": [
+   "Здравствуйте, {name}!",
+   "Здравствуйте!"
+  ]
  },
  "prices": {
   "the-grounds-by-aldar": "2,650,000",
