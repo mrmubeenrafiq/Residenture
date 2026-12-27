@@ -43,12 +43,14 @@ const ADCSS = {
 const FONT = { ar: ["Montserrat,Tajawal", "'Cormorant Garamond','Markazi Text'"], zh: ["Montserrat,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC'", "'Cormorant Garamond','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC'"] };
 const GLOBE = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M1.4 8h13.2M8 1.4c4.4 4.2 4.4 9 0 13.2M8 1.4c-4.4 4.2-4.4 9 0 13.2"/></svg>';
 const menu = (p, cur, has) => `<details class="lng" translate="no"><summary aria-label="Language: English, Français, العربية, 中文, Русский">${GLOBE}<span>${cur === 'en' ? 'EN' : LANGS[cur].s}</span></summary><div><a data-l="en" lang="en" hreflang="en" href="${p}"${cur === 'en' ? ' class="on"' : ''}>English</a>${Object.keys(LANGS).filter(has).map(l => `<a data-l="${l}" lang="${LANGS[l].tag}" hreflang="${LANGS[l].h}" href="/${l}${p}"${cur === l ? ' class="on"' : ''}>${LANGS[l].n}</a>`).join('')}</div></details>`;
-const headBlock = (p, cur, has, v, ad) => `<!--i18n--><link rel="alternate" hreflang="en" href="${SITE}${p}">${Object.keys(LANGS).filter(has).map(l => `<link rel="alternate" hreflang="${LANGS[l].h}" href="${SITE}/${l}${p}">`).join('')}<link rel="alternate" hreflang="x-default" href="${SITE}${p}"><style>${CSS}${(ad && cur !== 'ar' && cur !== 'zh' ? '' : LCSS[cur]) || ''}${ad && ADCSS[cur] || ''}</style>${cur === 'en' ? '' : `<script src="/i18n/${cur}.js?v=${v[cur]}"></script>`}<script src="/js/dpn-i18n.js?v=${v.engine}"></script><!--/i18n-->`;
+const headBlock = (p, cur, has, v, ad) => `<!--i18n-->${cur === 'en' ? '' : '<meta name="google" content="notranslate">'}<link rel="alternate" hreflang="en" href="${SITE}${p}">${Object.keys(LANGS).filter(has).map(l => `<link rel="alternate" hreflang="${LANGS[l].h}" href="${SITE}/${l}${p}">`).join('')}<link rel="alternate" hreflang="x-default" href="${SITE}${p}"><style>${CSS}${(ad && cur !== 'ar' && cur !== 'zh' ? '' : LCSS[cur]) || ''}${ad && ADCSS[cur] || ''}</style>${cur === 'en' ? '' : `<script src="/i18n/${cur}.js?v=${v[cur]}"></script>`}<script src="/js/dpn-i18n.js?v=${v.engine}"></script><!--/i18n-->`;
 
 // Put the language button and the head block into a finished page (safe to run again and again).
 function dress(html, p, cur, has, v) {
   html = html.replace(/<!--i18n-->[\s\S]*?<!--\/i18n-->\n?/g, '').replace(/<!--lng-->[\s\S]*?<!--\/lng-->/g, '');
   if (!/<link rel="canonical"/.test(html)) throw new Error('No canonical link on ' + p);
+  // Browsers must not machine-translate our own translations: Chrome set to English turned the Chinese pages back into English (Dec 27, 2026). English pages stay open to it.
+  if (cur !== 'en') html = html.replace(/<html\b([^>]*)>/, (_, a) => `<html${a.replace(/ (?:translate|class)="[^"]*"/g, '')} translate="no" class="notranslate">`);
   html = html.replace(/<\/head>/, () => headBlock(p, cur, has, v, /<div class="call">/.test(html)) + '\n</head>');
   if (!Object.keys(LANGS).some(has)) return html;
   const m = '<!--lng-->' + menu(p, cur, has) + '<!--/lng-->';
