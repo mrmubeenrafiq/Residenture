@@ -14,6 +14,11 @@ def send(to, subject, body):
     return _send(to, subject, body)
 
 
+def send_html(to, subject, text, html):
+    """Designed email with its plain-text twin, for people who signed up for the off-plan films. Same route, brand name as sender."""
+    return _api('/send', {'to': [to], 'subject': subject, 'text': text, 'html': html, 'displayName': 'Dubai Property Nest'})
+
+
 def is_auto(body):
     return bool(re.search(_AUTO, (body or '')[:400], re.I))
 

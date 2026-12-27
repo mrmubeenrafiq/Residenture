@@ -5,6 +5,8 @@
 #   python3 vault_daily.py summary [--dry] morning summary to the owner of the business
 #   python3 vault_daily.py backup         dated copy of the database + CSV, keeps 30 days
 #   python3 vault_daily.py mail           copy owner inbox replies into the vault, send replies typed in the vault, refresh Recent communication (cron every 5 min)
+#   python3 vault_daily.py news N [--send] [--max=50]  off-plan films, issue N: shows how many confirmed people would get it; only --send sends
+#   python3 vault_daily.py subs           how many people are on each list (numbers only)
 #   python3 vault_daily.py snapshot       one JSON line (listings, owners, client needs) for the owner's private Claude artifact; no emails or tokens
 # Tone rule: every message is polite, humble and warm. No pressure, no warnings, one clear next step, stop link always.
 import csv, datetime as dt, json, os, re, secrets, shutil, sqlite3, sys
@@ -29,6 +31,12 @@ def con():
     c.row_factory = sqlite3.Row
     if os.path.exists(SCHEMA):
         c.executescript(open(SCHEMA).read())
+    have = [r[1] for r in c.execute('PRAGMA table_info(subs)')]      # columns added Dec 2026 (off-plan films); same step as vault/lib.php
+    for col, kind in (('lang', "TEXT DEFAULT 'en'"), ('want', "TEXT DEFAULT ''"), ('last_issue', 'INTEGER DEFAULT 0')):
+        if have and col not in have:
+            try: c.execute('ALTER TABLE subs ADD COLUMN %s %s' % (col, kind))
+            except sqlite3.OperationalError as e:
+                if 'duplicate column' not in str(e): raise
     return c
 
 
@@ -615,34 +623,56 @@ def send_queue(c):
     return n
 
 
+def news_texts():
+    with open(os.path.join(os.path.dirname(SCHEMA), 'news_texts.json'), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def topics(v):
+    return [t.strip() for t in (v or '').split(',') if t.strip()]
+
+
+def confirm_mail(s, waiting, conf, remind):
+    """Subject and body of the confirm email or its one reminder, for the list(s) the person asked for."""
+    if 'offplan' in waiting:
+        T = news_texts(); x = T.get(s['lang'] or 'en', T['en'])
+        return (x['r_sub'], x['r_body'].replace('{link}', conf)) if remind else (x['m_sub'], x['m_body'].replace('{link}', conf))
+    tw = s['tower'] or 'your tower'
+    if remind:
+        return ('Your ' + tw + ' notes, whenever you are ready',
+                "Dear friend,\n\nA gentle note in case the first email slipped past. When it suits you, one tap confirms your monthly note on " + tw + ":\n" + conf +
+                "\n\nNo reply is needed, and we will not write about this again." + SIGN)
+    return ('One tap to confirm your ' + tw + ' notes',
+            "Dear friend,\n\nThank you for asking for our short monthly note on " + tw + ". Please tap the link below so we know it is really you. It keeps your inbox safe.\n\n"
+            "Yes, send me the notes: " + conf + "\n\nNothing starts until you tap it, and the link stays open for 7 days. Did you not ask for this? Please simply ignore this email and nothing will be sent."
+            + SIGN)
+
+
 def send_subs(c):
-    """Market-notes double opt-in: one confirm email per pending request, one soft reminder after 48 h, expire after 7 days.
+    """Double opt-in for both lists (tower notes, off-plan films): one confirm email per request, one soft reminder after 48 h, expire after 7 days.
+    A confirmed person who asks for the other list too waits in the "want" column until the tap; what they already get goes on.
     Never mails a suppressed or unsubscribed address. Plain text, one tap, no pressure."""
     sup = suppressed(); n = 0
-    for s in c.execute("SELECT * FROM subs WHERE status='pending' ORDER BY id").fetchall():
-        em = s['email'].lower()
+    for s in c.execute("SELECT * FROM subs WHERE status='pending' OR (status='confirmed' AND COALESCE(want,'')<>'') ORDER BY id").fetchall():
+        em = s['email'].lower(); extra = s['status'] == 'confirmed'
+        waiting = topics(s['want'] if extra else s['topics'])
         o = c.execute("SELECT unsub FROM owners WHERE lower(email)=?", (em,)).fetchone()
         age = days_since(s['requested_at'])
         if em in sup or (o and o['unsub']):
-            c.execute("UPDATE subs SET status='blocked', changed_at=? WHERE id=?", (now(), s['id'])); continue
+            c.execute("UPDATE subs SET status='blocked', want='', changed_at=? WHERE id=?", (now(), s['id'])); continue
         if age is not None and age >= 7:
-            c.execute("UPDATE subs SET status='expired', changed_at=? WHERE id=?", (now(), s['id']))
+            if extra: c.execute("UPDATE subs SET want='', changed_at=? WHERE id=?", (now(), s['id']))
+            else: c.execute("UPDATE subs SET status='expired', changed_at=? WHERE id=?", (now(), s['id']))
             c.execute("INSERT INTO subs_log(sub_id,at,what) VALUES(?,?,?)", (s['id'], now(), 'expired unconfirmed')); continue
-        tw = s['tower'] or 'your tower'
         conf = SITE + '/subscribe/?c=' + s['token']
         if not s['confirm_sent_at']:
-            body = ("Dear friend,\n\nThank you for asking for our short monthly note on " + tw + ". Please tap the link below so we know it is really you. It keeps your inbox safe.\n\n"
-                    "Yes, send me the notes: " + conf + "\n\nNothing starts until you tap it, and the link stays open for 7 days. Did you not ask for this? Please simply ignore this email and nothing will be sent."
-                    + SIGN)
-            st = send(s['email'], 'One tap to confirm your ' + tw + ' notes', body); what = 'confirm email'
-            col = 'confirm_sent_at'
+            what, col, remind = 'confirm email', 'confirm_sent_at', False
         elif not s['reminder_sent_at'] and age is not None and age >= 2:
-            body = ("Dear friend,\n\nA gentle note in case the first email slipped past. When it suits you, one tap confirms your monthly note on " + tw + ":\n" + conf +
-                    "\n\nNo reply is needed, and we will not write about this again." + SIGN)
-            st = send(s['email'], 'Your ' + tw + ' notes, whenever you are ready', body); what = 'reminder email'
-            col = 'reminder_sent_at'
+            what, col, remind = 'reminder email', 'reminder_sent_at', True
         else:
             continue
+        subj, body = confirm_mail(s, waiting, conf, remind)
+        st = send(s['email'], subj, body)
         if not DRY:
             c.execute("UPDATE subs SET %s=? WHERE id=?" % col, (now(), s['id']))
             c.execute("INSERT INTO subs_log(sub_id,at,what) VALUES(?,?,?)", (s['id'], now(), what + ' (' + st + ')'))
@@ -652,12 +682,76 @@ def send_subs(c):
     return n
 
 
+def list_counts(c):
+    """People per list, numbers only: {'films': confirmed, 'tower': confirmed, 'waiting': not confirmed yet, 'left': unsubscribed}."""
+    n = {'films': 0, 'tower': 0, 'waiting': 0, 'left': 0}
+    for r in c.execute("SELECT status,topics FROM subs"):
+        t = topics(r['topics'])
+        if r['status'] in ('confirmed', 'paused'):
+            n['films'] += 'offplan' in t; n['tower'] += 'tower' in t
+        elif r['status'] == 'pending': n['waiting'] += 1
+        elif r['status'] == 'unsub': n['left'] += 1
+    return n
+
+
+# ---------------- off-plan films, issue N ----------------
+NEWS_DIR = os.environ.get('NEWS_DIR', os.path.join(os.path.dirname(os.path.dirname(SCHEMA)), 'tools', 'news', 'out'))
+
+
+def news_people(c, issue):
+    """Only people who confirmed the off-plan films themselves, are not paused, and have not had this issue. Never the outreach data."""
+    sup = suppressed(); today = NOW.strftime('%Y-%m-%d')
+    out = []
+    for s in c.execute("SELECT * FROM subs WHERE confirmed_at IS NOT NULL AND (status='confirmed' OR (status='paused' AND paused_until<=?)) AND COALESCE(last_issue,0)<? ORDER BY id", (today, issue)).fetchall():
+        em = s['email'].lower()
+        o = c.execute("SELECT unsub FROM owners WHERE lower(email)=?", (em,)).fetchone()
+        if 'offplan' in topics(s['topics']) and em not in sup and not (o and o['unsub']): out.append(s)
+    return out
+
+
+def news(issue, really=False, most=50):
+    """Off by default: without --send it only says how many people are waiting for this issue.
+    Stops when the prices in the issue are older than 2 days or when the postal address is missing."""
+    d = os.path.join(NEWS_DIR, '%02d' % issue)
+    with open(os.path.join(d, 'meta.json'), encoding='utf-8') as f: meta = json.load(f)
+    c = con(); P = news_people(c, issue)
+    age = (NOW.date() - dt.datetime.strptime(meta['checked'], '%Y-%m-%d').date()).days
+    print('issue', issue, 'prices checked', meta['checked'], 'people waiting', len(P))
+    stop = 'prices are %d days old, check and build the issue again' % age if age > 2 else '' if meta.get('address') else 'no postal address in tools/news/issues.json'
+    if stop: print('NOT READY:', stop)
+    if stop or not really: return 0
+    sys.path.insert(0, os.path.join(SH, '_tools'))
+    import vault_mail
+    files, n = {}, 0
+    for s in P[:most]:
+        l = s['lang'] if s['lang'] in meta['subject'] else 'en'
+        if l not in files:
+            files[l] = [open(os.path.join(d, l + e), encoding='utf-8').read() for e in ('.html', '.txt')]
+        u = SITE + '/subscribe/?u=' + s['token']
+        # Marked before sending: if the run breaks, a person may miss one issue but never gets it twice.
+        c.execute("UPDATE subs SET last_issue=?, last_note_at=? WHERE id=?", (issue, now(), s['id'])); c.commit()
+        try: st = str(vault_mail.send_html(s['email'], meta['subject'][l], files[l][1].replace('{{UNSUB}}', u), files[l][0].replace('{{UNSUB}}', u)))
+        except Exception as e: st = 'error ' + type(e).__name__
+        c.execute("INSERT INTO outbox(kind,to_addr,at,status,subject) VALUES(?,?,?,?,?)", ('news', s['email'], now(), st, 'Off-plan films %d' % issue))
+        c.execute("INSERT INTO subs_log(sub_id,at,what) VALUES(?,?,?)", (s['id'], now(), 'off-plan films issue %d (%s)' % (issue, st))); c.commit()
+        n += st.startswith('2')
+    print('sent', n, 'left', max(0, len(P) - most))
+    return n
+
+
+def news_cmd():
+    a = [x for x in sys.argv[2:] if x.isdigit()]
+    if not a: sys.exit('Which issue? python3 vault_daily.py news 1')
+    most = next((int(x[6:]) for x in sys.argv if x.startswith('--max=') and x[6:].isdigit()), 50)
+    news(int(a[0]), '--send' in sys.argv and not DRY, most)
+
+
 def mail_cmd():
     c = con()
     ns, nq = sync_mail(c), send_queue(c)
     nsub = send_subs(c)
     rebuild_comm(c)
-    print('synced', ns, 'sent', nq, 'subs', nsub)
+    print('synced', ns, 'sent', nq, 'subs', nsub, 'lists', json.dumps(list_counts(c), sort_keys=True))
 
 
 def _clip(t, n=110):
@@ -719,4 +813,4 @@ def snapshot():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'run'
-    {'run': run, 'intake': intake, 'summary': summary, 'backup': backup, 'reset-intake': reset_intake, 'snapshot': snapshot, 'mail': mail_cmd}[cmd]()
+    {'run': run, 'intake': intake, 'summary': summary, 'backup': backup, 'reset-intake': reset_intake, 'snapshot': snapshot, 'mail': mail_cmd, 'news': news_cmd, 'subs': lambda: print(json.dumps(list_counts(con()), sort_keys=True))}[cmd]()
