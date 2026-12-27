@@ -97,7 +97,7 @@ function Page(doc,T,opt){
   var alone=s.replace(/\ue000[^\ue001]*\ue001/g,'').replace(/AED|درهم|迪拉姆|млн|тыс\.|مليون|[\d\s.,万亿MK]/g,'').length<=14&&(s.match(/\ue000/g)||[]).length===1,f=doc.createDocumentFragment(),end=null,tile=n.parentNode.closest('.tile');if(tile)s=s.replace(/\u00a0/g,' ');
   s.split(/(\ue000[^\ue001]*\ue001)/).forEach(function(x){if(x[0]===A){var e=doc.createElement('span');e.className='fx'+(alone?' fxb':'');e.setAttribute('data-aed',x.slice(1,-2));if(x.slice(-2,-1)==='s')e.setAttribute('data-s','1');e.dir=l==='ar'?'rtl':'ltr';e._w=tile;fill(e);if(alone)end=e;else{f.appendChild(doc.createTextNode(' '));f.appendChild(e)}}else if(x){var q=doc.createTextNode(x);seen.set(q,x);f.appendChild(q)}});if(end)f.appendChild(end);
   n.parentNode.replaceChild(f,n)}
- function text(n){var p=n.parentNode;if(!p||SKIP[p.nodeName]||p.closest&&p.closest('.fx,.lng,[translate=no],script,style'))return;var s=n.data;if(!/\S/.test(s)||seen.get(n)===s)return;
+ function text(n){var p=n.parentNode;if(!p||SKIP[p.nodeName]||p.closest&&p.closest('.fx,.lng,[translate=no]:not(html),script,style'))return;var s=n.data;if(!/\S/.test(s)||seen.get(n)===s)return;
   if(l!=='en'&&/^\s*(Homes,|Land|and Beyond)\s*$/.test(s)&&/^\s*Homes,\s*Land\s*and Beyond\s*$/.test(p.textContent))return; /* tagline stays as designed */
   if(l!=='en'&&/^\s*\[COMMUNITY GUIDE/.test(s)){var g=p.closest('section');if(g)g.hidden=true;return}
   var opt=p.nodeName==='OPTION';if(opt&&l!=='en'&&!p.hasAttribute('value'))p.setAttribute('value',s.trim());
@@ -114,7 +114,8 @@ function Page(doc,T,opt){
   m[a]=r;seen.set(e,m);if(r!==v)e.setAttribute(a,r)}
  function walk(n){
   if(n.nodeType===3)return text(n);if(n.nodeType!==1&&n.nodeType!==9)return;
-  if(n.nodeType===1){if(SKIP[n.nodeName]||n.getAttribute('translate')==='no'||/\b(lng|fx)\b/.test(n.getAttribute('class')||''))return;
+  if(n.nodeType===1){if(l!=='en'&&n.nodeName==='IFRAME'&&n.title)attr(n,'title');
+   if(SKIP[n.nodeName]||n.nodeName!=='HTML'&&n.getAttribute('translate')==='no'||/\b(lng|fx)\b/.test(n.getAttribute('class')||''))return;
    if(l!=='en'){for(var i=0;i<ATT.length;i++)if(n.hasAttribute(ATT[i]))attr(n,ATT[i]);['href','data-ad','content','label'].forEach(function(a){if(n.hasAttribute(a))attr(n,a)})}}
   for(var c=n.firstChild,x;c;c=x){x=c.nextSibling;walk(c)}}
  var api={walk:walk,en:function(o){var n=o.firstChild;return n&&orig.get(n)||o.text},

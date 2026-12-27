@@ -588,6 +588,8 @@
   "Rent a home": "Louer un logement",
   "Rent out": "Mettre en location",
   "Rent out my home": "Mettre mon logement en location",
+  "Rent out {a}": "Louer : {a}",
+  "Rent out {a} ({x})": "Louer : {a} ({x})",
   "Reportage": "=",
   "Residential": "Résidentiel",
   "Residential Buildings": "Immeubles résidentiels",
@@ -636,6 +638,8 @@
   "Sell my retail space / mall": "Vendre mon local commercial / centre commercial",
   "Sell my school": "Vendre mon école",
   "Sell my staff accommodation / labour camp": "Vendre mon logement du personnel / de travailleurs",
+  "Sell {a}": "Vendre : {a}",
+  "Sell {a} ({x})": "Vendre : {a} ({x})",
   "Send": "Envoyer",
   "Send on WhatsApp": "Envoyer sur WhatsApp",
   "Send saves your details with us and opens WhatsApp to {p1}.": "« Envoyer » enregistre vos coordonnées chez nous et ouvre WhatsApp vers le {p1}.",
@@ -1087,6 +1091,9 @@
   "Green open spaces": "Espaces verts ouverts",
   "Greencrest at Dubai Hills Estate": "Greencrest à Dubai Hills Estate",
   "Greencrest is an Emaar apartment project in Dubai Hills Estate, one of Dubai's most established green communities.": "Greencrest est un projet d’appartements d’Emaar à Dubai Hills Estate, l’un des quartiers verts les plus établis de Dubaï.",
+  "Greenz by Danube by Danube Properties, view {n1}": "Greenz by Danube, un projet de Danube Properties, vue {n1}",
+  "Greenz by Danube by Danube in Academic City: Villas and townhouses. Handover, payment plan and one simple next step.": "Greenz by Danube, un projet de Danube à Academic City : villas et maisons de ville. Livraison, plan de paiement et une seule étape pour nous contacter.",
+  "Greenz by Danube by Danube | Off-plan | Dubai Property Nest": "Greenz by Danube | Sur plan | Dubai Property Nest",
   "Greenz by Danube townhouses and villas": "Maisons de ville et villas Greenz by Danube",
   "Greenz is a limited Danube community of townhouses, semi-detached and twin villas, sold fully furnished with Italian-style interiors.": "Greenz est un ensemble limité de Danube composé de maisons de ville, de villas mitoyennes et de villas jumelées, vendues entièrement meublées avec des intérieurs de style italien.",
   "Greenz is near Academic City and Al Warsan, beside Dubai International City, with access to Emirates Road and Sheikh Mohammed Bin Zayed Road.": "Greenz se situe près d’Academic City et d’Al Warsan, à côté de Dubai International City, avec un accès à Emirates Road et à Sheikh Mohammed Bin Zayed Road.",
@@ -1416,7 +1423,6 @@
   "and Beyond": "=",
   "dubaipropertynest.com": "=",
   "mostly {n1} bedroom homes with sea views and sports-led amenities.": "principalement des logements de {n1|# chambre|# chambres} avec vue mer et des équipements axés sur le sport.",
-  "{m1} AED/sqft per sq ft": "{m1} par pi²",
   "{m1} per sq ft": "{m1} par pi²",
   "{m1} per sq ft (reported)": "{m1} par pi² (prix rapporté)",
   "{m1} to {n2} per sq ft (reported)": "{m1} à {n2} par pi² (prix rapporté)",
@@ -1455,9 +1461,6 @@
   "{n1} to {n2} bedrooms": "De {n1} à {n2} chambres",
   "{n1} to {n2} sq ft": "{n1} à {n2} pi²",
   "{n1} to {n2} sq ft (reported)": "{n1} à {n2} pi² (surfaces rapportées)",
-  "{n1}-Hole Golf Course": "Parcours de golf de {n1} trous",
-  "Greenz by Danube by Danube Properties, view {n1}": "Greenz by Danube, un projet de Danube Properties, vue {n1}",
-  "Greenz by Danube by Danube in Academic City: Villas and townhouses. Handover, payment plan and one simple next step.": "Greenz by Danube, un projet de Danube à Academic City : villas et maisons de ville. Livraison, plan de paiement et une seule étape pour nous contacter.",
-  "Greenz by Danube by Danube | Off-plan | Dubai Property Nest": "Greenz by Danube | Sur plan | Dubai Property Nest"
+  "{n1}-Hole Golf Course": "Parcours de golf de {n1} trous"
  }
 }

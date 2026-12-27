@@ -41,6 +41,12 @@ function files(pages) {
   }
 }
 
+// English words left in a translated text, once the names in i18n/keep.json, links and email addresses are taken out
+const KEEP = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/keep.json'), 'utf8')), rx = a => new RegExp('(?<![A-Za-z])(?:' + a.sort((x, y) => y.length - x.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-z])', 'gi');
+const NAMES = rx([...KEEP.names, ...KEEP.typed]), FRN = rx([...KEEP.names, ...KEEP.typed, ...KEEP.places]);
+const EN = /(?<![\p{L}-])(the|with|and|for|your|you|we|our|from|to|is|are|was|by|at|in|of|this|that|more|all|any|new|now|ready|view|see|home|homes|house|houses|bedrooms?|bathrooms?|prices?|sold|beds?|baths?|apartments?|townhouses?|villas for|mansions|land|plots?|offices?|street|road|city|village|town|beach(?!-volley)|park|call|open|close|search|choose|community|properties|property|handover|starting|request|availability|size|tap|click)(?!\p{L})/giu;
+const english = (l, t) => { t = t.replace(/\S+@\S+|(?:https?:\/\/)?[a-z.]+\.com\S*/gi, ' ').replace(l === 'fr' ? FRN : NAMES, ' '); return (l === 'fr' ? t.match(EN) : t.match(/[A-Za-z]{2,}/g)) || []; };
+
 (async () => {
   const pages = findPages(); files(pages);
   // translator: every number, price and date in the English text is still in the translation
@@ -72,6 +78,24 @@ function files(pages) {
     go('USA stays English', '/', { cc: 'US', tz: 'America/New_York' }, '/'), go('French phone in the UAE stays English', '/', { cc: 'AE', tz: 'Europe/Paris' }, '/'),
     go('Russian on a VPN opens Russian', '/', { cc: 'NL', tz: 'Europe/Moscow' }, '/ru/'), go('No country data, clock in Riyadh', '/', { tz: 'Asia/Riyadh' }, '/ar/'), go('No country data at all', '/', {}, '/'),
     go('Google is never moved', '/', { cc: 'FR', ua: 'Mozilla/5.0 (compatible; Googlebot/2.1)' }, '/'), go('Shared Arabic link stays Arabic in the UAE', '/ar/greenz/', { cc: 'AE' }, '/ar/greenz/')]);
+  // Browsers may not machine-translate our own translations (Chrome turned the Chinese pages back into English), and must stay free to translate the English ones
+  for (const p of pages) for (const l of ['', ...L]) { const f = path.join(ROOT, l, p, 'index.html'); if (!fs.existsSync(f)) continue; const h = fs.readFileSync(f, 'utf8'), on = /<meta name="google" content="notranslate">/.test(h) && /<html[^>]* translate="no" class="notranslate"/.test(h); ok(`/${l}${p} ${l ? 'is closed' : 'stays open'} to browser translation`, l ? on : !/notranslate|<html[^>]*translate=/.test(h)); }
+  // Every language page as a visitor sees it, after loading and scrolling: no English left
+  const todo = L.flatMap(l => pages.map(p => [l, p])), left = Object.fromEntries(L.map(l => [l, { pages: 0, texts: 0 }]));
+  if (process.env.DPN_LEFT) for (const l of L) for (const h of ['#/properties/Penthouses', '#/properties/Mansions', '#/offplan/emaar', '#/c/business-bay/Apartments', '#/c/jumeirah-village-circle/']) todo.push([l, '/' + h]); else todo.push(...L.flatMap(l => ['/#/properties/Mansions', '/#/c/jumeirah-village-circle/'].map(p => [l, p])));
+  await Promise.all([...Array(8)].map(async () => {
+    const c = await b.newContext({ viewport: { width: 390, height: 844 } }); await c.route(x => x.hostname !== '127.0.0.1', r => r.abort()); let j;
+    while ((j = todo.shift())) await one(`/${j[0]}${j[1]} opens`, async () => {
+      const [l, u] = j, p = await c.newPage(); await p.goto(base + '/' + l + u, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(250);
+      const t = await p.evaluate(async () => {
+        document.querySelectorAll('details').forEach(d => { d.open = true; }); for (let y = 0; y < document.body.scrollHeight; y += 1200) { scrollTo(0, y); await new Promise(r => setTimeout(r, 8)); }
+        const o = [document.title], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const e = w.currentNode.parentElement; if (!e.closest('script,style,noscript,.lng,.fx,.fxn')) o.push(w.currentNode.data); }
+        for (const a of ['alt', 'title', 'placeholder', 'aria-label']) document.querySelectorAll(`body [${a}]`).forEach(e => { if (!e.closest('.lng')) o.push(e.getAttribute(a)); });
+        const d = document.querySelector('meta[name=description]'); if (d) o.push(d.content); return [...new Set(o.map(x => x.replace(/\s+/g, ' ').trim()))]; });
+      const x = t.filter(s => english(l, s).length); if (x.length) { left[l].pages++; left[l].texts += x.length; }
+      ok(`/${l}${u} has no English left`, !x.length, x.map(s => english(l, s).join(' ') + ' | ' + s)); await p.close(); });
+    await c.close(); }));
+  console.log('English left: ' + L.map(l => `${l} ${left[l].texts} texts on ${left[l].pages} pages`).join(', '));
   await one('owner mode', async () => { const p = await open('/?agent=on', { cc: 'FR', tz: 'Europe/Paris' }); ok('Owner copy mode is never moved', at(p).indexOf('/fr') < 0, at(p)); await p.context().close(); });
   await one('choice', async () => { const p = await open('/off-plan/greenz-by-danube/', { cc: 'FR' }); ok('starts French', at(p) === '/fr/off-plan/greenz-by-danube/', at(p));
     await p.click('.lng summary'); await p.click('.lng a[data-l=en]'); await p.waitForTimeout(1200); ok('one tap to English, same page', at(p) === '/off-plan/greenz-by-danube/', at(p));
