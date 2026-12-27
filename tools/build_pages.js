@@ -6,6 +6,7 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const chromium = process.env.DPN_BROWSER ? require(process.env.DPN_BROWSER) : require('playwright').chromium;
 const { buildLanguages } = require('./build_languages');
+const noSources = require('./test_no_sources').check; // the build stops if a page says where our data came from
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://dubaipropertynest.com';
@@ -28,6 +29,7 @@ function serve() {
 }
 
 (async () => {
+  noSources();
   const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
     .replace(/<!--pre-->[\s\S]*?<!--\/pre-->/, '<!--pre--><!--/pre-->');
   if (!src.includes('<!--pre--><!--/pre-->')) throw new Error('index.html is missing the <!--pre--><!--/pre--> marker inside #v');
@@ -74,4 +76,5 @@ function serve() {
   console.log(`Built ${urls.length} pages and sitemap.xml`);
   await buildLanguages(browser); // French, Arabic, Chinese and Russian copies, language button, currency display
   await browser.close();
+  noSources(true);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -28,4 +28,5 @@ assert.throws(() => build(1, { write: false, words: { ...W, checked: '2026-01-01
 const pages = all.filter(x => x.ad); for (const x of pages) { assert(seen.has(x.slug), x.n + ' is in no issue'); assert.strictEqual(read(x.page + '/index.html').split('<!--films-->').length, 2, x.page + ' needs the sign-up box once (node tools/news/add_signup.js)'); }
 const sum = () => pages.map(x => read(x.page + '/index.html')).join('') + read('index.html'); const a = sum();
 execFileSync('node', [path.join(__dirname, 'add_signup.js')], { cwd: ROOT }); assert.strictEqual(sum(), a, 'add_signup.js must change nothing on a second run');
+require('../test_no_sources.js').check(); // never say where our data came from
 console.log(`ok: ${cfg.issues.length} issues, 5 languages, ${pages.length} project pages`);

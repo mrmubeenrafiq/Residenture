@@ -1,5 +1,5 @@
 /* DPN film cover (Dec 2026).
-   YouTube shows the source channel (Reelly, the developer), its title, a
+   YouTube shows the source channel (the developer), its title, a
    pause bar and an end screen over a film. We keep our own poster over the
    film whenever it is not playing, and for the first seconds after it starts,
    so no source brand name ever shows. Use: DPNFilm.attach(iframe, cover, opts)

@@ -1,7 +1,7 @@
 // Builds one issue of the off-plan films email, in the five site languages, from the live off-plan list in index.html.
 //   node tools/news/build_issue.js 1                 -> tools/news/out/01/{en,fr,ar,zh,ru}.{html,txt} and meta.json
 // Prices and handover always come from the website; the payment steps, hooks and reasons to buy come from projects.json, and the steps must add up to the plan on the website.
-// Before each issue: compare the projects with Reelly, correct the site and projects.json if something moved, then write the day into "checked" in both issues.json and projects.json.
+// Before each issue: compare the projects with the current listings (sources go in tools/offplan_ledger.csv, never in the text), correct the site and projects.json if something moved, then write the day into "checked" in both issues.json and projects.json.
 // Sending is separate and off by default: see news() in tools/vault/vault_daily.py. {{UNSUB}} and {{HI}} (the greeting, with or without a first name) are filled in per person there.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '../..'), SITE = 'https://dubaipropertynest.com', WA = '971565879150', IMG = SITE + '/dpn-images/news/';
@@ -64,7 +64,7 @@ function build(no, opt = {}) {
     const alt = p => (w(p).alt || []).map(a => fill(a[3] ? x.a4 : x.a3, { a: pc(a[0]), b: pc(a[1]), c: pc(a[2]), n: a[3] })).map(a => fill(x.alt, { a }))[0] || '';
     const place = p => [w(p).loc ? w(p).loc[l] : t(p.where), ...(w(p).grow || []).map(g => Array.isArray(g) ? fill(W.grow[g[0]][l], { area: t(g[1]), y: l === 'fr' || l === 'ru' ? g[2].replace('.', ',') : g[2] }) : W.grow[g][l])];
     const facts = p => [[x.homes, homes(p)], p.h && [x.handover, t(p.h)], w(p).built && [x.built, fill(x.builtv, { p: pc(w(p).built[0]), date: t(nice(w(p).built[1])) })], w(p).left && [x.left, fill(x.leftv, { n: w(p).left, date })]].filter(Boolean);
-    const note = p => p.so ? x.from1 : /reported by agents/.test(p.fs) ? x.launch : '';
+    const note = p => p.so ? x.from1 : /Not yet published/.test(p.fs) ? x.launch : '';
     subject[l] = fill(x.subject, { theme: is.theme[l] });
     const pre = fill(x.pre, { a: main.n, amt: steps(main)[0].amt });
     const td = (s, c) => `<td align="${/text-align/.test(s) ? en : st}" style="font-family:${F};${/text-align/.test(s) ? '' : `text-align:${st};`}${s}">${c}</td>`, row = (s, c) => `<tr>${td(s, c)}</tr>`;
