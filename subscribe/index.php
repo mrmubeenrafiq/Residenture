@@ -31,16 +31,23 @@ function rate_ok(string $ip): bool {
 }
 function owner_of(string $email) { $q = db()->prepare('SELECT id FROM owners WHERE lower(email)=? LIMIT 1'); $q->execute([$email]); return $q->fetchColumn() ?: null; }
 function topics(string $s): array { return array_values(array_filter(array_map('trim', explode(',', $s)))); }
+// Optional first name for the greeting: letters, spaces, hyphen and apostrophe only. Anything with a digit, link or code in it is dropped whole.
+function first_name(string $s): string {
+  $s = trim(clean($s, 80));
+  if ($s === '' || preg_match('#[0-9@/:<>{}\\\\]|www|\.\p{L}#iu', $s) !== 0) return '';
+  $s = trim((string)preg_replace('/\s+/u', ' ', (string)preg_replace("/[^\p{L}\p{M}'’ -]/u", '', $s)), " '’-");
+  return mb_strlen($s) > 40 ? '' : $s;
+}
 // Save one request. New people wait as "pending"; somebody who is already confirmed keeps what they have, and only the extra choice waits for a tap.
-function request_sub(string $email, array $want, string $tower, string $lang, string $consent, string $src, string $ip, string $ua): void {
+function request_sub(string $email, array $want, string $tower, string $lang, string $consent, string $src, string $ip, string $ua, string $name = ''): void {
   $q = db()->prepare('SELECT * FROM subs WHERE email=?'); $q->execute([$email]); $o = $q->fetch();
   if (!$o) {
-    db()->prepare('INSERT INTO subs(email,owner_id,tower,topics,status,token,consent_text,consent_ip,consent_ua,source,requested_at,changed_at,lang) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)')
-      ->execute([$email, owner_of($email), $tower, implode(',', $want), 'pending', tok(), $consent, $ip, $ua, $src, now(), now(), $lang]);
+    db()->prepare('INSERT INTO subs(email,owner_id,tower,topics,status,token,consent_text,consent_ip,consent_ua,source,requested_at,changed_at,lang,name) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+      ->execute([$email, owner_of($email), $tower, implode(',', $want), 'pending', tok(), $consent, $ip, $ua, $src, now(), now(), $lang, $name]);
     sub_log((int)db()->lastInsertId(), 'requested: ' . implode(',', $want)); return;
   }
   $have = topics($o['topics']); $id = (int)$o['id'];
-  if ($o['status'] === 'confirmed') {
+  if ($o['status'] === 'confirmed') {                                  // the name of a confirmed person is never changed from the open form
     $new = array_values(array_diff($want, $have));
     $asked = topics((string)$o['want']); $fresh = $o['requested_at'] && strtotime($o['requested_at'] . ' UTC') > time() - 7 * 86400;
     if (!$new || (!array_diff($new, $asked) && $fresh)) return;      // nothing new, or that question is already in their inbox
@@ -49,14 +56,15 @@ function request_sub(string $email, array $want, string $tower, string $lang, st
     sub_log($id, 'requested in addition: ' . implode(',', $new)); return;
   }
   if ($o['status'] === 'pending') {                                    // one confirm email is already on its way: just remember the extra choice
+    if ($name !== '' && (string)$o['name'] === '') db()->prepare('UPDATE subs SET name=? WHERE id=?')->execute([$name, $id]);
     if (!array_diff($want, $have)) return;
     db()->prepare("UPDATE subs SET topics=?,tower=COALESCE(NULLIF(?,''),tower),consent_text=consent_text||char(10)||?,changed_at=? WHERE id=?")->execute([implode(',', array_unique(array_merge($have, $want))), $tower, $consent, now(), $id]);
     sub_log($id, 'requested before confirming: ' . implode(',', $want)); return;
   }
   if (!in_array($o['status'], ['unsub', 'expired', 'paused', 'valuation'], true)) return;
   if ($o['status'] === 'paused') $want = array_values(array_unique(array_merge($have, $want)));
-  db()->prepare("UPDATE subs SET status='pending',want='',tower=?,topics=?,token=?,consent_text=?,consent_ip=?,consent_ua=?,source=?,lang=?,requested_at=?,confirm_sent_at=NULL,reminder_sent_at=NULL,changed_at=? WHERE id=?")
-    ->execute([$tower ?: $o['tower'], implode(',', $want), tok(), $consent, $ip, $ua, $src, $lang, now(), now(), $id]);
+  db()->prepare("UPDATE subs SET status='pending',want='',tower=?,topics=?,token=?,consent_text=?,consent_ip=?,consent_ua=?,source=?,lang=?,name=COALESCE(NULLIF(?,''),name),requested_at=?,confirm_sent_at=NULL,reminder_sent_at=NULL,changed_at=? WHERE id=?")
+    ->execute([$tower ?: $o['tower'], implode(',', $want), tok(), $consent, $ip, $ua, $src, $lang, $name, now(), now(), $id]);
   sub_log($id, 'requested: ' . implode(',', $want));
 }
 
@@ -101,7 +109,7 @@ if ($u !== '') {                                   // ---- preferences / unsubsc
     if (rate_ok($ip) && !email_blocked($email)) {
       $want = $wT ? (!empty($_POST['nearby']) ? ['tower', 'nearby'] : ['tower']) : []; if ($wF) $want[] = 'offplan';
       $from = preg_replace('/[^a-z0-9-]/', '', strtolower($in('p', 60)));
-      request_sub($email, $want, $wT ? clean($_POST['tower'] ?? $tower, 80) : '', $lang, trim(($wT ? $CONSENT : '') . ($wF ? "\n" . $x['consent'] : '')), $t !== '' ? 'vault link' : ($films ? 'off-plan page' . ($from !== '' ? ': ' . $from : '') : 'website'), $ip, $ua);
+      request_sub($email, $want, $wT ? clean($_POST['tower'] ?? $tower, 80) : '', $lang, trim(($wT ? $CONSENT : '') . ($wF ? "\n" . $x['consent'] : '')), $t !== '' ? 'vault link' : ($films ? 'off-plan page' . ($from !== '' ? ': ' . $from : '') : 'website'), $ip, $ua, $wF ? first_name($in('name', 80)) : '');
     }
     $h1 = $x['chk_h']; $lead = $x['chk_l'];
   } elseif ($post && $act === 'valuation' && $valid) {
@@ -132,6 +140,7 @@ if ($u !== '') {                                   // ---- preferences / unsubsc
       . ($films ? '<input type="hidden" name="list" value="offplan"><input type="hidden" name="p" value="' . h($in('p', 60)) . '">' : '')
       . '<div class="hp"><input name="hp" tabindex="-1" autocomplete="off"></div>'
       . '<p class="lab sp">' . h($x['choices']) . '</p>' . ($films ? $bF . $bT : $bT . $near . $bF)
+      . '<p class="lab sp"><label for="nm">' . h($x['name']) . '</label></p><input class="f" id="nm" name="name" value="' . h(first_name($in('name', 80))) . '" autocomplete="given-name" maxlength="40">'
       . '<p class="lab sp">' . h($x['email']) . '</p>' . $err . '<input class="f" type="email" name="email" value="' . ($valid ? h($email) : '') . '" required autocomplete="email" maxlength="120" dir="ltr">'
       . '<button class="btn">' . ($films ? h($x['btn']) : 'Send me the monthly note') . '</button><p class="small">' . h($x['after']) . '</p></form>'
       . ($films ? '' : '<div class="note"><b>Would you like a free valuation?</b><p>Share your unit and we reply with a fair market view within one working day. No obligation.</p>'

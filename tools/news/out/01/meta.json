@@ -1,35 +1,57 @@
 {
  "issue": 1,
  "checked": "2026-12-27",
- "address": "",
+ "address": "Office 101, Mardoof Building, Al Safa 1, Dubai, UAE",
  "projects": [
   "palm-central-private-residences",
   "shahrukhz-residences",
   "six-senses-residences"
  ],
  "subject": {
-  "en": "Homes by the water: 3 projects on film",
-  "fr": "Vivre au bord de l’eau : 3 projets en film",
-  "ar": "منازل على الماء: 3 مشاريع في أفلام",
-  "zh": "临水而居：3个项目影片",
-  "ru": "Жизнь у воды: 3 проекта в фильмах"
+  "en": "Homes by the water: films and full payment plans",
+  "fr": "Vivre au bord de l’eau : films et plans de paiement complets",
+  "ar": "منازل على الماء: أفلام وخطط سداد كاملة",
+  "zh": "临水而居：影片与完整付款方案",
+  "ru": "Жизнь у воды: фильмы и планы оплаты"
+ },
+ "hi": {
+  "en": [
+   "Hi {name},",
+   "Hello,"
+  ],
+  "fr": [
+   "Bonjour {name},",
+   "Bonjour,"
+  ],
+  "ar": [
+   "مرحباً {name}،",
+   "مرحباً،"
+  ],
+  "zh": [
+   "{name}，您好！",
+   "您好！"
+  ],
+  "ru": [
+   "Здравствуйте, {name}!",
+   "Здравствуйте!"
+  ]
  },
  "prices": {
   "the-grounds-by-aldar": "2,650,000",
   "palm-springs": "3,800,000",
   "palm-central-private-residences": "2,500,000",
-  "shahrukhz-residences": "1,849,000",
-  "lagoons-valencia": "1,534,000",
+  "shahrukhz-residences": "1,850,000",
+  "lagoons-valencia": "1,329,000",
   "azizi-florence": "2,164,000",
   "chelsea-residences-final-tower": "2,548,000",
   "tilal-binghatti": "4,200,000",
   "greenz-by-danube": "4,070,000",
   "the-willows-sobha-sanctuary": "3,995,908",
-  "creek-views-iv": "1,188,000",
+  "creek-views-iv": "1,134,000",
   "greencrest": "1,743,888",
   "golf-vale": "3,145,888",
-  "damac-islands-phase-2": "3,329,000",
-  "damac-riverside-views": "1,365,000",
+  "damac-islands-phase-2": "2,994,000",
+  "damac-riverside-views": "1,367,000",
   "azizi-milan": "738,000",
   "azizi-venice": "755,000",
   "oceanz": "2,482,000",
@@ -38,7 +60,7 @@
   "burj-binghatti-jacob-and-co-residences": "8,400,000",
   "six-senses-residences": "10,351,000",
   "eden-house-the-park": "7,088,000",
-  "damac-district": "1,253,000",
+  "damac-district": "1,280,000",
   "provenza-residences": "1,030,000",
   "the-wilds": "38,599,605"
  }
