@@ -61,7 +61,7 @@
    "case": {"en": "Half of the price waits until the keys. For 1 bedroom homes there is an even softer plan, with 30% paid at 1% a month after handover.", "fr": "La moitié du prix attend la remise des clés. Pour les 1 chambre, il existe un plan encore plus doux : 30 % payés à raison de 1 % par mois après la remise des clés.", "ar": "نصف السعر ينتظر حتى استلام المفاتيح. ولمنازل الغرفة الواحدة خطة أسهل: 30% تُدفع بنسبة 1% شهرياً بعد التسليم.", "zh": "一半房款等到交房时再付。一居室还有更轻松的方案：30% 在交房后按每月 1% 支付。", "ru": "Половина цены ждёт до ключей. Для квартир с 1 спальней есть план ещё мягче: 30% по 1% в месяц после передачи ключей."},
    "steps": [["b", 20], ["w", 10, 2], ["c", 20, 2, 10], ["h", 50]],
    "grow": [["y", "Jumeirah Village Circle", "7.15"]],
-   "left": 28,
+   "left": 27,
    "built": [20, "2026-08-06"]
   },
   "bugatti-residences": {
@@ -70,7 +70,7 @@
    "case": {"en": "There is one Bugatti residential tower in Dubai, and it cannot be repeated at the same address. Homes come with private pools, and some with a private garage.", "fr": "Il n'y a qu'une tour résidentielle Bugatti à Dubaï, et elle ne peut pas être refaite à la même adresse. Les logements ont des piscines privées, et certains un garage privé.", "ar": "في دبي برج سكني واحد يحمل اسم بوغاتي، ولا يمكن تكراره في العنوان نفسه. تأتي المنازل بمسابح خاصة، ولبعضها كراج خاص.", "zh": "迪拜只有一栋布加迪住宅大楼，同一地址无法复制。住宅配有私人泳池，部分还带私人车库。", "ru": "В Дубае одна жилая башня Bugatti, и повторить её по этому адресу нельзя. В резиденциях частные бассейны, а в некоторых и частный гараж."},
    "steps": [["b", 20], ["c", 50], ["h", 30]],
    "grow": [["y", "Business Bay", "6.29"]],
-   "left": 39,
+   "left": 38,
    "built": [70, "2026-12-17"]
   },
   "mercedes-benz-places": {
@@ -79,7 +79,7 @@
    "case": {"en": "Two names people know everywhere: Mercedes-Benz and Downtown Dubai. The tower is far along in construction, so you can see what you are buying take shape.", "fr": "Deux noms connus partout : Mercedes-Benz et Downtown Dubai. La construction est bien avancée : vous voyez déjà prendre forme ce que vous achetez.", "ar": "اسمان يعرفهما الجميع: مرسيدس-بنز ووسط مدينة دبي. البرج في مرحلة متقدمة من البناء، فترون ما تشترونه وهو يكتمل.", "zh": "两个举世皆知的名字：梅赛德斯-奔驰与迪拜市中心。大楼施工进度已相当靠前，您可以亲眼看到所购住宅逐渐成形。", "ru": "Два имени, которые знают везде: Mercedes-Benz и Даунтаун Дубай. Строительство зашло далеко, и вы видите, как растёт то, что вы покупаете."},
    "steps": [["b", 20], ["c", 50], ["h", 30]],
    "grow": [["y", "Downtown Dubai", "5.46"]],
-   "left": 34,
+   "left": 33,
    "built": [82, "2026-12-09"]
   },
   "burj-binghatti-jacob-and-co-residences": {
@@ -157,7 +157,7 @@
    "hook": {"en": "Low-rise living between the canal and Jumeirah", "fr": "Des immeubles bas entre le canal et Jumeirah", "ar": "مبانٍ منخفضة بين القناة وجميرا", "zh": "运河与朱美拉之间的低层住宅", "ru": "Малоэтажный дом между каналом и Джумейрой"},
    "case": {"en": "Low buildings set in gardens are rare this close to Downtown. 70% of the price is due only at handover, so most of your money stays with you while it is built.", "fr": "Des immeubles bas dans des jardins sont rares si près de Downtown. 70 % du prix n'est dû qu'à la remise des clés : l'essentiel de votre argent reste chez vous pendant la construction.", "ar": "المباني المنخفضة وسط الحدائق نادرة بهذا القرب من وسط المدينة. 70% من السعر لا يستحق إلا عند التسليم، فتبقى معظم أموالكم معكم أثناء البناء.", "zh": "离市中心这么近的花园低层住宅并不多见。70% 的房款交房时才付，建设期间您的大部分资金仍在自己手中。", "ru": "Невысокие дома среди садов так близко к Даунтаун встречаются редко. 70% цены платят только при передаче ключей, и большая часть денег остаётся у вас на время строительства."},
    "steps": [["b", 10], ["w", 10, 1], ["c", 10, 2, 5], ["h", 70]],
-   "left": 32,
+   "left": 30,
    "built": [64, "2026-07-30"]
   },
   "greencrest": {
