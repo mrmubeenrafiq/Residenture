@@ -42,7 +42,7 @@ function answers() {
   }
   const issues = {}; for (const i of cfg.issues) issues[i.no] = [i.main, ...i.more];
   const open = {}, subjects = {}; // which projects a reply is about when it names none: read from the subject of our email
-  for (let k = 1; k <= cfg.issues.length * 2; k++) { const o = openIssue(cfg, k); if (!o) continue; open[k] = o.slugs;
+  for (let k = 1, o; (o = openIssue(cfg, k)); k++) { open[k] = o.slugs;
     subjects[(S.subject.replace('{theme}', o.is.theme.en + (o.part === 2 ? ', part two' : ''))).toLowerCase()] = o.slugs; }
   return { checked: cfg.checked, issues, open, subjects, p };
 }

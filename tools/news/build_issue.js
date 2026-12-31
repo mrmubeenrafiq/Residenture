@@ -40,8 +40,9 @@ const nice = iso => { const [y, m, d] = iso.split('-'); return `${+d} ${['Jan', 
 
 // The open version carries two projects, so each issue makes two of them: open 1 and 2 from issue 1, open 3 and 4 from issue 2, and so on, until every project was shown.
 function openIssue(cfg, k) {
-  const is = cfg.issues.find(x => x.no === Math.ceil(k / 2)); if (!is) return null;
-  const part = k % 2 ? 1 : 2, slugs = [is.main, ...is.more].slice(part * 2 - 2, part * 2); return slugs.length ? { is, part, slugs } : null;
+  // numbered without gaps, because the sender goes from one number to the next
+  const parts = cfg.issues.flatMap(is => { const all = [is.main, ...is.more]; return [1, 2].map(part => ({ is, part, slugs: all.slice(part * 2 - 2, part * 2) })).filter(o => o.slugs.length); });
+  return parts[k - 1] || null;
 }
 
 function build(no, opt = {}) {
