@@ -59,7 +59,9 @@ $pick = function (array $keys) use ($a) { foreach ($a as $k => $v) foreach ($key
 $name = $pick(['name']); $intent = $pick(['want to', 'like to', 'intent', 'looking']); $type = $pick(['type', 'property']); $beds = $pick(['bed']);
 $comm = $pick(['communit', 'location', 'area']); $budget = $pick(['budget', 'investment', 'range', 'price']); $move = $pick(['move', 'when']);
 // Same person sending again within a day updates the same need instead of making a copy.
-$q = db()->prepare('SELECT id FROM reqs WHERE ((email<>"" AND email=?) OR (phone<>"" AND phone=?)) AND created>? LIMIT 1');
+// An interiors enquiry and a property enquiry stay two separate needs, so neither overwrites the other.
+$desk = $kind === 'interiors' ? "source='website interiors'" : "source<>'website interiors'";
+$q = db()->prepare('SELECT id FROM reqs WHERE ((email<>"" AND email=?) OR (phone<>"" AND phone=?)) AND created>? AND ' . $desk . ' LIMIT 1');
 $q->execute([$email ?: '-', digits($phone) ?: '-', gmdate('Y-m-d H:i:s', time() - 86400)]);
 if ($rid = $q->fetchColumn()) {
   db()->prepare('UPDATE reqs SET details=?, intent=?, type=?, beds=?, community=?, budget=?, move_in=?, updated=? WHERE id=?')->execute([$details, $intent, $type, $beds, $comm, $budget, $move, now(), $rid]);
