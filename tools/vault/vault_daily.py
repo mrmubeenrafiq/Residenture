@@ -775,7 +775,7 @@ def news_replies(c):
     try:
         sys.path.insert(0, os.path.join(SH, '_tools'))
         import news_replies as R, vault_mail
-        return R.sync(c, vault_mail, now())
+        return R.sync(c, vault_mail, now(), R.reached(os.path.join(SH, '_logs', 'offplan_log.csv')))
     except Exception as e:
         c.rollback(); print('newsletter replies skipped:', type(e).__name__)
         return 0, 0

@@ -4,7 +4,7 @@
 #   - "stop" in any wording takes the person off the list at once, with no answer drafted
 #   - everyone else gets one row on the owner's private board with an answer he can copy
 # Python 3.6, standard library only.
-import datetime as dt, json, os, re
+import csv, datetime as dt, json, os, re
 
 DAYS = 14          # a reply stays on the board this long
 MINE = '+971 56 587 9150'
@@ -196,13 +196,27 @@ SQL = """CREATE TABLE IF NOT EXISTS news_replies(uid TEXT PRIMARY KEY, sub_id IN
 def topics(v): return [t.strip() for t in (v or '').split(',') if t.strip()]
 
 
-def sync(c, vault_mail, now):
-    """New replies from newsletter readers go into news_replies. Returns (new replies, readers taken off the list)."""
+def reached(log):
+    """Everyone the off-plan email went to without a sign-up: {address: first sent at, UTC}. The log is in Dubai time."""
+    out = {}
+    if not os.path.exists(log): return out
+    with open(log, newline='', encoding='utf-8', errors='ignore') as f:
+        for r in csv.DictReader(f):
+            if not str(r.get('status')).startswith('2'): continue
+            at = (dt.datetime.strptime(r['at'][:19].replace('T', ' '), '%Y-%m-%d %H:%M:%S') - dt.timedelta(hours=4)).strftime('%Y-%m-%d %H:%M:%S')
+            e = r['email'].lower(); out[e] = min(out.get(e, at), at)
+    return out
+
+
+def sync(c, vault_mail, now, sent=None):
+    """New replies to the films email go into news_replies: from readers, and from people in `sent` (see reached), kept with sub_id 0.
+    Returns (new replies, readers taken off the list)."""
     c.execute(SQL)
     subs = {}
     for s in c.execute("SELECT * FROM subs WHERE status IN ('pending','confirmed','paused','unsub')").fetchall():
         if 'offplan' in topics(s['topics']) or 'offplan' in topics(s['want']): subs[s['email'].lower()] = s
-    if not subs: return 0, 0
+    sent = sent or {}
+    if not subs and not sent: return 0, 0
     code = {s['token']: s for s in subs.values() if s['token']}
     seen = {r[0] for r in c.execute("SELECT uid FROM news_replies")}
     ours = re.compile(r'^\s*(?:re|r|aw|sv|رد|回复|ответ|на)\s*[:：].*(?:film|фильм|影片|أفلام|payment plan)', re.I)
@@ -211,14 +225,14 @@ def sync(c, vault_mail, now):
         s = subs.get(fa)
         if s is None:
             m = re.search(r'subscribe/\?u=([\w-]{16,})', body); s = code.get(m.group(1)) if m else None
-            if s is None: continue
+            if s is None and fa not in sent: continue
         m = re.search(r'\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}', date); at = m.group(0).replace('T', ' ') if m else now
-        if at < (s['requested_at'] or ''): continue                      # older than the sign-up: not about the newsletter
+        if at < ((s['requested_at'] or '') if s else sent[fa]): continue                      # older than the sign-up: not about the newsletter
         text = fresh(body); st = is_stop(text) or is_stop(re.sub(r'^\s*(?:re|fwd?)\s*:', '', sub, flags=re.I)) and not text
         if not st and (vault_mail.is_auto(text) or not text): text = ''  # out of office, or an empty reply: kept as seen, never shown
-        c.execute("INSERT OR IGNORE INTO news_replies(uid,sub_id,at,addr,name,subject,body,stop) VALUES(?,?,?,?,?,?,?,?)", (uid, s['id'], at, fa, nm[:80], sub[:200], text, int(bool(st))))
+        c.execute("INSERT OR IGNORE INTO news_replies(uid,sub_id,at,addr,name,subject,body,stop) VALUES(?,?,?,?,?,?,?,?)", (uid, s['id'] if s else 0, at, fa, nm[:80], sub[:200], text, int(bool(st))))
         n += 1
-        if st and s['status'] != 'unsub':
+        if st and s and s['status'] != 'unsub':
             again = c.execute("SELECT status,confirmed_at FROM subs WHERE id=?", (s['id'],)).fetchone()
             if again['status'] != 'unsub' and not (again['confirmed_at'] and again['confirmed_at'] > at):   # they did not sign up again after writing stop
                 c.execute("UPDATE subs SET status='unsub', want='', changed_at=? WHERE id=?", (now, s['id']))
@@ -237,12 +251,12 @@ def board(c, A, now):
     c.execute(SQL)
     since = (dt.datetime.strptime(now[:19], '%Y-%m-%d %H:%M:%S') - dt.timedelta(days=DAYS)).strftime('%Y-%m-%d %H:%M:%S')
     by = {}
-    for r in c.execute("SELECT r.*, s.name sname, s.status, s.last_issue, s.email FROM news_replies r JOIN subs s ON s.id=r.sub_id WHERE r.at>=? ORDER BY r.at DESC", (since,)).fetchall():
+    for r in c.execute("SELECT r.*, s.name sname, s.status, s.last_issue, s.email FROM news_replies r LEFT JOIN subs s ON s.id=r.sub_id WHERE r.at>=? ORDER BY r.at DESC", (since,)).fetchall():
         by.setdefault((r['sub_id'], r['addr']), []).append(r)
-    rows, stopped = [], len({r[0] for r in c.execute("SELECT sub_id FROM news_replies WHERE stop=1 AND at>=?", (since,))})
+    rows, stopped = [], len({r[0] for r in c.execute("SELECT CASE sub_id WHEN 0 THEN addr ELSE sub_id END FROM news_replies WHERE stop=1 AND at>=?", (since,))})
     gone = {r[0] for r in c.execute("SELECT id FROM subs WHERE status NOT IN ('confirmed','paused')")}
     for (sid, addr), ms in by.items():
-        if sid in gone: continue
+        if sid in gone or (not sid and any(m['stop'] for m in ms)): continue
         ms = [m for m in ms if m['body'] and not m['stop']]
         if not ms: continue
         day = (dt.datetime.strptime(ms[0]['at'][:19], '%Y-%m-%d %H:%M:%S') - dt.timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')
@@ -256,7 +270,7 @@ def board(c, A, now):
         if not tel:                                                      # the number they gave us themselves on a website form
             q = c.execute("SELECT phone FROM reqs WHERE lower(email)=? AND COALESCE(phone,'')<>'' ORDER BY id DESC LIMIT 1", (addr,)).fetchone()
             tel = phone('+' + re.sub(r'\D', '', q['phone']))[0] if q and len(re.sub(r'\D', '', q['phone'])) > 10 else ''
-        name = first_name(ms[0]['sname'] if addr == ms[0]['email'].lower() else '') or first_name(ms[0]['name'])
+        name = first_name(ms[0]['sname'] if addr == (ms[0]['email'] or '').lower() else '') or first_name(ms[0]['name'])
         beds, cash = bed_count(text), money(text)
         labels = [l for a, l, _ in KINDS if a in k] + h or ['General interest']
         note, metro = [], bool(METRO.search(text))

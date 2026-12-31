@@ -56,7 +56,7 @@ function build(no, opt = {}) {
   const prevF = path.join(opt.out || path.join(ROOT, 'tools/news/out'), String(no - 1).padStart(2, '0'), 'meta.json'), prev = fs.existsSync(prevF) ? JSON.parse(fs.readFileSync(prevF, 'utf8')).prices : {};
   const moved = Object.keys(prices).filter(s => prev[s] && prev[s] !== prices[s]).slice(0, 5);
   // --open: for people who did not sign up. It never says they did, and it stops by a reply, because they have no unsubscribe page.
-  if (opt.open) Object.assign(S.en, S.open);
+  if (opt.open) Object.assign(S.en, JSON.parse(read('tools/news/strings_open.json')));
   const files = {}, subject = {};
   for (const l of OL) {
     const x = S[l], t = T[l], rtl = l === 'ar', st = rtl ? 'right' : 'left', en = rtl ? 'left' : 'right', lx = l === 'en' ? '' : '/' + l;

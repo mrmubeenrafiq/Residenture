@@ -113,6 +113,14 @@ class Flow(unittest.TestCase):
         self.assertEqual(rows['Li']['phone'], '447700900123'); self.assertNotIn('stop@example.com', json.dumps(b)); self.assertNotIn('Nora', json.dumps(b)); self.assertNotIn('code-', json.dumps(b))
     def test_no_readers_means_no_look_in_the_mailbox(self):
         m = types.SimpleNamespace(inbox_all=lambda *a: self.fail('mailbox opened')); self.assertEqual(R.sync(db(), m, NOW), (0, 0))
+    def test_people_who_never_signed_up(self):
+        import tempfile
+        f = tempfile.NamedTemporaryFile('w', suffix='.csv', delete=False); f.write('at,email,issue,status\n2027-01-09T12:00:00,own@example.com,1,200\n2027-01-09T12:00:00,no@example.com,1,204\n2027-01-09T12:00:00,err@example.com,1,ERR 500\n'); f.close()
+        sent = R.reached(f.name); os.unlink(f.name); self.assertEqual(sent, {'own@example.com': '2027-01-09 08:00:00', 'no@example.com': '2027-01-09 08:00:00'}); self.assertEqual(R.reached('/nope'), {})
+        s1 = 'Re: Homes by the water: films and full payment plans'; c = db()
+        mails = [('own@example.com', 'Own Er', s1, 'What is the price of Shahrukhz? WhatsApp +971 50 123 4567'), ('no@example.com', '', s1, 'please stop'), ('own@example.com', '', 'Re: Your unit in Business Bay', 'I want to sell'), ('err@example.com', '', s1, 'price?')]
+        self.assertEqual(R.sync(c, box(*mails), NOW, sent), (2, 0)); b = R.board(c, A, NOW)
+        self.assertEqual([(r['name'], r['phone'], r['project']) for r in b['rows']], [('Own', '971501234567', ['Shahrukhz Residences'])]); self.assertEqual(b['stopped'], 1); self.assertTrue(b['rows'][0]['draft'])
     def test_signed_up_again_after_stop(self):
         c = db(); sub(c, 'a@example.com'); c.execute("UPDATE subs SET confirmed_at='2027-01-09 20:00:00'")
         R.sync(c, box(('a@example.com', '', 'Re: films', 'stop')), NOW); self.assertEqual(c.execute('SELECT status FROM subs').fetchone()[0], 'confirmed')
