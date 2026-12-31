@@ -207,6 +207,17 @@ def msg_req_thanks(r):
             % (first(r['name']), SIGN, stop(r['token'])))
 
 
+INTERIORS = 'website interiors'      # reqs.source of the DPN Interiors form (kind 'interiors' in api/vault.php)
+
+
+def msg_interiors_thanks(r):
+    return ("Thank you for your interior design enquiry",
+            "Dear %s,\n\nThank you for your interior design enquiry. So that our partner design studio can understand your home before they contact you, "
+            "kindly reply with a few details:\n\n1. The rooms or work you need\n2. The area and size of your home\n3. Your budget\n4. When you would like to start\n\n"
+            "If you have a floor plan or photos, please send them too. You can also answer on WhatsApp %s. We share your details with the studio only for this enquiry.%s%s"
+            % (first(r['name']), WA_NO, SIGN, stop(r['token'])))
+
+
 def msg_req_fu(r, n):
     lead = "I hope your search is going well." if n == 1 else "I hope you are well, and I wanted to kindly check in once more."
     return ("Your property search",
@@ -231,8 +242,9 @@ def run():
         if budget <= 0: break
         if not ok_to(r['email']): continue
         if not had(c, 'req_thanks', req=r['id']) and days_since(r['created']) <= 3:
-            s, b = msg_req_thanks(r); out.append(deliver(c, 'req_thanks', r['email'], s, b, req=r['id'])); budget -= 1; continue
+            s, b = (msg_interiors_thanks if r['source'] == INTERIORS else msg_req_thanks)(r); out.append(deliver(c, 'req_thanks', r['email'], s, b, req=r['id'])); budget -= 1; continue
         if not owner_hours: continue
+        if r['source'] == INTERIORS: continue   # the 7 and 30 day notes are about a property search; interior clients are asked by hand, never automatically
         age = days_since(r['created'])
         for n, d in ((1, 7), (2, 30)):
             if r['followups'] < n and age >= d and not r['hot']:
@@ -454,8 +466,10 @@ def intake():
             done.add(key); continue
         if films.ours_to_answer(c, key):      # an answer to the films email is a buyer, not a property
             done.add(key); continue
-        d = parse(body or '')
         pr = pool_row(email)
+        if not pr and c.execute("SELECT 1 FROM reqs WHERE lower(email)=? AND source=?", (email, INTERIORS)).fetchone():
+            done.add(key); continue           # an interior client describing their home, not an owner offering it
+        d = parse(body or '')
         if not pr and not (d.get('type') and (d.get('units') or d.get('beds')) and d.get('price')):
             done.add(key); continue           # not an owner we wrote to, and no clear property: the Reply Desk handles it
         towers = []
