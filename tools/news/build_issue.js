@@ -2,7 +2,7 @@
 //   node tools/news/build_issue.js 1 --open          -> tools/news/out/01-open/en.{html,txt}: the same email for people who did not sign up. Nothing sends this one.
 //   node tools/news/build_issue.js 1                 -> tools/news/out/01/{en,fr,ar,zh,ru}.{html,txt} and meta.json
 // Prices and handover always come from the website; the payment steps, hooks and reasons to buy come from projects.json, and the steps must add up to the plan on the website.
-// Before each issue: compare the projects with the current listings (sources go in tools/offplan_ledger.csv, never in the text), correct the site and projects.json if something moved, then write the day into "checked" of the issue in issues.json and of its two projects in projects.json (without one, the shared day at the top of each file counts).
+// Before each issue: compare the projects with the current listings (sources go in tools/offplan_ledger.csv, never in the text), correct the site and projects.json if something moved, then write the day into "checked" of the issue in issues.json and of its projects in projects.json (without one, the shared day at the top of each file counts).
 // Sending is separate and off by default: see news() in tools/vault/vault_daily.py. {{UNSUB}} and {{HI}} (the greeting, with or without a first name) are filled in per person there.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '../..'), SITE = 'https://dubaipropertynest.com', WA = '971565879150', IMG = SITE + '/dpn-images/news/';
@@ -44,7 +44,7 @@ function build(no, opt = {}) {
   const day = is.checked || cfg.checked;
   for (const s of [is.main, ...is.more]) { const d = (W.p[s] || {}).checked || W.checked; if (d !== day) throw new Error(`${s} was checked on ${d}, issue ${no} on ${day}: check both on the same day`); }
   const get = s => { const x = all.find(p => p.slug === s); if (!x || !x.ad) throw new Error('Not on the off-plan list, or no page of its own: ' + s); if (!x.fp) throw new Error('No price on the site for ' + s); return x; };
-  const more = is.more;
+  const more = opt.open ? is.more.slice(0, 1) : is.more; // up to four projects for people who signed up; the open version stays at two
   for (const s of [is.main, ...more]) { const w = W.p[s], x = get(s); if (!w) throw new Error('No words and payment steps in projects.json for ' + s);
     const sum = k => w.steps.filter(q => k.includes(q[0])).reduce((a, q) => a + q[1], 0), site = /^(\d+)\/(\d+)/.exec(x.p);
     if (sum('bwchp') !== 100) throw new Error(s + ': the payment steps add up to ' + sum('bwchp') + '%');
@@ -90,10 +90,10 @@ function build(no, opt = {}) {
     const head = (s, f) => row(`padding:0 0 6px;font-size:${f}px;line-height:${f + 6}px;font-weight:700;color:#223777`, esc(s));
     const pay = (p, f) => `${T0}${head(x.steps, f + 2)}<tr><td style="padding:4px 0 4px">${bar(p, f > 13 ? 14 : 10)}</td></tr><tr><td>${T0}${stepRows(p, f)}</table></td></tr>${alt(p) ? row('padding:4px 0 0;font-size:13px;line-height:19px;color:#1A1A1A', esc(alt(p))) : ''}${row('padding:4px 0 0;font-size:12px;line-height:17px;color:#4A4A4A', esc(outside(p) ? x.feeo : x.fee))}</table>`;
     const why = (p, f) => `${T0}${head(x[w(p).angle], f + 2)}${row(`padding:0 0 14px;font-size:${f}px;line-height:${f + 8}px;color:#1A1A1A`, esc(w(p).case[l]))}${head(x.loc, f + 2)}${place(p).map(z => row(`padding:0 0 6px;font-size:${f}px;line-height:${f + 8}px;color:#1A1A1A`, esc(z))).join('')}</table>`;
-    // Both projects get the same full block: film, headline, price, payment steps, reason to buy, location, WhatsApp button.
+    // Every project gets the same full block: film, headline, price, payment steps, reason to buy, location, WhatsApp button.
     const block = (p, hi) => `<tr><td>${pic(p, 600)}</td></tr>
 <tr><td class="pad" style="padding:20px 24px 8px">${T0}${hi}<tr><td class="h1" align="${st}" style="padding:8px 0 4px;text-align:${st};font-family:${F};font-size:30px;line-height:37px;font-weight:700;color:#223777">${esc(w(p).hook[l])}</td></tr>${row('padding:0 0 18px;font-size:14px;line-height:20px;color:#4A4A4A', `<span style="font-weight:700;color:#223777">${esc(p.n)}</span><br>${esc(by(p))}`)}<tr><td style="padding:0 0 24px">${gold(p, 36)}</td></tr><tr><td style="padding:0 0 4px">${pay(p, 15)}</td></tr><tr><td class="full" align="${st}" style="padding:18px 0 24px">${btn(waLink(p), x.wa, '#168F4A', '#FFFFFF', '#168F4A')}</td></tr><tr><td>${why(p, 15)}</td></tr><tr><td style="padding:10px 0 0">${T0}${factRows(p, 14)}</table></td></tr>${permit(p)}<tr><td align="${st}" style="padding:12px 0 40px;text-align:${st}">${link(page(p), p.film ? x.watch : x.see)}</td></tr></table></td></tr>`;
-    const week = rest.length ? fill(x.week2, { a: main.n, b: rest[0].n }) : fill(x.week, { n: main.n });
+    const nm = i => rest[i] && rest[i].n, week = rest.length ? fill(x['week' + set.length], { a: main.n, b: nm(0), c: nm(1), d: nm(2) }) : fill(x.week, { n: main.n });
     const social = [['instagram', 'Instagram', 'https://www.instagram.com/dubaipropertynest/'], ['linkedin', 'LinkedIn', 'https://www.linkedin.com/company/dubai-property-nest/'], ['facebook', 'Facebook', 'https://www.facebook.com/profile.php?id=61596986734446'], ['x', 'X', 'https://x.com/DxbPropertyNest']];
     const html = `<!DOCTYPE html>
 <html lang="${l === 'zh' ? 'zh-CN' : l}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><meta name="robots" content="noindex"><meta name="x-apple-disable-message-reformatting"><title>${esc(subject[l])}</title>

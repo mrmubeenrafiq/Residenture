@@ -3,55 +3,43 @@
  "issues": {
   "1": [
    "palm-central-private-residences",
-   "shahrukhz-residences"
-  ],
-  "2": [
-   "azizi-milan",
-   "azizi-venice"
-  ],
-  "3": [
-   "bugatti-residences",
-   "mercedes-benz-places"
-  ],
-  "4": [
-   "tilal-binghatti",
-   "greenz-by-danube"
-  ],
-  "5": [
-   "golf-vale",
-   "damac-islands-phase-2"
-  ],
-  "6": [
-   "damac-district",
-   "creek-views-iv"
-  ],
-  "7": [
-   "eden-house-the-park",
-   "greencrest"
-  ],
-  "8": [
+   "shahrukhz-residences",
    "chelsea-residences-final-tower",
    "oceanz"
   ],
-  "9": [
-   "the-wilds",
-   "the-willows-sobha-sanctuary"
+  "2": [
+   "azizi-milan",
+   "azizi-venice",
+   "provenza-residences",
+   "creek-views-iv"
   ],
-  "10": [
+  "3": [
+   "bugatti-residences",
+   "mercedes-benz-places",
    "six-senses-residences",
    "burj-binghatti-jacob-and-co-residences"
   ],
-  "11": [
+  "4": [
+   "tilal-binghatti",
+   "greenz-by-danube",
    "palm-springs",
    "azizi-florence"
   ],
-  "12": [
-   "provenza-residences",
-   "damac-riverside-views"
-  ],
-  "13": [
+  "5": [
+   "golf-vale",
+   "damac-islands-phase-2",
    "lagoons-valencia",
    "the-grounds-by-aldar"
+  ],
+  "6": [
+   "eden-house-the-park",
+   "greencrest",
+   "the-wilds",
+   "the-willows-sobha-sanctuary"
+  ],
+  "7": [
+   "damac-district",
+   "damac-riverside-views"
   ]
  },
  "p": {

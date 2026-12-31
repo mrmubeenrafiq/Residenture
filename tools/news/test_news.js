@@ -4,7 +4,7 @@ const ROOT = path.resolve(__dirname, '../..'), { build, projects } = require('./
 const W = JSON.parse(fs.readFileSync(path.join(__dirname, 'projects.json'), 'utf8')), num = s => +s.replace(/[^\d]/g, '');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), out = fs.mkdtempSync(path.join(os.tmpdir(), 'news-')), all = projects(), seen = new Set();
 for (const is of cfg.issues) {
-  const r = build(is.no, { out }), slugs = r.meta.projects, set = slugs.map(s => all.find(x => x.slug === s)); assert(slugs.length <= 2, 'issue ' + is.no + ': two projects at most'); slugs.forEach(s => { assert(!seen.has(s), s + ' is in two issues'); seen.add(s); });
+  const r = build(is.no, { out }), slugs = r.meta.projects, set = slugs.map(s => all.find(x => x.slug === s)); assert(slugs.length <= 4, 'issue ' + is.no + ': four projects at most'); slugs.forEach(s => { assert(!seen.has(s), s + ' is in two issues'); seen.add(s); });
   for (const l of ['en', 'fr', 'ar', 'zh', 'ru']) {
     const h = r.files[l].html, t = r.files[l].txt, w = `issue ${is.no} ${l}: `;
     assert(h.includes('{{UNSUB}}') && t.includes('{{UNSUB}}'), w + 'stop link'); assert(!/undefined|NaN|\[PRICE|\u2014/.test(h + t), w + 'gap or long dash');
@@ -28,6 +28,7 @@ assert.throws(() => build(1, { write: false, words: { ...W, checked: '2026-01-01
 const pages = all.filter(x => x.ad); for (const x of pages) { assert(seen.has(x.slug), x.n + ' is in no issue'); assert.strictEqual(read(x.page + '/index.html').split('<!--films-->').length, 2, x.page + ' needs the sign-up box once (node tools/news/add_signup.js)'); }
 const sum = () => pages.map(x => read(x.page + '/index.html')).join('') + read('index.html'); const a = sum();
 const op = require('./build_issue').build(1, { write: false, open: true }).files.en; for (const v of [op.html, op.txt]) { assert(!/signed up for our|confirmed by email|UNSUB|friend/.test(v), 'the open version must not say they signed up'); assert(/reply STOP/.test(v)); }
+assert.strictEqual(require('./build_issue').build(1, { write: false, open: true }).meta.projects.length, 2, 'the open version keeps its two projects');
 execFileSync('node', [path.join(__dirname, 'add_signup.js')], { cwd: ROOT }); assert.strictEqual(sum(), a, 'add_signup.js must change nothing on a second run');
 require('../test_no_sources.js').check(); // never say where our data came from
 console.log(`ok: ${cfg.issues.length} issues, 5 languages, ${pages.length} project pages`);

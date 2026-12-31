@@ -1,5 +1,5 @@
 {
- "about": "Off-plan films by email. One issue = two projects, each with its film and full payment plan: 'main' first, then the one in 'more'. Names are from the off-plan list (last part of /off-plan/<name>/). 'address' is printed in the footer: marketing emails to the USA must print a postal address. 'checked' inside an issue is the day its prices and payment plans were compared with the current listing; without it the shared 'checked' counts.",
+ "about": "Off-plan films by email. One issue = up to four projects, each with its film and full payment plan: 'main' first, then the ones in 'more'. Names are from the off-plan list (last part of /off-plan/<name>/). 'address' is printed in the footer: marketing emails to the USA must print a postal address. 'checked' inside an issue is the day its prices and payment plans were compared with the current listing; without it the shared 'checked' counts.",
  "address": "Office 101, Mardoof Building, Al Safa 1, Dubai, UAE",
  "checked": "2026-12-27",
  "homes": {
@@ -61,7 +61,9 @@
    "no": 1,
    "main": "palm-central-private-residences",
    "more": [
-    "shahrukhz-residences"
+    "shahrukhz-residences",
+    "chelsea-residences-final-tower",
+    "oceanz"
    ],
    "theme": {
     "en": "Homes by the water",
@@ -84,7 +86,9 @@
    "no": 2,
    "main": "azizi-milan",
    "more": [
-    "azizi-venice"
+    "azizi-venice",
+    "provenza-residences",
+    "creek-views-iv"
    ],
    "theme": {
     "en": "Lower starting prices",
@@ -106,7 +110,9 @@
    "no": 3,
    "main": "bugatti-residences",
    "more": [
-    "mercedes-benz-places"
+    "mercedes-benz-places",
+    "six-senses-residences",
+    "burj-binghatti-jacob-and-co-residences"
    ],
    "theme": {
     "en": "Homes with famous names",
@@ -128,7 +134,9 @@
    "no": 4,
    "main": "tilal-binghatti",
    "more": [
-    "greenz-by-danube"
+    "greenz-by-danube",
+    "palm-springs",
+    "azizi-florence"
    ],
    "theme": {
     "en": "Room for the family",
@@ -150,7 +158,9 @@
    "no": 5,
    "main": "golf-vale",
    "more": [
-    "damac-islands-phase-2"
+    "damac-islands-phase-2",
+    "lagoons-valencia",
+    "the-grounds-by-aldar"
    ],
    "theme": {
     "en": "Golf and lagoons",
@@ -170,31 +180,11 @@
   },
   {
    "no": 6,
-   "main": "damac-district",
-   "more": [
-    "creek-views-iv"
-   ],
-   "theme": {
-    "en": "A first home in Dubai",
-    "fr": "Un premier logement à Dubaï",
-    "ar": "منزلكم الأول في دبي",
-    "zh": "在迪拜的第一套房",
-    "ru": "Первый дом в Дубае"
-   },
-   "tip": {
-    "en": "Compare homes by price per square foot, not only by total price. We are glad to work it out for you.",
-    "fr": "Comparez les logements au prix par pied carré, pas seulement au prix total. Nous faisons volontiers le calcul pour vous.",
-    "ar": "قارنوا المنازل بسعر القدم المربعة، وليس بالسعر الإجمالي فقط. يسعدنا أن نحسبه لكم.",
-    "zh": "比较房源时请看每平方英尺的单价，而不只是总价。我们很乐意为您计算。",
-    "ru": "Сравнивайте цену за квадратный фут, а не только общую сумму. Мы с радостью посчитаем для вас."
-   },
-   "market": "blue"
-  },
-  {
-   "no": 7,
    "main": "eden-house-the-park",
    "more": [
-    "greencrest"
+    "greencrest",
+    "the-wilds",
+    "the-willows-sobha-sanctuary"
    ],
    "theme": {
     "en": "Close to the green",
@@ -213,136 +203,26 @@
    "market": "deals"
   },
   {
-   "no": 8,
-   "main": "chelsea-residences-final-tower",
-   "more": [
-    "oceanz"
-   ],
-   "theme": {
-    "en": "Sea views from Maritime City",
-    "fr": "Vue mer depuis Maritime City",
-    "ar": "إطلالات بحرية من Maritime City",
-    "zh": "Maritime City海景住宅",
-    "ru": "Виды на море из Maritime City"
-   },
-   "tip": {
-    "en": "With a post-handover plan, some payments continue after you get the keys. Ask how many months.",
-    "fr": "Avec un plan après livraison, une partie des paiements continue après la remise des clés. Demandez combien de mois.",
-    "ar": "في خطط السداد بعد التسليم، تستمر بعض الدفعات بعد استلام المفاتيح. اسألوا عن عدد الأشهر.",
-    "zh": "交房后付款计划表示拿到钥匙后仍需继续付款。请询问持续多少个月。",
-    "ru": "При оплате после сдачи часть платежей продолжается и после получения ключей. Спросите, сколько месяцев."
-   },
-   "market": "air"
-  },
-  {
-   "no": 9,
-   "main": "the-wilds",
-   "more": [
-    "the-willows-sobha-sanctuary"
-   ],
-   "theme": {
-    "en": "Space and privacy",
-    "fr": "Espace et intimité",
-    "ar": "مساحة وخصوصية",
-    "zh": "空间与私密",
-    "ru": "Простор и уединение"
-   },
-   "tip": {
-    "en": "Foreign buyers can own freehold homes in set areas. Check the area first, then choose the home.",
-    "fr": "Les acheteurs étrangers peuvent être pleinement propriétaires dans des zones définies. Vérifiez d’abord la zone, puis choisissez le logement.",
-    "ar": "يمكن للمشترين الأجانب التملك الحر في مناطق محددة. تأكدوا من المنطقة أولاً، ثم اختاروا المنزل.",
-    "zh": "外国买家可在指定区域拥有永久产权。请先确认区域，再选择房屋。",
-    "ru": "Иностранные покупатели могут владеть жильём в определённых районах. Сначала проверьте район, потом выбирайте дом."
-   },
-   "market": "pop"
-  },
-  {
-   "no": 10,
-   "main": "six-senses-residences",
-   "more": [
-    "burj-binghatti-jacob-and-co-residences"
-   ],
-   "theme": {
-    "en": "High above the city",
-    "fr": "Au-dessus de la ville",
-    "ar": "فوق المدينة",
-    "zh": "高居城市之上",
-    "ru": "Высоко над городом"
-   },
-   "tip": {
-    "en": "A higher floor usually costs more. Ask for the price of the same home on two different floors, then decide if the view is worth it to you.",
-    "fr": "Un étage élevé coûte en général plus cher. Demandez le prix du même logement à deux étages différents, puis voyez si la vue le vaut pour vous.",
-    "ar": "الطابق الأعلى يكلف عادةً أكثر. اطلبوا سعر المنزل نفسه في طابقين مختلفين، ثم قرروا إن كانت الإطلالة تستحق ذلك.",
-    "zh": "楼层越高，价格通常越高。请先问同一户型在两个不同楼层的价格，再决定景观是否值得。",
-    "ru": "Чем выше этаж, тем обычно выше цена. Спросите цену одной и той же квартиры на двух этажах и решите, стоит ли вид этих денег."
-   },
-   "market": "blue"
-  },
-  {
-   "no": 11,
-   "main": "palm-springs",
-   "more": [
-    "azizi-florence"
-   ],
-   "theme": {
-    "en": "A house of your own",
-    "fr": "Une maison à vous",
-    "ar": "منزل مستقل لكم",
-    "zh": "属于自己的独立住宅",
-    "ru": "Собственный дом"
-   },
-   "tip": {
-    "en": "Compare the plot size as well as the house size. Two homes with the same number of bedrooms can have very different outdoor space.",
-    "fr": "Comparez la taille du terrain autant que celle de la maison. Deux maisons avec le même nombre de chambres peuvent avoir des extérieurs très différents.",
-    "ar": "قارنوا مساحة الأرض وليس مساحة المنزل فقط. قد يختلف الفناء الخارجي كثيراً بين منزلين بعدد غرف النوم نفسه.",
-    "zh": "除了房屋面积，也请比较地块面积。卧室数量相同的两套房，户外空间可能相差很大。",
-    "ru": "Сравнивайте не только площадь дома, но и площадь участка. У двух домов с одинаковым числом спален двор может быть очень разным."
-   },
-   "market": "deals"
-  },
-  {
-   "no": 12,
-   "main": "provenza-residences",
+   "no": 7,
+   "main": "damac-district",
    "more": [
     "damac-riverside-views"
    ],
    "theme": {
-    "en": "One and two bedroom homes",
-    "fr": "Logements d’une et deux chambres",
-    "ar": "منازل بغرفة وغرفتي نوم",
-    "zh": "一居和两居住宅",
-    "ru": "Квартиры с одной и двумя спальнями"
+    "en": "A first home in Dubai",
+    "fr": "Un premier logement à Dubaï",
+    "ar": "منزلكم الأول في دبي",
+    "zh": "在迪拜的第一套房",
+    "ru": "Первый дом в Дубае"
    },
    "tip": {
-    "en": "Size on a price list often includes the balcony. Ask for the indoor size and the balcony size separately.",
-    "fr": "La surface indiquée sur une liste de prix comprend souvent le balcon. Demandez séparément la surface intérieure et celle du balcon.",
-    "ar": "غالباً ما تشمل المساحة في قائمة الأسعار الشرفة. اطلبوا المساحة الداخلية ومساحة الشرفة كلاً على حدة.",
-    "zh": "价格单上的面积通常包含阳台。请分别询问室内面积和阳台面积。",
-    "ru": "Площадь в прайс-листе часто включает балкон. Спросите отдельно площадь комнат и площадь балкона."
+    "en": "Compare homes by price per square foot, not only by total price. We are glad to work it out for you.",
+    "fr": "Comparez les logements au prix par pied carré, pas seulement au prix total. Nous faisons volontiers le calcul pour vous.",
+    "ar": "قارنوا المنازل بسعر القدم المربعة، وليس بالسعر الإجمالي فقط. يسعدنا أن نحسبه لكم.",
+    "zh": "比较房源时请看每平方英尺的单价，而不只是总价。我们很乐意为您计算。",
+    "ru": "Сравнивайте цену за квадратный фут, а не только общую сумму. Мы с радостью посчитаем для вас."
    },
-   "market": "air"
-  },
-  {
-   "no": 13,
-   "main": "lagoons-valencia",
-   "more": [
-    "the-grounds-by-aldar"
-   ],
-   "theme": {
-    "en": "Start with 5%",
-    "fr": "Commencer avec 5 %",
-    "ar": "ابدأوا بنسبة 5%",
-    "zh": "从 5% 开始",
-    "ru": "Начните с 5%"
-   },
-   "tip": {
-    "en": "A small first payment is only the start. Before you book, write down the date and amount of every payment that follows.",
-    "fr": "Un petit premier paiement n’est que le début. Avant de réserver, notez la date et le montant de chaque paiement suivant.",
-    "ar": "الدفعة الأولى الصغيرة هي البداية فقط. قبل الحجز، دوّنوا تاريخ ومبلغ كل دفعة تليها.",
-    "zh": "首付低只是开始。预订前，请记下之后每一笔付款的日期和金额。",
-    "ru": "Небольшой первый платёж: это только начало. До бронирования запишите дату и сумму каждого следующего платежа."
-   },
-   "market": "pop"
+   "market": "blue"
   }
  ]
 }

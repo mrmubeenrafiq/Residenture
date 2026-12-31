@@ -176,14 +176,14 @@
    "steps": [["b", 20], ["c", 40], ["h", 40]],
    "grow": ["air"]
   },
-  "chelsea-residences-final-tower": {
+  "chelsea-residences-final-tower": {"checked": "2026-12-31",
    "angle": "invest",
    "hook": {"en": "Sea views and the Chelsea FC name, in the last tower", "fr": "Vue sur la mer et le nom Chelsea FC, dans la dernière tour", "ar": "إطلالات بحرية واسم تشيلسي في البرج الأخير", "zh": "海景与切尔西之名，最后一栋大楼", "ru": "Вид на море и имя Chelsea FC, последняя башня"},
    "case": {"en": "This is the final tower of the collection, so there is no next one to wait for. You start with 5%, and the club's name is one that football fans know worldwide.", "fr": "C'est la dernière tour de la collection : il n'y en aura pas d'autre à attendre. Vous commencez avec 5 %, et le nom du club est connu des supporters du monde entier.", "ar": "هذا البرج الأخير في المجموعة، ولا يوجد برج بعده لتنتظروه. تبدأون بنسبة 5%، واسم النادي يعرفه عشاق كرة القدم في العالم.", "zh": "这是该系列的最后一栋，之后不再有下一栋。5% 即可起步，而切尔西是全球球迷熟知的名字。", "ru": "Это последняя башня коллекции, следующей уже не будет. Начать можно с 5%, а имя клуба знают болельщики по всему миру."},
    "steps": [["b", 5], ["c", 55], ["h", 40]],
    "grow": ["sea"]
   },
-  "oceanz": {
+  "oceanz": {"checked": "2026-12-31",
    "angle": "invest",
    "hook": {"en": "One home left on the list, furnished with Tonino Lamborghini Casa", "fr": "Un seul logement restant sur la liste, meublé par Tonino Lamborghini Casa", "ar": "منزل واحد باقٍ في القائمة، بأثاث Tonino Lamborghini Casa", "zh": "清单上仅剩一套，Tonino Lamborghini Casa 家具", "ru": "В списке осталась одна квартира, с мебелью Tonino Lamborghini Casa"},
    "case": {"en": "The list shows a single home, a furnished 1 bedroom by the sea. The interiors are by Tonino Lamborghini Casa, and a plan with payments after the keys is offered too.", "fr": "La liste ne montre plus qu'un logement : un 1 chambre meublé au bord de la mer. L'intérieur est signé Tonino Lamborghini Casa, et un plan avec paiements après les clés est aussi proposé.", "ar": "القائمة تعرض منزلاً واحداً: غرفة نوم مفروشة قرب البحر. التصميم الداخلي من Tonino Lamborghini Casa، وتتوفر أيضاً خطة بدفعات بعد المفاتيح.", "zh": "清单上只剩一套海边一居室，配齐家具。室内由 Tonino Lamborghini Casa 设计，也提供交房后付款的方案。", "ru": "В списке одна квартира: меблированная, с 1 спальней, у моря. Интерьеры от Tonino Lamborghini Casa, есть и план с платежами после ключей."},
