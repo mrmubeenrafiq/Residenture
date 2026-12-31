@@ -36,7 +36,7 @@ function answers() {
     const built = w.built ? `At the last inspection, in ${MON[+w.built[1].slice(5, 7) - 1]} ${w.built[1].slice(0, 4)}, it was ${w.built[0]}% built.` : '';
     p[x.slug] = { n: x.n, by: x.d, area: x.l, url: SITE + x.ad, from, homes: /\d/.test(x.t) ? x.t : (cfg.homes[x.slug] || {}).en || x.t, // the website's own words, without the newsletter's "one left"
       handover: x.h, steps, alt, built,
-      note: x.so ? S.from1 : /Not yet published/.test(x.fs) ? S.launch : '', loc: w.loc ? w.loc.en : x.where, why: w.case.en,
+      note: x.so ? S.from1 : /Not yet published/.test(x.fs) ? S.launch : '', loc: !w.loc ? x.where : w.metro ? w.loc.en.replace('the metro', w.metro + ' metro station') : w.loc.en, metro: !!w.metro, why: w.case.en,
       fee: /Sharjah/.test(x.l) ? 'Registration and admin fees are extra.' : 'The 4% Dubai Land Department fee and admin fees are extra.', alias: ALIAS[x.slug] };
   }
   const issues = {}; for (const i of cfg.issues) issues[i.no] = [i.main, ...i.more];

@@ -77,8 +77,20 @@ class Drafts(unittest.TestCase):
                     self.assertIn(x['n'], d); self.assertIn(x['url'], d); self.assertTrue(d.startswith('Hi Sara,')); self.assertTrue(d.endswith('Dubai Property Nest'))
                     self.assertNotRegex(d, r'(?i)reelly|bayut|property finder|sources?:|checked|None|undefined|\u2014|\u2013|happy to|guarantee')
                     if 'price' in k or not k: self.assertIn(R.aed(x['from']), d)
-                    self.assertEqual('send me your number' in d, not tel)
+                    self.assertEqual('send me your WhatsApp number' in d, not tel); self.assertIn(R.MINE, d)
+                    self.assertEqual('video call' in d, k == ['view'])
     def test_size_not_there(self): self.assertIn('no 3 bed home in this project', R.draft('', ['oceanz'], ['homes'], [], A, 3)); self.assertNotIn('There is no', R.draft('', ['oceanz'], ['homes'], [], A, 1))
+    def test_general_interest_gives_everything(self):
+        d = R.draft('Mei', ['palm-central-private-residences'], [], [], A)
+        for w in ('Price: ', 'Homes: ', 'Payment plan', 'Handover: ', 'Location: ', 'Film and details: '): self.assertIn(w, d)
+    def test_metro(self):
+        self.assertIn('about 16 minutes from Life Pharmacy metro station', R.draft('', ['palm-central-private-residences'], ['handover', 'place'], [], A, metro=True))
+        self.assertIn('I will check the exact distance', R.draft('', ['six-senses-residences'], ['place'], [], A, metro=True))
+        for s, x in A['p'].items(): self.assertEqual(x['metro'], 'metro station' in x['loc'] and 'minutes' in x['loc'], s)      # a distance we have, or an honest "I will check"
+    def test_developer_date_wins(self): self.assertIn('expected in 2029', R.draft('', ['six-senses-residences'], ['handover'], [], A))
+    def test_number_without_whatsapp(self):
+        d = R.draft('Daniel', ['six-senses-residences'], ['view'], [], A, None, False, False, '+447700900123')
+        self.assertIn('could not reach you on WhatsApp on +447700900123', d); self.assertIn('number that works on WhatsApp', d); self.assertIn(R.MINE, d)
     def test_hard_question(self): self.assertIn('come back to you', R.draft('', ['oceanz'], [], ['Mortgage'], A))
 
 
@@ -97,6 +109,7 @@ class Flow(unittest.TestCase):
         b = R.board(c, A, NOW); rows = {r['name']: r for r in b['rows']}
         self.assertEqual(set(rows), {'Sara', 'Omar', 'Li'}); self.assertEqual((b['stopped'], b['readers']), (3, 4))
         self.assertEqual(rows['Sara']['project'], ['Six Senses Residences']); self.assertEqual(rows['Sara']['phone'], '971501234567'); self.assertEqual(rows['Omar']['phone'], ''); self.assertEqual(rows['Omar']['project'], ['Palm Central Private Residences'])
+        self.assertIn('+971501234567', rows['Sara']['draft_email']); self.assertEqual(rows['Omar']['draft_email'], '')
         self.assertEqual(rows['Li']['phone'], '447700900123'); self.assertNotIn('stop@example.com', json.dumps(b)); self.assertNotIn('Nora', json.dumps(b)); self.assertNotIn('code-', json.dumps(b))
     def test_no_readers_means_no_look_in_the_mailbox(self):
         m = types.SimpleNamespace(inbox_all=lambda *a: self.fail('mailbox opened')); self.assertEqual(R.sync(db(), m, NOW), (0, 0))

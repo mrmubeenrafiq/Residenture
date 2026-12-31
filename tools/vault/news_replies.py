@@ -151,8 +151,12 @@ def part(kind, x, priced=False):
     if kind == 'place': return 'Location: ' + x['loc']
 
 
-def draft(name, projects, kinds, hard, A, beds=None, has_phone=False):
-    """The ready answer in the owner's voice, from the figures on our own off-plan pages."""
+METRO = re.compile(r"\bmetro\b|\bmétro\b|مترو|地铁|метро", re.I)
+
+
+def draft(name, projects, kinds, hard, A, beds=None, has_phone=False, metro=False, tried=''):
+    """The ready answer in the owner's voice, from the figures on our own off-plan pages.
+    metro: they asked about the metro. tried: the number they gave that has no WhatsApp, for the email that asks for a working one."""
     P = [A['p'][s] for s in projects[:3]]
     names = ' and '.join([', '.join(x['n'] for x in P[:-1]), P[-1]['n']]) if len(P) > 1 else P[0]['n']
     out = ['Hi ' + name + ',' if name else 'Hello,']
@@ -160,23 +164,27 @@ def draft(name, projects, kinds, hard, A, beds=None, has_phone=False):
         out += ['Thank you for your question about ' + names + '. I want to give you an exact answer, so I will check it and come back to you.']
     else:
         out += ['Thank you for your message about ' + names + '.']
+    if 'view' in kinds: out.append('It will be my pleasure to explain everything to you on a video call. Which day and time suits you? If you prefer, we can also speak by phone or meet in Dubai.')
     show = [k for k in ('price', 'homes', 'plan', 'handover', 'place') if k in kinds]
-    if not kinds and not hard or kinds == ['view']: show = ['price', 'homes', 'handover'] if len(P) > 1 or kinds == ['view'] else ['price', 'homes', 'plan', 'handover']
+    if not kinds and not hard or kinds == ['view']: show = ['price', 'homes', 'handover'] if len(P) > 1 or kinds == ['view'] else ['price', 'homes', 'plan', 'handover', 'place']
     if 'price' in show and 'homes' not in show and len(P) == 1: show.insert(1, 'homes')
     none = beds is not None and len(P) == 1 and bed_range(P[0]['homes']) and beds not in bed_range(P[0]['homes'])
     for x in P:
         if len(P) > 1: out.append(x['n'])
         if not kinds and not hard and len(P) == 1: out.append(x['why'])
         out += [part(k, x, 'price' in show) for k in show]
+        if metro and not x['metro']: out.append('Metro: I will check the exact distance to the nearest station and send it to you.')
         if none:
             out.append('There is no %s in this project. I can show you others in Dubai that have one, if you wish.' % ('studio' if beds == 0 else '%d bed home' % beds))
         out.append('Film and details: ' + x['url'])
     if kinds and hard: out.append('For your question on ' + ' and '.join(h[0].lower() + h[1:] for h in hard) + ', I will check it and send you an exact answer.')
-    if 'view' in kinds: out.append('We can speak by phone or video call, or meet in Dubai. Which day and time suits you?')
-    elif none: pass
+    if 'view' in kinds or none: pass
     elif 'homes' in kinds or 'price' in kinds or not kinds and not hard: out.append('Which home size suits you? I will send you what is open now, with the floor plans.')
     elif 'plan' in kinds: out.append('Tell me the home size you like and I will send you the plan for that exact home.')
-    if not has_phone: out.append('If WhatsApp is easier for you, send me your number, or message me on ' + MINE + '.')
+    why = 'so I can confirm the time of our call with you' if 'view' in kinds else 'so I can send you the floor plans and answer you faster'
+    if tried: out.append('I could not reach you on WhatsApp on ' + tried + '. Please send me a number that works on WhatsApp, with the country code, ' + why + '. You can also message me on my WhatsApp: ' + MINE + '.')
+    elif not has_phone: out.append('Please send me your WhatsApp number, with the country code, ' + why + '. You can also message me on my WhatsApp: ' + MINE + '.')
+    else: out.append('My WhatsApp is ' + MINE + '. Message me there at any time.')
     out.append('Mubeen Rafiq\nDubai Property Nest')
     return '\n\n'.join(out)
 
@@ -251,7 +259,8 @@ def board(c, A, now):
         name = first_name(ms[0]['sname'] if addr == ms[0]['email'].lower() else '') or first_name(ms[0]['name'])
         beds, cash = bed_count(text), money(text)
         labels = [l for a, l, _ in KINDS if a in k] + h or ['General interest']
-        note = []
+        note, metro = [], bool(METRO.search(text))
+        if metro and [s for s in P[:3] if not A['p'][s]['metro']]: note.append('Read first: the metro distance is not confirmed yet')
         if h: note.append('Read first: ' + ', '.join(h).lower() + ' needs your own answer')
         elif not k and re.search(r'[?؟？]', text): note.append('Read first: the question is not one of the usual ones')
         if SOFT.search(plain(text)): note.append('Read first: they may not be interested')
@@ -259,7 +268,8 @@ def board(c, A, now):
         if odd and not tel: note.append('They wrote ' + odd + ', no country code')
         if re.search(r'[\u0400-\u04ff\u0600-\u06ff\u4e00-\u9fff]', text): note.append('Not written in English')
         rows.append({'at': ms[0]['at'], 'name': name or 'Reader', 'project': [A['p'][s]['n'] for s in P[:3]], 'named': named, 'asks': labels, 'said': re.sub(r'\s+', ' ', ms[0]['body'])[:240],
-                     'phone': tel, 'email': addr, 'subject': 'Re: ' + re.sub(r'^\s*(?:re\s*:\s*)+', '', ms[0]['subject'], flags=re.I), 'note': note, 'draft': draft(name, P, k, h, A, beds, bool(tel))})
+                     'phone': tel, 'email': addr, 'subject': 'Re: ' + re.sub(r'^\s*(?:re\s*:\s*)+', '', ms[0]['subject'], flags=re.I), 'note': note, 'draft': draft(name, P, k, h, A, beds, bool(tel), metro),
+                     'draft_email': draft(name, P, k, h, A, beds, False, metro, '+' + tel) if tel else ''})
     readers = sum('offplan' in topics(r['topics']) for r in c.execute("SELECT topics FROM subs WHERE status IN ('confirmed','paused')"))
     last = c.execute("SELECT subject, SUM(status LIKE '2%') n, MAX(at) at FROM outbox WHERE kind='news' GROUP BY subject ORDER BY MAX(at) DESC LIMIT 1").fetchone()
     return {'rows': rows, 'stopped': stopped, 'readers': readers, 'prices': A['checked'],

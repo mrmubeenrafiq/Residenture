@@ -3,38 +3,31 @@
  "issues": {
   "1": [
    "palm-central-private-residences",
-   "shahrukhz-residences",
-   "six-senses-residences"
+   "shahrukhz-residences"
   ],
   "2": [
    "azizi-milan",
-   "azizi-venice",
-   "provenza-residences"
+   "azizi-venice"
   ],
   "3": [
    "bugatti-residences",
-   "mercedes-benz-places",
-   "burj-binghatti-jacob-and-co-residences"
+   "mercedes-benz-places"
   ],
   "4": [
    "tilal-binghatti",
-   "greenz-by-danube",
-   "palm-springs"
+   "greenz-by-danube"
   ],
   "5": [
    "golf-vale",
-   "damac-islands-phase-2",
-   "lagoons-valencia"
+   "damac-islands-phase-2"
   ],
   "6": [
    "damac-district",
-   "creek-views-iv",
-   "damac-riverside-views"
+   "creek-views-iv"
   ],
   "7": [
    "eden-house-the-park",
-   "greencrest",
-   "the-willows-sobha-sanctuary"
+   "greencrest"
   ],
   "8": [
    "chelsea-residences-final-tower",
@@ -42,7 +35,22 @@
   ],
   "9": [
    "the-wilds",
-   "azizi-florence",
+   "the-willows-sobha-sanctuary"
+  ],
+  "10": [
+   "six-senses-residences",
+   "burj-binghatti-jacob-and-co-residences"
+  ],
+  "11": [
+   "palm-springs",
+   "azizi-florence"
+  ],
+  "12": [
+   "provenza-residences",
+   "damac-riverside-views"
+  ],
+  "13": [
+   "lagoons-valencia",
    "the-grounds-by-aldar"
   ]
  },
@@ -64,6 +72,7 @@
    "built": "",
    "note": "Guide price, not yet published by the developer.",
    "loc": "Between Dubai Silicon Oasis and Academic City, about 5 minutes from each and 20 from Downtown Dubai.",
+   "metro": false,
    "why": "Three and four bedroom homes in a new green community with a central park, trails and planned schools. You book with 5% and pay 40% with the keys.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -88,6 +97,7 @@
    "built": "",
    "note": "Phase 1 starting price. Phase 1 has sold out and phase 2 can differ.",
    "loc": "Hessyan First sits between the Jebel Ali coast and Sheikh Zayed Road, close to Palm Jebel Ali, Ibn Battuta and Expo City Dubai.",
+   "metro": false,
    "why": "Nakheel, the developer of Palm Jumeirah, plans a park, a country club and a racquet club here. The first 60% is split into small steps until handover.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -111,7 +121,8 @@
    "alt": "Another plan: 20% on booking, 40% while it is built, 40% with the keys.",
    "built": "",
    "note": "",
-   "loc": "On Palm Jebel Ali: about 16 minutes from the metro, 24 from Al Maktoum airport and Expo City, and 25 from Dubai Marina.",
+   "loc": "On Palm Jebel Ali: about 16 minutes from Life Pharmacy metro station, 24 from Al Maktoum airport and Expo City, and 25 from Dubai Marina.",
+   "metro": true,
    "why": "Beachfront is always limited, and this collection is just three low-rise buildings above a private beach. Nakheel, the developer of Palm Jumeirah, adds an infinity pool, padel courts and beach volleyball.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -136,6 +147,7 @@
    "built": "",
    "note": "",
    "loc": "Dubai Maritime City is a peninsula between Port Rashid and Bur Dubai, a short drive from Downtown, DIFC and the cruise terminal.",
+   "metro": false,
    "why": "You move in first and keep paying later: 40% of the price is spread over 30 months after handover. The home comes fully furnished, with a cinema, padel and a kids' water park in the building.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -164,6 +176,7 @@
    "built": "",
    "note": "",
    "loc": "DAMAC Lagoons is off Hessa Street and Sheikh Mohammed Bin Zayed Road in Dubailand, near Motor City and Arabian Ranches.",
+   "metro": false,
    "why": "One of the smallest first payments on our list: 5% to book. After that it is mostly 5% every three months, so you can plan each step.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -189,6 +202,7 @@
    "built": "",
    "note": "",
    "loc": "The community is close to Sharjah International Airport and University City, with quick links to Dubai by road.",
+   "metro": false,
    "why": "10% to book and small steps of 5% while it is built. The other 70% waits until your house is complete. Homes come furnished, with a private pool and a maid's room.",
    "fee": "Registration and admin fees are extra.",
    "alias": [
@@ -212,6 +226,7 @@
    "built": "",
    "note": "",
    "loc": "Dubai Maritime City sits between Port Rashid and Bur Dubai, a short drive from Downtown Dubai and DIFC.",
+   "metro": false,
    "why": "This is the final tower of the collection, so there is no next one to wait for. You start with 5%, and the club's name is one that football fans know worldwide.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -235,6 +250,7 @@
    "built": "",
    "note": "",
    "loc": "Al Rowaiyah is on Sheikh Mohammed Bin Zayed Road (E311), with fast links to Academic City, Silicon Oasis and the airport.",
+   "metro": false,
    "why": "Four to seven bedrooms, so the whole family fits under one roof. Lagoons, a man-made beach and parks sit inside the gates.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -258,6 +274,7 @@
    "built": "",
    "note": "",
    "loc": "Greenz is near Academic City and Al Warsan, beside Dubai International City, with access to Emirates Road and Sheikh Mohammed Bin Zayed Road.",
+   "metro": false,
    "why": "10% to book, then 40% of the price is spread over 30 months after handover. Every house comes fully furnished and has a rooftop garden.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -281,6 +298,7 @@
    "built": "",
    "note": "",
    "loc": "Sobha Sanctuary is in Al Yufrah, south of Dubai, with links to Al Maktoum Airport and Expo City Dubai.",
+   "metro": false,
    "why": "Four bedrooms, a private garden and a community with a beach lagoon and its own mall. 60% is paid until handover and 40% with the keys.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -305,6 +323,7 @@
    "built": "",
    "note": "",
    "loc": "Al Jaddaf sits on Dubai Creek next to Healthcare City, close to Downtown Dubai and DXB airport.",
+   "metro": false,
    "why": "10% to book, and half of the price only when you get the keys. Al Jaddaf metro station is close by, and there are three rooftop infinity pools.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -329,6 +348,7 @@
    "built": "",
    "note": "",
    "loc": "Dubai Hills Estate is between Al Khail Road and Umm Suqeim Street, with easy links to Downtown Dubai and Dubai Marina.",
+   "metro": false,
    "why": "10% to book, then steps of 10% you can plan ahead. Emaar, the developer of Burj Khalifa, builds it in Dubai Hills Estate, a community that already works day to day.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -353,6 +373,7 @@
    "built": "",
    "note": "",
    "loc": "Emaar South is next to Al Maktoum International Airport and Expo City Dubai in Dubai South.",
+   "metro": false,
    "why": "10% to book, then seven steps of 10% while it is built. Emaar, the developer of Burj Khalifa, is building it beside the fairways at Emaar South.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -377,6 +398,7 @@
    "built": "",
    "note": "",
    "loc": "The community is in Dubailand near Sheikh Mohammed Bin Zayed Road, with links to Al Khail Road and Emirates Road.",
+   "metro": false,
    "why": "Four and five bedroom homes in a community planned around lagoons and botanic gardens. Only 25% is left for the day you get the keys.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -401,6 +423,7 @@
    "built": "",
    "note": "",
    "loc": "DAMAC Riverside is off Sheikh Mohammed Bin Zayed Road near Dubai Investments Park, with access to Al Maktoum Airport and Expo City.",
+   "metro": false,
    "why": "1 and 2 bedroom homes along a riverside walk with water features. Half of the price stays in your pocket until handover.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -426,6 +449,7 @@
    "built": "",
    "note": "",
    "loc": "City of Arabia is on Sheikh Mohammed Bin Zayed Road in Dubailand, near Global Village and Dubai Outlet Mall.",
+   "metro": false,
    "why": "A simple plan: 10% to book, 40% while it is built and the other half only when you get the keys. Studios to 3 bedrooms around a lagoon, with more than 30 shared facilities.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -449,6 +473,7 @@
    "built": "",
    "note": "",
    "loc": "Dubai South is beside Al Maktoum International Airport and Expo City Dubai, the area of Dubai's planned new main airport.",
+   "metro": false,
    "why": "Half of the price is due only when you get the keys. A lagoon, a boulevard, an opera house and schools are planned in one community, and homes come with fitted kitchens and wardrobes.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -472,6 +497,7 @@
    "built": "",
    "note": "",
    "loc": "Dubai Maritime City sits between Port Rashid and Bur Dubai, a short drive from Downtown Dubai and DIFC.",
+   "metro": false,
    "why": "The list shows a single home, a furnished 1 bedroom by the sea. The interiors are by Tonino Lamborghini Casa, and a plan with payments after the keys is offered too.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -496,6 +522,7 @@
    "built": "At the last inspection, in December 2026, it was 82% built.",
    "note": "",
    "loc": "Downtown Dubai is home to Burj Khalifa and Dubai Mall, with direct metro and Sheikh Zayed Road access.",
+   "metro": false,
    "why": "Two names people know everywhere: Mercedes-Benz and Downtown Dubai. The tower is far along in construction, so you can see what you are buying take shape.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -520,6 +547,7 @@
    "built": "At the last inspection, in December 2026, it was 70% built.",
    "note": "",
    "loc": "Business Bay runs along the Dubai Canal next to Downtown Dubai, minutes from Burj Khalifa and Sheikh Zayed Road.",
+   "metro": false,
    "why": "There is one Bugatti residential tower in Dubai, and it cannot be repeated at the same address. Homes come with private pools, and some with a private garage.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -543,6 +571,7 @@
    "built": "At the last inspection, in August 2026, it was 52% built.",
    "note": "",
    "loc": "Business Bay runs along the Dubai Canal next to Downtown Dubai, minutes from Burj Khalifa and Sheikh Zayed Road.",
+   "metro": false,
    "why": "A tower planned as one of the tallest residential buildings in the world, with the watch and jewellery house Jacob & Co. There is one tower with this name and height, and only a set number of homes in it.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -559,7 +588,7 @@
    "url": "https://dubaipropertynest.com/six-senses-residences/",
    "from": 10351000,
    "homes": "4 and 5 bed residences",
-   "handover": "Q3 2028",
+   "handover": "2029",
    "steps": [
     "On booking: 20% (AED 2,070,200)",
     "Within 6 months: 10% (AED 1,035,100)",
@@ -570,6 +599,7 @@
    "built": "At the last inspection, in September 2026, it was 27% built.",
    "note": "",
    "loc": "Six Senses Residences is in Dubai Marina, close to the Marina Walk, JBR beach and Sheikh Zayed Road.",
+   "metro": false,
    "why": "The first stand-alone residences in the world by Six Senses, the wellness hotel name. There is one tower like it, with a lap pool on the 109th floor and views of Palm Jumeirah, the Marina and the Gulf.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -595,6 +625,7 @@
    "built": "At the last inspection, in July 2026, it was 64% built.",
    "note": "",
    "loc": "Eden House The Park is in Al Wasl, between Jumeirah and Sheikh Zayed Road, a short drive from Downtown Dubai and City Walk.",
+   "metro": false,
    "why": "Low buildings set in gardens are rare this close to Downtown. 70% of the price is due only at handover, so most of your money stays with you while it is built.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -618,6 +649,7 @@
    "built": "",
    "note": "",
    "loc": "Damac District is inside Damac Hills, a gated golf community with links to Umm Suqeim Road and Sheikh Mohammed Bin Zayed Road.",
+   "metro": false,
    "why": "Golf, parks and pools are already around you in Damac Hills. If the first payment matters most, ask about the second plan, which starts at 5%.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -642,6 +674,7 @@
    "built": "At the last inspection, in August 2026, it was 20% built.",
    "note": "",
    "loc": "Provenza Residences is in Jumeirah Village Circle, with quick access to Al Khail Road and Sheikh Mohammed Bin Zayed Road.",
+   "metro": false,
    "why": "Half of the price waits until the keys. For 1 bedroom homes there is an even softer plan, with 30% paid at 1% a month after handover.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
@@ -665,6 +698,7 @@
    "built": "",
    "note": "",
    "loc": "The Wilds is in Wadi Al Safa 3, next to Al Barari, with access to Al Ain Road and Sheikh Mohammed Bin Zayed Road.",
+   "metro": false,
    "why": "Moringa Mansions are the rare homes of The Wilds, with five and six bedrooms and private rooftop terraces, designed by Nabil Gholam Architects. Half of the price is due only at handover.",
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [

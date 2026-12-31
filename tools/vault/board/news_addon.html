@@ -1,4 +1,4 @@
-<!-- newsletter replies addon v1 (one row per reader: what they asked, WhatsApp, ready answer to copy; Phone needed; never our numbers): inserted by build.py when the snapshot has "news" -->
+<!-- newsletter replies addon v2 (one row per reader: what they asked, WhatsApp, ready answer to copy; Phone needed; never our numbers): inserted by build.py when the snapshot has "news" -->
 <style>
 .nrx{margin:4px 18px 10px;border-left:3px solid var(--navy);padding:6px 0 6px 12px}
 .wide .nrx{margin-left:24px;margin-right:24px}
@@ -9,6 +9,7 @@
 .nrh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.nrh b{color:var(--navy);font-size:16px}.nrh span{font-size:12px;color:var(--gray);white-space:nowrap}
 .nrp{font-weight:600}.nrq{color:var(--gray);font-size:13px;margin:4px 0}
 .nrk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.nrk i{font:600 11px Montserrat,Arial,sans-serif;color:var(--navy);border:1px solid var(--line);border-radius:2px;padding:3px 8px}
+.nrt{font:700 11px Montserrat,Arial,sans-serif;color:var(--ink);border:1px solid var(--gold);border-radius:2px;padding:2px 8px;margin-left:8px;vertical-align:2px;white-space:nowrap;display:inline-block;font-style:normal}
 .nrw{font-size:12px;font-weight:600;color:var(--ink);border-left:3px solid var(--gold);padding-left:8px;margin:6px 0}
 .nrd{margin:6px 0}.nrd summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--navy);min-height:40px;display:flex;align-items:center}
 .nrd div{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;border-left:3px solid var(--line);padding:2px 0 2px 10px}
@@ -24,11 +25,11 @@ const own=p=>{const d=String(p||'').replace(/\D/g,'');return d.length>9&&!['5658
 const day=(v,y)=>{const d=new Date(String(v||'').replace(' ','T')+'Z');return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Dubai',...(y||{})})};
 const key=r=>r.email+'|'+r.at,st={get:()=>{try{return JSON.parse(localStorage.getItem('nrdone')||'[]')}catch(_){return[]}},set:a=>{try{localStorage.setItem('nrdone',JSON.stringify(a.slice(-300)))}catch(_){}}};
 let done=st.get();
-const row=(r,i)=>{const w=own(r.phone);return '<div class="nrr"><div class="nrh"><b>'+e(r.name)+'</b><span>'+e(day(r.at,{hour:'2-digit',minute:'2-digit'}))+'</span></div><div class="nrp">'+e((r.project||[]).join(', '))+(r.named?'':' <span class="nrq">(main film of their last issue)</span>')+'</div>'
+const row=(r,i)=>{const w=own(r.phone);return '<div class="nrr"><div class="nrh"><b>'+e(r.name)+(N.sample?'<i class="nrt">SAMPLE, not a real person</i>':'')+'</b><span>'+e(day(r.at,{hour:'2-digit',minute:'2-digit'}))+'</span></div><div class="nrp">'+e((r.project||[]).join(', '))+(r.named?'':' <span class="nrq">(main film of their last issue)</span>')+'</div>'
 +'<div class="nrk">'+(r.asks||[]).map(a=>'<i>'+e(a)+'</i>').join('')+'</div><div class="nrq">"'+e(r.said)+'"</div>'+(r.note||[]).map(n=>'<div class="nrw">'+e(n)+'</div>').join('')
-+'<details class="nrd"><summary>Read the ready answer</summary><div>'+e(r.draft)+'</div></details><div class="nra">'
-+(w?'<a class="w" href="https://wa.me/'+w+'?text='+encodeURIComponent(r.draft)+'" target="_blank" rel="noopener">WhatsApp</a>':'<span>Phone needed</span>')
-+'<button data-nc="'+i+'">Copy answer</button>'+(w||!r.email?'':'<a href="mailto:'+encodeURIComponent(r.email).replace('%40','@')+'?subject='+encodeURIComponent(r.subject||'')+'&body='+encodeURIComponent(r.draft)+'">Email</a>')
++'<details class="nrd"><summary>Read the ready answer</summary><div>'+e(r.draft)+'</div></details>'+(w&&r.draft_email?'<details class="nrd"><summary>Email, if their WhatsApp does not work</summary><div>'+e(r.draft_email)+'</div></details>':'')+'<div class="nra">'
++(N.sample?'<span>Sample: nothing can be sent</span>':w?'<a class="w" href="https://wa.me/'+w+'?text='+encodeURIComponent(r.draft)+'" target="_blank" rel="noopener">WhatsApp</a>':'<span>Phone needed</span>')
++'<button data-nc="'+i+'">Copy answer</button>'+(N.sample||!r.email||(w&&!r.draft_email)?'':'<a href="mailto:'+encodeURIComponent(r.email).replace('%40','@')+'?subject='+encodeURIComponent(r.subject||'')+'&body='+encodeURIComponent(w?r.draft_email:r.draft)+'">'+(w?'No WhatsApp? Email':'Email')+'</a>')
 +'<button class="dn" data-nd="'+i+'">Answered</button></div>'+(w||!r.email?'':'<div class="nrs">'+e(r.email)+'</div>')+'</div>'};
 function show(){const L=R.map((r,i)=>[r,i]).filter(([r])=>!done.includes(key(r))),b=g('nrb');
 b.textContent=L.length?L.length+' newsletter repl'+(L.length>1?'ies':'y')+' to answer':'No newsletter replies waiting';b.disabled=!L.length;

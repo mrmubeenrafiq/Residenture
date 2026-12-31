@@ -21,6 +21,7 @@
    "steps": [["b", 20], ["c", 50, 7, 0, [5, 5, 10, 10, 10, 5, 5]], ["h", 30]],
    "alt": [[20, 40, 40]],
    "grow": ["air"],
+   "metro": "Life Pharmacy",
    "loc": {"en": "On Palm Jebel Ali: about 16 minutes from the metro, 24 from Al Maktoum airport and Expo City, and 25 from Dubai Marina.", "fr": "Sur Palm Jebel Ali : à environ 16 minutes du métro, 24 de l'aéroport Al Maktoum et d'Expo City, et 25 de Dubai Marina.", "ar": "في نخلة جبل علي: نحو 16 دقيقة إلى المترو، و24 إلى مطار آل مكتوم وإكسبو سيتي، و25 إلى دبي مارينا.", "zh": "位于杰贝阿里棕榈岛：距地铁约 16 分钟，距阿勒马克图姆机场和世博城约 24 分钟，距迪拜码头约 25 分钟。", "ru": "На Палм-Джебель-Али: около 16 минут до метро, 24 до аэропорта Аль-Мактум и Экспо Сити, 25 до Дубай Марина."}
   },
   "shahrukhz-residences": {"checked": "2026-12-31", 
@@ -38,7 +39,8 @@
    "steps": [["b", 20], ["w", 10, 6], ["w", 10, 12], ["h", 60]],
    "grow": [["y", "Dubai Marina", "5.88"]],
    "left": 32,
-   "built": [27, "2026-09-25"]
+   "built": [27, "2026-09-25"],
+   "handover": "2029"
   },
   "azizi-milan": {
    "angle": "home",

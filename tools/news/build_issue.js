@@ -14,7 +14,9 @@ function projects() {
   const s = read('index.html'), cut = (a, b) => { const i = s.indexOf(a), j = s.indexOf(b, i); if (i < 0 || j < 0) throw new Error('index.html changed: ' + a); return s.slice(i, j); };
   const c = vm.createContext({}), slug = s.match(/lslug=([^;]+);/)[1];
   const all = JSON.parse(vm.runInContext(cut('const LAUNCH=[', 'const ALLP=') + `;const lslug=${slug};JSON.stringify(LAUNCH.concat(HOTP).map(x=>({slug:lslug(x.n),n:x.n,d:x.d,l:x.l,t:x.t,h:x.h||'',p:x.p||'',pp:x.pp||'',fp:x.fp||'',so:x.so||'',fs:x.fs||'',ad:x.ad||''})))`, c));
+  const words = JSON.parse(read('tools/news/projects.json')).p;
   for (const x of all) if (x.ad) {
+    if (words[x.slug] && words[x.slug].handover) x.h = words[x.slug].handover; // the developer's own date where the website list still shows another one
     const f = path.join(x.ad, 'index.html'); x.page = x.ad.replace(/\//g, '');
     const g = fs.existsSync(path.join(ROOT, f)) && read(f).replace(/<(style|script)[\s\S]*?<\/\1>/g, '').match(/<h2[^>]*>Location<\/h2>\s*<p[^>]*>([^<]*)<\/p>/);
     x.where = g ? g[1].replace(/&#x27;/g, "'").replace(/&amp;/g, '&').trim() : ''; // the sentence under Location on the project page
