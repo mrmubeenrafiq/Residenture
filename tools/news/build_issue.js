@@ -38,22 +38,27 @@ const code = x => x.slug.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 14);  
 const waLink = x => `https://wa.me/${WA}?text=` + encodeURIComponent(`Hi, please send me the price list and floor plans for ${x.n}. Ref NL-${code(x)}`);
 const nice = iso => { const [y, m, d] = iso.split('-'); return `${+d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`; };
 
+// The open version carries two projects, so each issue makes two of them: open 1 and 2 from issue 1, open 3 and 4 from issue 2, and so on, until every project was shown.
+function openIssue(cfg, k) {
+  const is = cfg.issues.find(x => x.no === Math.ceil(k / 2)); if (!is) return null;
+  const part = k % 2 ? 1 : 2, slugs = [is.main, ...is.more].slice(part * 2 - 2, part * 2); return slugs.length ? { is, part, slugs } : null;
+}
+
 function build(no, opt = {}) {
   const cfg = opt.cfg || JSON.parse(read('tools/news/issues.json')), S = JSON.parse(read('tools/news/strings.json')), OL = opt.open ? ['en'] : LANGS, all = projects(), T = translators(), W = opt.words || JSON.parse(read('tools/news/projects.json'));
-  const is = cfg.issues.find(x => x.no === no); if (!is) throw new Error('No issue ' + no);
-  const day = is.checked || cfg.checked;
-  for (const s of [is.main, ...is.more]) { const d = (W.p[s] || {}).checked || W.checked; if (d !== day) throw new Error(`${s} was checked on ${d}, issue ${no} on ${day}: check both on the same day`); }
+  const src = opt.open && openIssue(cfg, no), is = opt.open ? src && src.is : cfg.issues.find(x => x.no === no); if (!is) throw new Error('No issue ' + no);
+  const slugs = opt.open ? src.slugs : [is.main, ...is.more], day = opt.open ? slugs.map(s => (W.p[s] || {}).checked || W.checked).sort()[0] : is.checked || cfg.checked; // the open version carries the older of its two dates
+  if (!opt.open) for (const s of slugs) { const d = (W.p[s] || {}).checked || W.checked; if (d !== day) throw new Error(`${s} was checked on ${d}, issue ${no} on ${day}: check both on the same day`); }
   const get = s => { const x = all.find(p => p.slug === s); if (!x || !x.ad) throw new Error('Not on the off-plan list, or no page of its own: ' + s); if (!x.fp) throw new Error('No price on the site for ' + s); return x; };
-  const more = opt.open ? is.more.slice(0, 1) : is.more; // up to four projects for people who signed up; the open version stays at two
-  for (const s of [is.main, ...more]) { const w = W.p[s], x = get(s); if (!w) throw new Error('No words and payment steps in projects.json for ' + s);
+  for (const s of slugs) { const w = W.p[s], x = get(s); if (!w) throw new Error('No words and payment steps in projects.json for ' + s);
     const sum = k => w.steps.filter(q => k.includes(q[0])).reduce((a, q) => a + q[1], 0), site = /^(\d+)\/(\d+)/.exec(x.p);
     if (sum('bwchp') !== 100) throw new Error(s + ': the payment steps add up to ' + sum('bwchp') + '%');
     for (const q of w.steps) if (q[4] && (q[4].length !== q[2] || q[4].reduce((a, b) => a + b, 0) !== q[1])) throw new Error(s + ': the single payments do not add up to the step');
     if (!w.loc && !x.where) throw new Error('No location sentence for ' + s);
     if (site && +site[1] !== sum('bwc')) throw new Error(`${s}: the website says ${x.p}, projects.json has ${sum('bwc')}% before the keys`); }
-  const main = get(is.main), rest = more.map(get), set = [main, ...rest];
+  const [main, ...rest] = slugs.map(get), set = [main, ...rest];
   const prices = {}; for (const x of all) if (x.fp && x.ad) prices[x.slug] = x.fp;
-  const prevF = path.join(opt.out || path.join(ROOT, 'tools/news/out'), String(no - 1).padStart(2, '0'), 'meta.json'), prev = fs.existsSync(prevF) ? JSON.parse(fs.readFileSync(prevF, 'utf8')).prices : {};
+  const prevF = path.join(opt.out || path.join(ROOT, 'tools/news/out'), String(no - 1).padStart(2, '0'), 'meta.json'), prev = !opt.open && fs.existsSync(prevF) ? JSON.parse(fs.readFileSync(prevF, 'utf8')).prices : {};
   const moved = Object.keys(prices).filter(s => prev[s] && prev[s] !== prices[s]).slice(0, 5);
   // --open: for people who did not sign up. It never says they did, and it stops by a reply, because they have no unsubscribe page.
   if (opt.open) Object.assign(S.en, JSON.parse(read('tools/news/strings_open.json')));
@@ -72,7 +77,7 @@ function build(no, opt = {}) {
     const place = p => [w(p).loc ? w(p).loc[l] : t(p.where), ...(w(p).grow || []).map(g => Array.isArray(g) ? fill(W.grow[g[0]][l], { area: t(g[1]), y: l === 'fr' || l === 'ru' ? g[2].replace('.', ',') : g[2] }) : W.grow[g][l])];
     const facts = p => [[x.homes, homes(p)], p.h && [x.handover, t(p.h)], w(p).built && [x.built, fill(x.builtv, { p: pc(w(p).built[0]), date: t(nice(w(p).built[1])) })], w(p).left && [x.left, fill(x.leftv, { n: w(p).left, date })]].filter(Boolean);
     const note = p => p.so ? x.from1 : /Not yet published/.test(p.fs) ? x.launch : '';
-    subject[l] = fill(x.subject, { theme: is.theme[l] });
+    subject[l] = fill(x.subject, { theme: is.theme[l] + (opt.open && src.part === 2 ? ', part two' : '') });
     const pre = fill(x.pre, { a: main.n, amt: steps(main)[0].amt });
     const td = (s, c) => `<td align="${/text-align/.test(s) ? en : st}" style="font-family:${F};${/text-align/.test(s) ? '' : `text-align:${st};`}${s}">${c}</td>`, row = (s, c) => `<tr>${td(s, c)}</tr>`;
     const pic = (p, w) => p.film ? `<a href="${esc(page(p))}" target="_blank" style="text-decoration:none"><img src="${IMG}${p.page}.jpg" width="${w}" alt="${esc(p.n + '. ' + x.watch)}" style="display:block;width:100%;max-width:${w}px;height:auto;border:0;border-radius:2px;font-family:${F};font-size:14px;color:#223777;background:#E9ECF4"></a>` : '';
@@ -121,5 +126,5 @@ ${moved.length ? `<tr><td class="pad" style="padding:0 24px 28px">${T0}${row('pa
     fs.writeFileSync(path.join(d, 'meta.json'), JSON.stringify(meta, null, 1) + '\n'); }
   return { files, meta };
 }
-module.exports = { build, projects, outside, code, LANGS };
+module.exports = { build, openIssue, projects, outside, code, LANGS };
 if (require.main === module) { const n = +process.argv[2]; if (!n) { console.error('Which issue? node tools/news/build_issue.js 1'); process.exit(1); } const r = build(n, { open: process.argv.includes('--open') }); console.log(`Issue ${n}: ${r.meta.projects.join(', ')}\n${Object.values(r.meta.subject).join('\n')}`); }

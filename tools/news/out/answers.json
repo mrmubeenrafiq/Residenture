@@ -47,6 +47,114 @@
    "astra-residences"
   ]
  },
+ "open": {
+  "1": [
+   "palm-central-private-residences",
+   "shahrukhz-residences"
+  ],
+  "2": [
+   "chelsea-residences-final-tower",
+   "oceanz"
+  ],
+  "3": [
+   "azizi-milan",
+   "azizi-venice"
+  ],
+  "4": [
+   "provenza-residences",
+   "creek-views-iv"
+  ],
+  "5": [
+   "bugatti-residences",
+   "mercedes-benz-places"
+  ],
+  "6": [
+   "six-senses-residences",
+   "burj-binghatti-jacob-and-co-residences"
+  ],
+  "7": [
+   "tilal-binghatti",
+   "greenz-by-danube"
+  ],
+  "8": [
+   "palm-springs",
+   "azizi-florence"
+  ],
+  "9": [
+   "golf-vale",
+   "damac-islands-phase-2"
+  ],
+  "10": [
+   "lagoons-valencia",
+   "the-grounds-by-aldar"
+  ],
+  "11": [
+   "eden-house-the-park",
+   "greencrest"
+  ],
+  "12": [
+   "the-wilds",
+   "the-willows-sobha-sanctuary"
+  ],
+  "13": [
+   "damac-district",
+   "damac-riverside-views"
+  ]
+ },
+ "subjects": {
+  "homes by the water: films and full payment plans": [
+   "palm-central-private-residences",
+   "shahrukhz-residences"
+  ],
+  "homes by the water, part two: films and full payment plans": [
+   "chelsea-residences-final-tower",
+   "oceanz"
+  ],
+  "lower starting prices: films and full payment plans": [
+   "azizi-milan",
+   "azizi-venice"
+  ],
+  "lower starting prices, part two: films and full payment plans": [
+   "provenza-residences",
+   "creek-views-iv"
+  ],
+  "homes with famous names: films and full payment plans": [
+   "bugatti-residences",
+   "mercedes-benz-places"
+  ],
+  "homes with famous names, part two: films and full payment plans": [
+   "six-senses-residences",
+   "burj-binghatti-jacob-and-co-residences"
+  ],
+  "room for the family: films and full payment plans": [
+   "tilal-binghatti",
+   "greenz-by-danube"
+  ],
+  "room for the family, part two: films and full payment plans": [
+   "palm-springs",
+   "azizi-florence"
+  ],
+  "golf and lagoons: films and full payment plans": [
+   "golf-vale",
+   "damac-islands-phase-2"
+  ],
+  "golf and lagoons, part two: films and full payment plans": [
+   "lagoons-valencia",
+   "the-grounds-by-aldar"
+  ],
+  "close to the green: films and full payment plans": [
+   "eden-house-the-park",
+   "greencrest"
+  ],
+  "close to the green, part two: films and full payment plans": [
+   "the-wilds",
+   "the-willows-sobha-sanctuary"
+  ],
+  "a first home in dubai: films and full payment plans": [
+   "damac-district",
+   "damac-riverside-views"
+  ]
+ },
  "p": {
   "the-grounds-by-aldar": {
    "n": "The Grounds by Aldar",
@@ -71,7 +179,8 @@
    "alias": [
     "the grounds",
     "grounds by aldar"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "palm-springs": {
    "n": "Palm Springs",
@@ -96,7 +205,8 @@
    "alias": [
     "palm springs",
     "palm spring"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "palm-central-private-residences": {
    "n": "Palm Central Private Residences",
@@ -121,7 +231,8 @@
    "alias": [
     "palm central",
     "palm jebel ali"
-   ]
+   ],
+   "checked": "2026-12-31"
   },
   "shahrukhz-residences": {
    "n": "Shahrukhz Residences",
@@ -149,7 +260,8 @@
     "shah rukh",
     "shahrukh khan",
     "srk"
-   ]
+   ],
+   "checked": "2026-12-31"
   },
   "lagoons-valencia": {
    "n": "Lagoons: Valencia",
@@ -176,7 +288,8 @@
     "valencia",
     "damac lagoons",
     "lagoons"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "azizi-florence": {
    "n": "Azizi Florence",
@@ -200,7 +313,8 @@
    "fee": "Registration and admin fees are extra.",
    "alias": [
     "florence"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "chelsea-residences-final-tower": {
    "n": "Chelsea Residences, final tower",
@@ -224,7 +338,8 @@
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
     "chelsea"
-   ]
+   ],
+   "checked": "2026-12-31"
   },
   "tilal-binghatti": {
    "n": "Tilal Binghatti",
@@ -248,7 +363,8 @@
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
     "tilal"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "greenz-by-danube": {
    "n": "Greenz by Danube",
@@ -272,7 +388,8 @@
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
     "greenz"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "the-willows-sobha-sanctuary": {
    "n": "The Willows, Sobha Sanctuary",
@@ -297,7 +414,8 @@
    "alias": [
     "willows",
     "sobha sanctuary"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "creek-views-iv": {
    "n": "Creek Views IV",
@@ -322,7 +440,8 @@
    "alias": [
     "creek views",
     "creek view"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "dugasta-paradise": {
    "n": "Dugasta Paradise",
@@ -421,7 +540,8 @@
    "alias": [
     "greencrest",
     "green crest"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "golf-vale": {
    "n": "Golf Vale",
@@ -446,7 +566,8 @@
    "alias": [
     "golf vale",
     "golfvale"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "damac-islands-phase-2": {
    "n": "Damac Islands Phase 2",
@@ -471,7 +592,8 @@
    "alias": [
     "damac islands",
     "damac island"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "damac-riverside-views": {
    "n": "Damac Riverside Views",
@@ -497,7 +619,8 @@
     "riverside views",
     "damac riverside",
     "riverside"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "azizi-milan": {
    "n": "Azizi Milan",
@@ -521,7 +644,8 @@
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
     "milan"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "azizi-venice": {
    "n": "Azizi Venice",
@@ -545,7 +669,8 @@
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
     "venice"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "oceanz": {
    "n": "Oceanz",
@@ -570,7 +695,8 @@
    "alias": [
     "oceanz",
     "oceans by danube"
-   ]
+   ],
+   "checked": "2026-12-31"
   },
   "mercedes-benz-places": {
    "n": "Mercedes-Benz Places",
@@ -595,7 +721,8 @@
    "alias": [
     "mercedes",
     "mercedes benz"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "bugatti-residences": {
    "n": "Bugatti Residences",
@@ -619,7 +746,8 @@
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
     "bugatti"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "burj-binghatti-jacob-and-co-residences": {
    "n": "Burj Binghatti Jacob and Co Residences",
@@ -646,7 +774,8 @@
     "jacob and co",
     "jacob & co",
     "jacob co"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "six-senses-residences": {
    "n": "Six Senses Residences",
@@ -672,7 +801,8 @@
    "alias": [
     "six senses",
     "6 senses"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "eden-house-the-park": {
    "n": "Eden House The Park",
@@ -697,7 +827,8 @@
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
     "eden house"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "damac-district": {
    "n": "Damac District",
@@ -721,7 +852,8 @@
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
     "damac district"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "provenza-residences": {
    "n": "Provenza Residences",
@@ -746,7 +878,8 @@
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
     "provenza"
-   ]
+   ],
+   "checked": "2026-12-27"
   },
   "the-wilds": {
    "n": "The Wilds",
@@ -771,7 +904,8 @@
    "alias": [
     "the wilds",
     "wilds"
-   ]
+   ],
+   "checked": "2026-12-27"
   }
  }
 }

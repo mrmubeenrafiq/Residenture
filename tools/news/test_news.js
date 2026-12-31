@@ -29,6 +29,10 @@ const pages = all.filter(x => x.ad); for (const x of pages) { assert(seen.has(x.
 const sum = () => pages.map(x => read(x.page + '/index.html')).join('') + read('index.html'); const a = sum();
 const op = require('./build_issue').build(1, { write: false, open: true }).files.en; for (const v of [op.html, op.txt]) { assert(!/signed up for our|confirmed by email|UNSUB|friend/.test(v), 'the open version must not say they signed up'); assert(/reply STOP/.test(v)); }
 assert.strictEqual(require('./build_issue').build(1, { write: false, open: true }).meta.projects.length, 2, 'the open version keeps its two projects');
+{ const B = require('./build_issue'), c = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'issues.json'), 'utf8')), seen = [], subj = new Set();
+  for (let k = 1; B.openIssue(c, k); k++) { const m = B.build(k, { write: false, open: true }).meta; seen.push(...m.projects); subj.add(m.subject.en); assert(/films and full payment plans$/.test(m.subject.en)); }
+  const all = c.issues.flatMap(i => [i.main, ...i.more]); assert.deepStrictEqual(seen, all, 'the open emails show every project once'); assert.strictEqual(subj.size, 13);
+  const a = require('./build_answers').answers(); assert.strictEqual(Object.keys(a.subjects).length, 13); assert.deepStrictEqual(a.open[1], ['palm-central-private-residences', 'shahrukhz-residences']); }
 execFileSync('node', [path.join(__dirname, 'add_signup.js')], { cwd: ROOT }); assert.strictEqual(sum(), a, 'add_signup.js must change nothing on a second run');
 require('../test_no_sources.js').check(); // never say where our data came from
 console.log(`ok: ${cfg.issues.length} issues, 5 languages, ${pages.length} project pages`);
