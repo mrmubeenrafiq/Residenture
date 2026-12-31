@@ -1,11 +1,11 @@
-[fr] 0
+[fr] 1
+Film of design concepts, without sound: bakhoor smoke, a majlis with a horse mural, a bronze falcon beside a painting, a bronze horse, an entrance and a bedroom wall mural	/dpn-interiors/
 
+[ar] 1
+Film of design concepts, without sound: bakhoor smoke, a majlis with a horse mural, a bronze falcon beside a painting, a bronze horse, an entrance and a bedroom wall mural	/dpn-interiors/
 
-[ar] 0
+[zh] 1
+Film of design concepts, without sound: bakhoor smoke, a majlis with a horse mural, a bronze falcon beside a painting, a bronze horse, an entrance and a bedroom wall mural	/dpn-interiors/
 
-
-[zh] 0
-
-
-[ru] 0
-
+[ru] 1
+Film of design concepts, without sound: bakhoor smoke, a majlis with a horse mural, a bronze falcon beside a painting, a bronze horse, an entrance and a bedroom wall mural	/dpn-interiors/
