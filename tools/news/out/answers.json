@@ -1,0 +1,676 @@
+{
+ "checked": "2026-12-27",
+ "issues": {
+  "1": [
+   "palm-central-private-residences",
+   "shahrukhz-residences",
+   "six-senses-residences"
+  ],
+  "2": [
+   "azizi-milan",
+   "azizi-venice",
+   "provenza-residences"
+  ],
+  "3": [
+   "bugatti-residences",
+   "mercedes-benz-places",
+   "burj-binghatti-jacob-and-co-residences"
+  ],
+  "4": [
+   "tilal-binghatti",
+   "greenz-by-danube",
+   "palm-springs"
+  ],
+  "5": [
+   "golf-vale",
+   "damac-islands-phase-2",
+   "lagoons-valencia"
+  ],
+  "6": [
+   "damac-district",
+   "creek-views-iv",
+   "damac-riverside-views"
+  ],
+  "7": [
+   "eden-house-the-park",
+   "greencrest",
+   "the-willows-sobha-sanctuary"
+  ],
+  "8": [
+   "chelsea-residences-final-tower",
+   "oceanz"
+  ],
+  "9": [
+   "the-wilds",
+   "azizi-florence",
+   "the-grounds-by-aldar"
+  ]
+ },
+ "p": {
+  "the-grounds-by-aldar": {
+   "n": "The Grounds by Aldar",
+   "by": "Aldar",
+   "area": "Near Dubai Silicon Oasis",
+   "url": "https://dubaipropertynest.com/the-grounds/",
+   "from": 2650000,
+   "homes": "3 and 4 bed townhouses and villas",
+   "handover": "",
+   "steps": [
+    "On booking: 5% (AED 132,500)",
+    "While it is built: 55% (AED 1,457,500)",
+    "When you get the keys: 40% (AED 1,060,000)"
+   ],
+   "alt": "Another plan: 10% on booking, 70% while it is built, 20% with the keys.",
+   "built": "",
+   "note": "Guide price, not yet published by the developer.",
+   "loc": "Between Dubai Silicon Oasis and Academic City, about 5 minutes from each and 20 from Downtown Dubai.",
+   "why": "Three and four bedroom homes in a new green community with a central park, trails and planned schools. You book with 5% and pay 40% with the keys.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "the grounds",
+    "grounds by aldar"
+   ]
+  },
+  "palm-springs": {
+   "n": "Palm Springs",
+   "by": "Nakheel",
+   "area": "Near Palm Jebel Ali",
+   "url": "https://dubaipropertynest.com/palm-springs/",
+   "from": 3800000,
+   "homes": "3 to 5 bed townhouses and villas",
+   "handover": "Q4 2030",
+   "steps": [
+    "On booking: 10% (AED 380,000)",
+    "While it is built: 50% (AED 1,900,000, 6 payments)",
+    "When you get the keys: 40% (AED 1,520,000)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "Phase 1 starting price. Phase 1 has sold out and phase 2 can differ.",
+   "loc": "Hessyan First sits between the Jebel Ali coast and Sheikh Zayed Road, close to Palm Jebel Ali, Ibn Battuta and Expo City Dubai.",
+   "why": "Nakheel, the developer of Palm Jumeirah, plans a park, a country club and a racquet club here. The first 60% is split into small steps until handover.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "palm springs",
+    "palm spring"
+   ]
+  },
+  "palm-central-private-residences": {
+   "n": "Palm Central Private Residences",
+   "by": "Nakheel",
+   "area": "Palm Jebel Ali",
+   "url": "https://dubaipropertynest.com/palm-central/",
+   "from": 2500000,
+   "homes": "1 to 5 bed apartments, townhouses and penthouses",
+   "handover": "Q4 2030",
+   "steps": [
+    "On booking: 20% (AED 500,000)",
+    "While it is built: 50% (AED 1,250,000, 7 payments)",
+    "When you get the keys: 30% (AED 750,000)"
+   ],
+   "alt": "Another plan: 20% on booking, 40% while it is built, 40% with the keys.",
+   "built": "",
+   "note": "",
+   "loc": "On Palm Jebel Ali: about 16 minutes from the metro, 24 from Al Maktoum airport and Expo City, and 25 from Dubai Marina.",
+   "why": "Beachfront is always limited, and this collection is just three low-rise buildings above a private beach. Nakheel, the developer of Palm Jumeirah, adds an infinity pool, padel courts and beach volleyball.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "palm central",
+    "palm jebel ali"
+   ]
+  },
+  "shahrukhz-residences": {
+   "n": "Shahrukhz Residences",
+   "by": "Danube",
+   "area": "Dubai Maritime City",
+   "url": "https://dubaipropertynest.com/shahrukhz/",
+   "from": 1850000,
+   "homes": "Studio to 3 bed apartments",
+   "handover": "Q4 2029",
+   "steps": [
+    "On booking: 10% (AED 185,000)",
+    "While it is built: 50% (AED 925,000)",
+    "Over 30 months after the keys: 40% (AED 740,000)"
+   ],
+   "alt": "Another plan: 10% on booking, 20% while it is built, 70% with the keys.",
+   "built": "",
+   "note": "",
+   "loc": "Dubai Maritime City is a peninsula between Port Rashid and Bur Dubai, a short drive from Downtown, DIFC and the cruise terminal.",
+   "why": "You move in first and keep paying later: 40% of the price is spread over 30 months after handover. The home comes fully furnished, with a cinema, padel and a kids' water park in the building.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "shahrukhz",
+    "shahrukh",
+    "shah rukh",
+    "shahrukh khan",
+    "srk"
+   ]
+  },
+  "lagoons-valencia": {
+   "n": "Lagoons: Valencia",
+   "by": "Damac",
+   "area": "Dubailand",
+   "url": "https://dubaipropertynest.com/lagoons-valencia/",
+   "from": 1329000,
+   "homes": "1 and 2 bed apartments",
+   "handover": "Q1 2029",
+   "steps": [
+    "On booking: 5% (AED 66,450)",
+    "Within 1 month: 10% (AED 132,900)",
+    "While it is built: 45% (AED 598,050, 9 payments of 5%)",
+    "When you get the keys: 40% (AED 531,600)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "DAMAC Lagoons is off Hessa Street and Sheikh Mohammed Bin Zayed Road in Dubailand, near Motor City and Arabian Ranches.",
+   "why": "One of the smallest first payments on our list: 5% to book. After that it is mostly 5% every three months, so you can plan each step.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "valencia",
+    "damac lagoons",
+    "lagoons"
+   ]
+  },
+  "azizi-florence": {
+   "n": "Azizi Florence",
+   "by": "Azizi",
+   "area": "Sharjah",
+   "url": "https://dubaipropertynest.com/azizi-florence/",
+   "from": 2164000,
+   "homes": "3 to 6 bed townhouses and villas",
+   "handover": "Q3 2029",
+   "steps": [
+    "On booking: 10% (AED 216,400)",
+    "While it is built: 20% (AED 432,800, 4 payments of 5%)",
+    "When you get the keys: 70% (AED 1,514,800)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "The community is close to Sharjah International Airport and University City, with quick links to Dubai by road.",
+   "why": "10% to book and small steps of 5% while it is built. The other 70% waits until your house is complete. Homes come furnished, with a private pool and a maid's room.",
+   "fee": "Registration and admin fees are extra.",
+   "alias": [
+    "florence"
+   ]
+  },
+  "chelsea-residences-final-tower": {
+   "n": "Chelsea Residences, final tower",
+   "by": "Damac",
+   "area": "Dubai Maritime City",
+   "url": "https://dubaipropertynest.com/chelsea-residences/",
+   "from": 2548000,
+   "homes": "1 to 3 bed apartments",
+   "handover": "Q2 2030",
+   "steps": [
+    "On booking: 5% (AED 127,400)",
+    "While it is built: 55% (AED 1,401,400)",
+    "When you get the keys: 40% (AED 1,019,200)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "Dubai Maritime City sits between Port Rashid and Bur Dubai, a short drive from Downtown Dubai and DIFC.",
+   "why": "This is the final tower of the collection, so there is no next one to wait for. You start with 5%, and the club's name is one that football fans know worldwide.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "chelsea"
+   ]
+  },
+  "tilal-binghatti": {
+   "n": "Tilal Binghatti",
+   "by": "Binghatti",
+   "area": "Al Rowaiyah, Dubailand",
+   "url": "https://dubaipropertynest.com/tilal-binghatti/",
+   "from": 4200000,
+   "homes": "4 to 7 bed villas",
+   "handover": "Q2 2028",
+   "steps": [
+    "On booking: 10% (AED 420,000)",
+    "While it is built: 50% (AED 2,100,000)",
+    "When you get the keys: 40% (AED 1,680,000)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "Al Rowaiyah is on Sheikh Mohammed Bin Zayed Road (E311), with fast links to Academic City, Silicon Oasis and the airport.",
+   "why": "Four to seven bedrooms, so the whole family fits under one roof. Lagoons, a man-made beach and parks sit inside the gates.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "tilal"
+   ]
+  },
+  "greenz-by-danube": {
+   "n": "Greenz by Danube",
+   "by": "Danube",
+   "area": "Academic City",
+   "url": "https://dubaipropertynest.com/greenz/",
+   "from": 4070000,
+   "homes": "3 to 5 bed townhouses and villas",
+   "handover": "Q4 2029",
+   "steps": [
+    "On booking: 10% (AED 407,000)",
+    "While it is built: 50% (AED 2,035,000)",
+    "Over 30 months after the keys: 40% (AED 1,628,000)"
+   ],
+   "alt": "Another plan: 10% on booking, 20% while it is built, 70% with the keys.",
+   "built": "",
+   "note": "",
+   "loc": "Greenz is near Academic City and Al Warsan, beside Dubai International City, with access to Emirates Road and Sheikh Mohammed Bin Zayed Road.",
+   "why": "10% to book, then 40% of the price is spread over 30 months after handover. Every house comes fully furnished and has a rooftop garden.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "greenz"
+   ]
+  },
+  "the-willows-sobha-sanctuary": {
+   "n": "The Willows, Sobha Sanctuary",
+   "by": "Sobha",
+   "area": "Al Yufrah, Dubai",
+   "url": "https://dubaipropertynest.com/the-willows/",
+   "from": 3995908,
+   "homes": "4 bed villas",
+   "handover": "Q3 2029",
+   "steps": [
+    "On booking: 20% (AED 799,182)",
+    "While it is built: 40% (AED 1,598,363)",
+    "When you get the keys: 40% (AED 1,598,363)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "Sobha Sanctuary is in Al Yufrah, south of Dubai, with links to Al Maktoum Airport and Expo City Dubai.",
+   "why": "Four bedrooms, a private garden and a community with a beach lagoon and its own mall. 60% is paid until handover and 40% with the keys.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "willows",
+    "sobha sanctuary"
+   ]
+  },
+  "creek-views-iv": {
+   "n": "Creek Views IV",
+   "by": "Azizi",
+   "area": "Al Jaddaf",
+   "url": "https://dubaipropertynest.com/creek-views-iv/",
+   "from": 1134000,
+   "homes": "1 bed apartments and penthouse",
+   "handover": "Q4 2028",
+   "steps": [
+    "On booking: 10% (AED 113,400)",
+    "While it is built: 40% (AED 453,600, 4 payments of 10%)",
+    "When you get the keys: 50% (AED 567,000)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "Al Jaddaf sits on Dubai Creek next to Healthcare City, close to Downtown Dubai and DXB airport.",
+   "why": "10% to book, and half of the price only when you get the keys. Al Jaddaf metro station is close by, and there are three rooftop infinity pools.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "creek views",
+    "creek view"
+   ]
+  },
+  "greencrest": {
+   "n": "Greencrest",
+   "by": "Emaar",
+   "area": "Dubai Hills Estate",
+   "url": "https://dubaipropertynest.com/greencrest/",
+   "from": 1743888,
+   "homes": "1 to 3 bed apartments",
+   "handover": "Q2 2029",
+   "steps": [
+    "On booking: 10% (AED 174,389)",
+    "While it is built: 70% (AED 1,220,722, 7 payments of 10%)",
+    "When you get the keys: 20% (AED 348,778)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "Dubai Hills Estate is between Al Khail Road and Umm Suqeim Street, with easy links to Downtown Dubai and Dubai Marina.",
+   "why": "10% to book, then steps of 10% you can plan ahead. Emaar, the developer of Burj Khalifa, builds it in Dubai Hills Estate, a community that already works day to day.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "greencrest",
+    "green crest"
+   ]
+  },
+  "golf-vale": {
+   "n": "Golf Vale",
+   "by": "Emaar",
+   "area": "Emaar South",
+   "url": "https://dubaipropertynest.com/golf-vale/",
+   "from": 3145888,
+   "homes": "3 bed apartments and townhouses",
+   "handover": "Q1 2030",
+   "steps": [
+    "On booking: 10% (AED 314,589)",
+    "While it is built: 70% (AED 2,202,122, 7 payments of 10%)",
+    "When you get the keys: 20% (AED 629,178)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "Emaar South is next to Al Maktoum International Airport and Expo City Dubai in Dubai South.",
+   "why": "10% to book, then seven steps of 10% while it is built. Emaar, the developer of Burj Khalifa, is building it beside the fairways at Emaar South.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "golf vale",
+    "golfvale"
+   ]
+  },
+  "damac-islands-phase-2": {
+   "n": "Damac Islands Phase 2",
+   "by": "Damac",
+   "area": "Damac Suncity",
+   "url": "https://dubaipropertynest.com/damac-islands-2/",
+   "from": 2994000,
+   "homes": "4 and 5 bed townhouses",
+   "handover": "Q2 2030",
+   "steps": [
+    "On booking: 20% (AED 598,800)",
+    "While it is built: 55% (AED 1,646,700)",
+    "When you get the keys: 25% (AED 748,500)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "The community is in Dubailand near Sheikh Mohammed Bin Zayed Road, with links to Al Khail Road and Emirates Road.",
+   "why": "Four and five bedroom homes in a community planned around lagoons and botanic gardens. Only 25% is left for the day you get the keys.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "damac islands",
+    "damac island"
+   ]
+  },
+  "damac-riverside-views": {
+   "n": "Damac Riverside Views",
+   "by": "Damac",
+   "area": "Damac Riverside",
+   "url": "https://dubaipropertynest.com/damac-riverside-views/",
+   "from": 1367000,
+   "homes": "1 and 2 bed apartments",
+   "handover": "Q4 2028",
+   "steps": [
+    "On booking: 20% (AED 273,400)",
+    "While it is built: 30% (AED 410,100)",
+    "When you get the keys: 50% (AED 683,500)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "DAMAC Riverside is off Sheikh Mohammed Bin Zayed Road near Dubai Investments Park, with access to Al Maktoum Airport and Expo City.",
+   "why": "1 and 2 bedroom homes along a riverside walk with water features. Half of the price stays in your pocket until handover.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "riverside views",
+    "damac riverside",
+    "riverside"
+   ]
+  },
+  "azizi-milan": {
+   "n": "Azizi Milan",
+   "by": "Azizi",
+   "area": "City of Arabia",
+   "url": "https://dubaipropertynest.com/azizi-milan/",
+   "from": 738000,
+   "homes": "Studio to 3 bed apartments",
+   "handover": "Q2 2028",
+   "steps": [
+    "On booking: 10% (AED 73,800)",
+    "While it is built: 40% (AED 295,200)",
+    "When you get the keys: 50% (AED 369,000)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "City of Arabia is on Sheikh Mohammed Bin Zayed Road in Dubailand, near Global Village and Dubai Outlet Mall.",
+   "why": "A simple plan: 10% to book, 40% while it is built and the other half only when you get the keys. Studios to 3 bedrooms around a lagoon, with more than 30 shared facilities.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "milan"
+   ]
+  },
+  "azizi-venice": {
+   "n": "Azizi Venice",
+   "by": "Azizi",
+   "area": "Dubai South",
+   "url": "https://dubaipropertynest.com/azizi-venice/",
+   "from": 755000,
+   "homes": "Studio to 3 bed apartments",
+   "handover": "2027",
+   "steps": [
+    "On booking: 10% (AED 75,500)",
+    "While it is built: 40% (AED 302,000, 4 payments of 10%)",
+    "When you get the keys: 50% (AED 377,500)"
+   ],
+   "alt": "Another plan: 10% on booking, 20% while it is built, 70% with the keys.",
+   "built": "",
+   "note": "",
+   "loc": "Dubai South is beside Al Maktoum International Airport and Expo City Dubai, the area of Dubai's planned new main airport.",
+   "why": "Half of the price is due only when you get the keys. A lagoon, a boulevard, an opera house and schools are planned in one community, and homes come with fitted kitchens and wardrobes.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "venice"
+   ]
+  },
+  "oceanz": {
+   "n": "Oceanz",
+   "by": "Danube",
+   "area": "Dubai Maritime City",
+   "url": "https://dubaipropertynest.com/oceanz/",
+   "from": 2482000,
+   "homes": "1 bed apartments",
+   "handover": "Q1 2027",
+   "steps": [
+    "On booking: 10% (AED 248,200)",
+    "While it is built: 20% (AED 496,400)",
+    "When you get the keys: 70% (AED 1,737,400)"
+   ],
+   "alt": "Another plan: 10% on booking, 50% while it is built, 40% over 30 months after the keys.",
+   "built": "",
+   "note": "",
+   "loc": "Dubai Maritime City sits between Port Rashid and Bur Dubai, a short drive from Downtown Dubai and DIFC.",
+   "why": "The list shows a single home, a furnished 1 bedroom by the sea. The interiors are by Tonino Lamborghini Casa, and a plan with payments after the keys is offered too.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "oceanz",
+    "oceans by danube"
+   ]
+  },
+  "mercedes-benz-places": {
+   "n": "Mercedes-Benz Places",
+   "by": "Binghatti",
+   "area": "Downtown Dubai",
+   "url": "https://dubaipropertynest.com/mercedes-benz-places/",
+   "from": 11499999,
+   "homes": "2 to 4 bed apartments",
+   "handover": "2027",
+   "steps": [
+    "On booking: 20% (AED 2,300,000)",
+    "While it is built: 50% (AED 5,750,000)",
+    "When you get the keys: 30% (AED 3,450,000)"
+   ],
+   "alt": "",
+   "built": "At the last inspection, in December 2026, it was 82% built.",
+   "note": "",
+   "loc": "Downtown Dubai is home to Burj Khalifa and Dubai Mall, with direct metro and Sheikh Zayed Road access.",
+   "why": "Two names people know everywhere: Mercedes-Benz and Downtown Dubai. The tower is far along in construction, so you can see what you are buying take shape.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "mercedes",
+    "mercedes benz"
+   ]
+  },
+  "bugatti-residences": {
+   "n": "Bugatti Residences",
+   "by": "Binghatti",
+   "area": "Business Bay",
+   "url": "https://dubaipropertynest.com/bugatti-residences/",
+   "from": 19250000,
+   "homes": "2 to 5 bed apartments and penthouses",
+   "handover": "2027",
+   "steps": [
+    "On booking: 20% (AED 3,850,000)",
+    "While it is built: 50% (AED 9,625,000)",
+    "When you get the keys: 30% (AED 5,775,000)"
+   ],
+   "alt": "",
+   "built": "At the last inspection, in December 2026, it was 70% built.",
+   "note": "",
+   "loc": "Business Bay runs along the Dubai Canal next to Downtown Dubai, minutes from Burj Khalifa and Sheikh Zayed Road.",
+   "why": "There is one Bugatti residential tower in Dubai, and it cannot be repeated at the same address. Homes come with private pools, and some with a private garage.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "bugatti"
+   ]
+  },
+  "burj-binghatti-jacob-and-co-residences": {
+   "n": "Burj Binghatti Jacob and Co Residences",
+   "by": "Binghatti",
+   "area": "Business Bay",
+   "url": "https://dubaipropertynest.com/burj-binghatti/",
+   "from": 8400000,
+   "homes": "2 to 4 bed apartments",
+   "handover": "2027",
+   "steps": [
+    "On booking: 50% (AED 4,200,000)",
+    "While it is built: 20% (AED 1,680,000)",
+    "When you get the keys: 30% (AED 2,520,000)"
+   ],
+   "alt": "",
+   "built": "At the last inspection, in August 2026, it was 52% built.",
+   "note": "",
+   "loc": "Business Bay runs along the Dubai Canal next to Downtown Dubai, minutes from Burj Khalifa and Sheikh Zayed Road.",
+   "why": "A tower planned as one of the tallest residential buildings in the world, with the watch and jewellery house Jacob & Co. There is one tower with this name and height, and only a set number of homes in it.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "burj binghatti",
+    "jacob and co",
+    "jacob & co",
+    "jacob co"
+   ]
+  },
+  "six-senses-residences": {
+   "n": "Six Senses Residences",
+   "by": "Select Group",
+   "area": "Dubai Marina",
+   "url": "https://dubaipropertynest.com/six-senses-residences/",
+   "from": 10351000,
+   "homes": "4 and 5 bed residences",
+   "handover": "Q3 2028",
+   "steps": [
+    "On booking: 20% (AED 2,070,200)",
+    "Within 6 months: 10% (AED 1,035,100)",
+    "Within 12 months: 10% (AED 1,035,100)",
+    "When you get the keys: 60% (AED 6,210,600)"
+   ],
+   "alt": "",
+   "built": "At the last inspection, in September 2026, it was 27% built.",
+   "note": "",
+   "loc": "Six Senses Residences is in Dubai Marina, close to the Marina Walk, JBR beach and Sheikh Zayed Road.",
+   "why": "The first stand-alone residences in the world by Six Senses, the wellness hotel name. There is one tower like it, with a lap pool on the 109th floor and views of Palm Jumeirah, the Marina and the Gulf.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "six senses",
+    "6 senses"
+   ]
+  },
+  "eden-house-the-park": {
+   "n": "Eden House The Park",
+   "by": "H&H Development",
+   "area": "Al Wasl",
+   "url": "https://dubaipropertynest.com/eden-house-the-park/",
+   "from": 7088000,
+   "homes": "2 to 4 bed apartments",
+   "handover": "2027",
+   "steps": [
+    "On booking: 10% (AED 708,800)",
+    "Within 1 month: 10% (AED 708,800)",
+    "While it is built: 10% (AED 708,800, 2 payments of 5%)",
+    "When you get the keys: 70% (AED 4,961,600)"
+   ],
+   "alt": "",
+   "built": "At the last inspection, in July 2026, it was 64% built.",
+   "note": "",
+   "loc": "Eden House The Park is in Al Wasl, between Jumeirah and Sheikh Zayed Road, a short drive from Downtown Dubai and City Walk.",
+   "why": "Low buildings set in gardens are rare this close to Downtown. 70% of the price is due only at handover, so most of your money stays with you while it is built.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "eden house"
+   ]
+  },
+  "damac-district": {
+   "n": "Damac District",
+   "by": "Damac",
+   "area": "Damac Hills",
+   "url": "https://dubaipropertynest.com/damac-district/",
+   "from": 1280000,
+   "homes": "1 and 2 bed apartments",
+   "handover": "2029",
+   "steps": [
+    "On booking: 20% (AED 256,000)",
+    "While it is built: 40% (AED 512,000)",
+    "When you get the keys: 40% (AED 512,000)"
+   ],
+   "alt": "Another plan: 5% on booking, 45% while it is built, 50% with the keys.",
+   "built": "",
+   "note": "",
+   "loc": "Damac District is inside Damac Hills, a gated golf community with links to Umm Suqeim Road and Sheikh Mohammed Bin Zayed Road.",
+   "why": "Golf, parks and pools are already around you in Damac Hills. If the first payment matters most, ask about the second plan, which starts at 5%.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "damac district"
+   ]
+  },
+  "provenza-residences": {
+   "n": "Provenza Residences",
+   "by": "IKR Development",
+   "area": "JVC",
+   "url": "https://dubaipropertynest.com/provenza-residences/",
+   "from": 1030000,
+   "homes": "1 and 2 bed apartments",
+   "handover": "Q3 2027",
+   "steps": [
+    "On booking: 20% (AED 206,000)",
+    "Within 2 months: 10% (AED 103,000)",
+    "While it is built: 20% (AED 206,000, 2 payments of 10%)",
+    "When you get the keys: 50% (AED 515,000)"
+   ],
+   "alt": "",
+   "built": "At the last inspection, in August 2026, it was 20% built.",
+   "note": "",
+   "loc": "Provenza Residences is in Jumeirah Village Circle, with quick access to Al Khail Road and Sheikh Mohammed Bin Zayed Road.",
+   "why": "Half of the price waits until the keys. For 1 bedroom homes there is an even softer plan, with 30% paid at 1% a month after handover.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "provenza"
+   ]
+  },
+  "the-wilds": {
+   "n": "The Wilds",
+   "by": "Aldar",
+   "area": "Wadi Al Safa 3",
+   "url": "https://dubaipropertynest.com/the-wilds/",
+   "from": 38599605,
+   "homes": "5 and 6 bed mansions",
+   "handover": "2029",
+   "steps": [
+    "On booking: 10% (AED 3,859,961)",
+    "While it is built: 40% (AED 15,439,842)",
+    "When you get the keys: 50% (AED 19,299,803)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "The Wilds is in Wadi Al Safa 3, next to Al Barari, with access to Al Ain Road and Sheikh Mohammed Bin Zayed Road.",
+   "why": "Moringa Mansions are the rare homes of The Wilds, with five and six bedrooms and private rooftop terraces, designed by Nabil Gholam Architects. Half of the price is due only at handover.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "the wilds",
+    "wilds"
+   ]
+  }
+ }
+}

@@ -76,5 +76,6 @@ function serve() {
   console.log(`Built ${urls.length} pages and sitemap.xml`);
   await buildLanguages(browser); // French, Arabic, Chinese and Russian copies, language button, currency display
   await browser.close();
+  require('./news/build_answers').write(); // ready answers to newsletter replies, with today's website prices
   noSources(true);
 })().catch(e => { console.error(e); process.exit(1); });
