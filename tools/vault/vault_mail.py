@@ -45,9 +45,10 @@ def inbox_replies(since_days=60, skip=()):
         yield uid, fa, nm, body
 
 
-def inbox_all(pages=3, skip=(), only=None):
+def inbox_all(pages=3, skip=(), only=None, also=None):
     """Yields (uid, from_address, from_name, subject, date, plain_body) for up to pages*100 newest inbox messages.
-    Bodies are fetched only for senders in `only` (a set of lowercase addresses) and uids not in skip. Our own mail and bounces are left out."""
+    Bodies are fetched only for senders in `only` (a set of lowercase addresses) and uids not in skip. Our own mail and bounces are left out.
+    `also` is a test on the subject that lets other senders in too (a newsletter reader writing from a second address)."""
     for pg in range(1, pages + 1):
         d = _api('/folders/INBOX/messages?perPage=100&sort=-uid&page=%d' % pg)
         items = d.get('data', d)
@@ -59,7 +60,7 @@ def inbox_all(pages=3, skip=(), only=None):
             fa = (f.get('address', '') if isinstance(f, dict) else str(f)).lower()
             nm = f.get('name', '') if isinstance(f, dict) else ''
             if uid in skip or not fa or fa.endswith('@dubaipropertynest.com'): continue
-            if only is not None and fa not in only: continue
+            if only is not None and fa not in only and not (also and also(str(m.get('subject', '')))): continue
             t = _api('/folders/INBOX/messages/%s/text' % uid)
             t = t.get('data', t)
             yield uid, fa, nm, str(m.get('subject', '')), str(m.get('date') or m.get('receivedAt') or ''), str(t.get('plain') or t.get('text') or '')

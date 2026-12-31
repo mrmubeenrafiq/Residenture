@@ -223,3 +223,11 @@ Damac Riverside Views,Damac,from_price,AED 1367000 (1BR); 2BR 1471000,https://ap
 Creek Views IV,Azizi,from_price,AED 1134000 (1BR); 3BR penthouse 6425000,https://app.reelly.ai/projects/3296,2,2026-12-30
 Shahrukhz Residences,Danube,from_price,AED 1850000 (studio); 1BR 2814000; 2BR 4359000; 3BR 6712000,https://app.reelly.ai/projects/4105,2,2026-12-30
 "Chelsea Residences, final tower",Damac,from_price,AED 2548000 (1BR); unchanged,https://app.reelly.ai/projects/3916,2,2026-12-30
+Palm Central Private Residences,Nakheel,from_price,AED 2500000 (1BR); 2BR 4400000; 3BR 7800000; unchanged,https://app.reelly.ai/projects/4234,2,2026-12-31
+Palm Central Private Residences,Nakheel,payment_plan,20 booking + 50 in 7 payments (5 5 10 10 10 5 5) + 30 handover; option 2: 20/40/40,https://app.reelly.ai/projects/4234,2,2026-12-31
+Shahrukhz Residences,Danube,from_price,AED 1850000 (studio); unchanged,https://app.reelly.ai/projects/4105,2,2026-12-31
+Shahrukhz Residences,Danube,payment_plan,10 booking + 50 construction + 40 over 30 months after handover; also 10/20/70 and 10/50/40,https://app.reelly.ai/projects/4105,2,2026-12-31
+Six Senses Residences,Select Group,handover,2029,https://www.select-group.ae/developments/six-senses-residences-dubai-marina,1,2026-12-31
+Palm Central Private Residences,Nakheel,metro,16 minutes from Life Pharmacy Metro Station,https://www.nakheel.com/en/new-launches/palm-central-private-residences,1,2026-12-31
+Oceanz,Danube,from_price,"AED 2482000 (1BR, one home left); plan 10/20/70, handover Q1 2027; unchanged",https://app.reelly.ai/projects/620,2,2026-12-31
+"Chelsea Residences, final tower",Damac,from_price,AED 2548000 (1BR); plan 5/55/40; unchanged,https://app.reelly.ai/projects/3916,2,2026-12-31

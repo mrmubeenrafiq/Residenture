@@ -785,12 +785,35 @@ def news_cmd():
     news(int(a[0]), '--send' in sys.argv and not DRY, most)
 
 
+def news_replies(c):
+    """Replies from newsletter readers (read only). A fault here never stops the rest of the mail command."""
+    try:
+        sys.path.insert(0, os.path.join(SH, '_tools'))
+        import news_replies as R, vault_mail
+        return R.sync(c, vault_mail, now(), R.reached(os.path.join(SH, '_logs', 'offplan_log.csv')))
+    except Exception as e:
+        c.rollback(); print('newsletter replies skipped:', type(e).__name__)
+        return 0, 0
+
+
+def news_board(c):
+    """The newsletter strip for the owner's private board, or None when it cannot be made."""
+    try:
+        import news_replies as R
+        return R.board(c, R.load(NEWS_DIR), now())
+    except Exception as e:
+        print('newsletter strip skipped:', type(e).__name__)
+        return None
+
+
 def mail_cmd():
     c = con()
-    ns, nq = sync_mail(c), send_queue(c)
+    ns = sync_mail(c)
+    nr, left = news_replies(c)          # before anything is sent, so a stop counts at once
+    nq = send_queue(c)
     nsub = send_subs(c)
     rebuild_comm(c)
-    print('synced', ns, 'sent', nq, 'subs', nsub, 'lists', json.dumps(list_counts(c), sort_keys=True))
+    print('synced', ns, 'sent', nq, 'subs', nsub, 'replies', nr, 'stopped', left, 'lists', json.dumps(list_counts(c), sort_keys=True))
 
 
 def _clip(t, n=110):
@@ -847,7 +870,7 @@ def snapshot():
     CM = {}
     for r in c.execute("SELECT owner_id,at,who,t FROM comm ORDER BY at DESC"):
         CM.setdefault(str(r['owner_id']), []).append({'at': r['at'], 'who': r['who'], 't': r['t']})
-    print('VAULTJSON ' + json.dumps({'at': now(), 'owners': O, 'listings': L, 'reqs': R, 'events': E, 'comm': CM}, separators=(',', ':'), ensure_ascii=False))
+    print('VAULTJSON ' + json.dumps({'at': now(), 'owners': O, 'listings': L, 'reqs': R, 'events': E, 'comm': CM, 'news': news_board(c)}, separators=(',', ':'), ensure_ascii=False))
 
 
 if __name__ == '__main__':
