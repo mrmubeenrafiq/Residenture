@@ -1,5 +1,5 @@
 {
- "about": "The newsletter's words and payment steps for each off-plan project. 'checked' is the day steps, homes left and built figures were compared with Reelly and the Dubai Land Department inspection it shows; it must be the same day as 'checked' in issues.json, or the issue is not built. steps: b = on booking, w = within n months, c = while it is built (n payments, each %), h = with the keys, p = over n months after the keys. alt = other plans offered: booking, building, keys (or months after the keys when a fourth number is given). angle: invest or home. No price goes into these texts, no old price, no promised growth, no deadline that the developer has not published.",
+ "about": "The newsletter's words and payment steps for each off-plan project. 'checked' is the day steps, homes left and built figures were compared with Reelly and the Dubai Land Department inspection it shows; a project can carry its own 'checked', and it must be the same day as its issue's 'checked' in issues.json, or the issue is not built. steps: b = on booking, w = within n months, c = while it is built (n payments, each % or 0, then the single payments in % when they differ), h = with the keys, p = over n months after the keys. alt = other plans offered: booking, building, keys (or months after the keys when a fourth number is given). angle: invest or home. No price goes into these texts, no old price, no promised growth, no deadline that the developer has not published.",
  "checked": "2026-12-27",
  "grow": {
   "air": {"en": "The first phase of the new Al Maktoum airport is planned to open in 2032.", "fr": "La première phase du nouvel aéroport Al Maktoum doit ouvrir en 2032.", "ar": "من المخطط افتتاح المرحلة الأولى من مطار آل مكتوم الجديد في 2032.", "zh": "新阿勒马克图姆机场一期计划于 2032 年启用。", "ru": "Первая очередь нового аэропорта Аль-Мактум должна открыться в 2032 году."},
@@ -14,17 +14,17 @@
   "blue": {"en": "Dubai's Metro Blue Line will have 14 stations over 30 km, with opening planned for 9 September 2029.", "fr": "La ligne bleue du métro de Dubaï aura 14 stations sur 30 km, avec une ouverture prévue le 9 septembre 2029.", "ar": "سيضم الخط الأزرق لمترو دبي 14 محطة على امتداد 30 كيلومتراً، والافتتاح مخطط في 9 سبتمبر 2029.", "zh": "迪拜地铁蓝线全长 30 公里，设 14 座车站，计划于 2029 年 9 月 9 日开通。", "ru": "Синяя линия метро Дубая: 14 станций на 30 км, открытие намечено на 9 сентября 2029 года."}
  },
  "p": {
-  "palm-central-private-residences": {
+  "palm-central-private-residences": {"checked": "2026-12-31", 
    "angle": "invest",
    "hook": {"en": "Beach living on Palm Jebel Ali, with only three buildings", "fr": "Vivre à la plage sur Palm Jebel Ali, dans trois immeubles seulement", "ar": "الحياة على الشاطئ في نخلة جبل علي، في ثلاثة مبانٍ فقط", "zh": "杰贝阿里棕榈岛的海滩生活，仅三栋楼", "ru": "Жизнь у пляжа на Палм-Джебель-Али, всего три корпуса"},
    "case": {"en": "Beachfront is always limited, and this collection is just three low-rise buildings above a private beach. Nakheel, the developer of Palm Jumeirah, adds an infinity pool, padel courts and beach volleyball.", "fr": "Le front de mer est toujours limité, et cette collection ne compte que trois immeubles bas au-dessus d'une plage privée. Nakheel, le promoteur de Palm Jumeirah, y ajoute une piscine à débordement, des courts de padel et du beach-volley.", "ar": "الواجهة البحرية محدودة دائماً، وهذه المجموعة ثلاثة مبانٍ منخفضة فقط فوق شاطئ خاص. تضيف نخيل، مطوّرة نخلة جميرا، مسبحاً لا متناهياً وملاعب بادل وكرة طائرة شاطئية.", "zh": "海滨土地永远有限，而这个系列只有三栋低层建筑，下方就是私人海滩。朱美拉棕榈岛的开发商 棕榈岛集团 还配备了无边泳池、板式网球场和沙滩排球场。", "ru": "Первой линии у моря всегда мало, а здесь только три малоэтажных корпуса над частным пляжем. Nakheel, застройщик Палм-Джумейра, добавляет бассейн инфинити, корты для падела и пляжный волейбол."},
-   "steps": [["b", 20], ["c", 50, 7], ["h", 30]],
+   "steps": [["b", 20], ["c", 50, 7, 0, [5, 5, 10, 10, 10, 5, 5]], ["h", 30]],
    "alt": [[20, 40, 40]],
    "grow": ["air"],
-   "left": 12,
+   "metro": "Life Pharmacy",
    "loc": {"en": "On Palm Jebel Ali: about 16 minutes from the metro, 24 from Al Maktoum airport and Expo City, and 25 from Dubai Marina.", "fr": "Sur Palm Jebel Ali : à environ 16 minutes du métro, 24 de l'aéroport Al Maktoum et d'Expo City, et 25 de Dubai Marina.", "ar": "في نخلة جبل علي: نحو 16 دقيقة إلى المترو، و24 إلى مطار آل مكتوم وإكسبو سيتي، و25 إلى دبي مارينا.", "zh": "位于杰贝阿里棕榈岛：距地铁约 16 分钟，距阿勒马克图姆机场和世博城约 24 分钟，距迪拜码头约 25 分钟。", "ru": "На Палм-Джебель-Али: около 16 минут до метро, 24 до аэропорта Аль-Мактум и Экспо Сити, 25 до Дубай Марина."}
   },
-  "shahrukhz-residences": {
+  "shahrukhz-residences": {"checked": "2026-12-31", 
    "angle": "home",
    "hook": {"en": "A furnished seaside home, with 40% left for after the keys", "fr": "Un logement meublé au bord de la mer, avec 40 % à payer après les clés", "ar": "منزل مفروش قرب البحر، و40% من السعر بعد استلام المفاتيح", "zh": "海边精装带家具住宅，40% 房款交房后再付", "ru": "Меблированная квартира у моря: 40% цены уже после ключей"},
    "case": {"en": "You move in first and keep paying later: 40% of the price is spread over 30 months after handover. The home comes fully furnished, with a cinema, padel and a kids' water park in the building.", "fr": "Vous emménagez d'abord et vous payez le reste plus tard : 40 % du prix est étalé sur 30 mois après la remise des clés. Le logement est livré entièrement meublé, avec cinéma, padel et parc aquatique pour enfants dans l'immeuble.", "ar": "تسكنون أولاً وتكملون الدفع لاحقاً: 40% من السعر موزعة على 30 شهراً بعد التسليم. المنزل مفروش بالكامل، وفي المبنى سينما وملعب بادل وحديقة مائية للأطفال.", "zh": "先入住，后付款：40% 的房款在交房后 30 个月内分期支付。住宅配齐家具，楼内设有影院、板式网球场和儿童水上乐园。", "ru": "Сначала вы въезжаете, а остаток платите потом: 40% цены распределены на 30 месяцев после передачи ключей. Квартира сдаётся полностью с мебелью, в доме есть кинотеатр, падел и детский аквапарк."},
@@ -39,7 +39,8 @@
    "steps": [["b", 20], ["w", 10, 6], ["w", 10, 12], ["h", 60]],
    "grow": [["y", "Dubai Marina", "5.88"]],
    "left": 32,
-   "built": [27, "2026-09-25"]
+   "built": [27, "2026-09-25"],
+   "handover": "2029"
   },
   "azizi-milan": {
    "angle": "home",
