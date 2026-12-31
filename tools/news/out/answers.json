@@ -99,6 +99,13 @@
   "13": [
    "damac-district",
    "damac-riverside-views"
+  ],
+  "15": [
+   "dugasta-paradise",
+   "al-haseen-residences-5"
+  ],
+  "16": [
+   "astra-residences"
   ]
  },
  "subjects": {
@@ -153,6 +160,13 @@
   "a first home in dubai: films and full payment plans": [
    "damac-district",
    "damac-riverside-views"
+  ],
+  "pay after you move in: films and full payment plans": [
+   "dugasta-paradise",
+   "al-haseen-residences-5"
+  ],
+  "pay after you move in, part two: films and full payment plans": [
+   "astra-residences"
   ]
  },
  "p": {
@@ -466,7 +480,8 @@
     "dugasta paradise",
     "paradise view",
     "paradise"
-   ]
+   ],
+   "checked": "2026-12-31"
   },
   "al-haseen-residences-5": {
    "n": "Al Haseen Residences 5",
@@ -491,7 +506,8 @@
    "alias": [
     "al haseen",
     "haseen"
-   ]
+   ],
+   "checked": "2026-12-31"
   },
   "astra-residences": {
    "n": "Astra Residences",
@@ -515,7 +531,8 @@
    "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
    "alias": [
     "astra"
-   ]
+   ],
+   "checked": "2026-12-31"
   },
   "greencrest": {
    "n": "Greencrest",
