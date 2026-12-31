@@ -129,4 +129,54 @@ class Flow(unittest.TestCase):
         self.assertEqual(len(R.board(c, A, NOW)['rows']), 1); self.assertEqual(R.board(c, A, '2027-02-10 08:00:00')['rows'], [])
 
 
+
+class Answer(unittest.TestCase):
+    """The automatic answer. A person who got the films email at 08:00 on 9 January writes back."""
+    S1, S2 = 'Re: Homes by the water: films and full payment plans', 'Re: Homes by the water, part two: films and full payment plans'
+    def run_(self, *mails, **k):
+        c = k.pop('c', None) or db(); sent = {m[0]: '2027-01-09 08:00:00' for m in mails}; R.sync(c, box(*mails), NOW, sent); out = []
+        def send(to, sub, body): out.append((to, sub, body)); return k.get('status', 200)
+        self.n = R.answer(c, k.get('A', A), k.get('now', '2027-01-09 21:00:00'), send, k.get('blocked', ()), k.get('veto'), k.get('desk', ())); self.c = c; return out
+    def test_answers_once_and_asks_for_whatsapp(self):
+        m = ('sara@x.com', 'Sara K', self.S1, 'What is the price of Shahrukhz?'); out = self.run_(m)
+        self.assertEqual(len(out), 1); to, s, b = out[0]; self.assertEqual((to, s), ('sara@x.com', self.S1)); self.assertTrue(b.startswith('Hi Sara,')); self.assertIn(R.aed(A['p']['shahrukhz-residences']['from']), b); self.assertIn('send me your WhatsApp number', b); self.assertIn(R.MINE, b)
+        self.assertEqual(self.run_(m, c=self.c), []); r = R.board(self.c, A, '2027-01-09 21:05:00')['rows'][0]; self.assertIn('Answered by email on 10 Jan, 01:00, asked for their WhatsApp', r['note'])
+    def test_number_given(self):
+        b = self.run_(('a@x.com', '', self.S1, 'Payment plan please, my WhatsApp is +971 50 123 4567'))[0][2]; self.assertNotIn('send me your WhatsApp', b); self.assertIn(R.MINE, b); self.assertIn('Payment plan', b)
+    def test_the_email_they_answered_names_the_projects(self):
+        b = self.run_(('a@x.com', '', self.S1, 'Interested'))[0][2]; self.assertIn('Palm Central', b); self.assertIn('Shahrukhz', b)
+        b = self.run_(('a@x.com', '', self.S2, 'Interested'))[0][2]; self.assertIn('Chelsea', b); self.assertNotIn('Palm Central', b)
+    def test_who_gets_no_automatic_answer(self):
+        for t in ('Please stop', 'Not interested, what else?', 'Where did you get my email address?', 'How did you find my contact details', 'This is a scam', 'I will call the police', 'I am out of office until Monday'): self.assertEqual(self.run_(('a@x.com', '', self.S1, t)), [], t)
+        m = ('a@x.com', '', self.S1, 'Price?'); self.assertEqual(self.run_(m, blocked={'a@x.com'}), []); self.assertEqual(self.run_(m, veto=lambda a, s, b: True), []); self.assertEqual(self.run_(m, desk=['0']), [])
+        self.assertEqual(self.run_(m, now='2027-01-09 10:05:00'), []); self.assertEqual(self.run_(m, now='2027-01-13 10:05:00'), [])      # still writing, or too old
+        c = db(); sub(c, 'gone@x.com', status='unsub'); self.assertEqual(self.run_(('gone@x.com', '', self.S1, 'price?'), c=c), [])
+    def test_never_guesses(self):
+        b = self.run_(('a@x.com', '', self.S1, 'Is the building pet friendly?'))[0][2]; self.assertIn('check it and come back to you', b); self.assertNotIn('AED', b)
+        b = self.run_(('a@x.com', '', self.S1, 'I want to sell my apartment in Marina'))[0][2]; self.assertIn('about your property', b); self.assertNotIn('AED', b)
+        self.assertTrue(R.ours_to_answer(self.run_(('a@x.com', '', self.S1, 'price?')) and self.c, '0')); self.run_(('a@x.com', '', self.S1, 'I want to sell my apartment')); self.assertFalse(R.ours_to_answer(self.c, '0')); self.assertFalse(R.ours_to_answer(self.c, '99'))
+    def test_no_old_prices(self):
+        O = json.loads(json.dumps(A)); O['p']['oceanz']['checked'] = '2026-12-01'; b = self.run_(('a@x.com', '', self.S1, 'Price of Oceanz?'), A=O)[0][2]; self.assertNotIn('AED', b); self.assertIn('come back to you', b)
+    def test_second_message_is_short(self):
+        m = [('a@x.com', 'Al', self.S1, 'Price?')]; self.run_(*m, now='2027-01-09 10:30:00'); m.append(('a@x.com', 'Al', self.S1, '+971 50 123 4567'))
+        b = self.run_(*m, c=self.c, now='2027-01-09 11:30:00')[0][2]; self.assertIn('I have your WhatsApp number', b); self.assertNotIn('AED', b)
+        m.append(('a@x.com', 'Al', self.S1, 'And handover?')); self.assertEqual(self.run_(*m, c=self.c, now='2027-01-09 12:30:00'), [])      # two a day at most
+    def test_reminders(self):
+        m = ('a@x.com', 'Al', self.S1, 'Price?'); self.run_(m); c = self.c; go = lambda d: self.run_(m, c=c, now='2027-01-%s 21:30:00' % d)
+        self.assertEqual(go('11'), []); b = go('12'); self.assertIn('Which WhatsApp number', b[0][2]); self.assertIn('reply STOP', b[0][2]); self.assertEqual(go('15'), []); self.assertEqual(len(go('19')), 1); self.assertEqual(go('25'), [])
+        self.run_(('b@x.com', '', self.S1, 'Price? +971 50 123 4567')); self.assertEqual(self.run_(('b@x.com', '', self.S1, 'Price? +971 50 123 4567'), c=self.c, now='2027-01-13 21:30:00'), [])
+    def test_brakes(self):
+        out = self.run_(*[('p%d@x.com' % i, '', self.S1, 'Price?') for i in range(9)] * 1, now='2027-01-09 23:30:00'); self.assertEqual(len(out), 9)
+        real, R.PER_DAY = R.PER_DAY, 2
+        try: self.assertEqual(len(self.run_(*[('p%d@x.com' % i, '', self.S1, 'Price?') for i in range(5)], now='2027-01-09 23:30:00')), 2)
+        finally: R.PER_DAY = real
+    def test_too_fast_is_tried_again_and_an_error_is_not_repeated(self):
+        class E(Exception): code = 429
+        def bad(*a): raise E()
+        c = db(); m = ('a@x.com', '', self.S1, 'Price?'); R.sync(c, box(m), NOW, {'a@x.com': '2027-01-09 08:00:00'}); self.assertEqual(R.answer(c, A, '2027-01-09 21:00:00', bad), 0); self.assertEqual(len(self.run_(m, c=c)), 1)
+        self.run_(m, status='ERR'); self.assertEqual(self.run_(m, c=self.c), [])
+    def test_words(self):
+        for t in ('Price?', 'Interested', 'Is it safe?', 'Metro nearby?', 'My number is +971 50 123 4567', 'Call me'):
+            b = self.run_(('a@x.com', 'Sara', self.S1, t))[0][2]; self.assertNotRegex(b, r'(?i)reelly|bayut|property finder|checked|None|undefined|\u2014|\u2013|guarantee|{', t); self.assertIn(R.MINE, b); self.assertTrue(b.endswith('Dubai Property Nest'))
+
 if __name__ == '__main__': unittest.main()

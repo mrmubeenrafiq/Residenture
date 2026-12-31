@@ -9,7 +9,7 @@
 #   python3 vault_daily.py subs           how many people are on each list (numbers only)
 #   python3 vault_daily.py snapshot       one JSON line (listings, owners, client needs) for the owner's private Claude artifact; no emails or tokens
 # Tone rule: every message is polite, humble and warm. No pressure, no warnings, one clear next step, stop link always.
-import csv, datetime as dt, html, json, os, re, secrets, shutil, sqlite3, sys, unicodedata
+import csv, datetime as dt, html, json, os, re, secrets, shutil, sqlite3, sys, time, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stop_rule
 
@@ -443,7 +443,7 @@ def intake():
     done = set(json.load(open(done_p))) if os.path.exists(done_p) else set()
     sup = suppressed()
     sys.path.insert(0, os.path.join(SH, '_tools'))
-    import vault_mail
+    import vault_mail, news_replies as films
     n = 0
     for uid, frm, name, body in vault_mail.inbox_replies(since_days=60, skip=done):
         key = str(uid)
@@ -451,6 +451,8 @@ def intake():
         email = (frm or '').strip().lower()
         if stop_rule.is_stop('', body) and (stop_rule.is_short(body) or pool_row(email)): stop_owner(c, email); done.add(key); continue
         if email in sup or NEG.search(body or '') or vault_mail.is_auto(body or ''):
+            done.add(key); continue
+        if films.ours_to_answer(c, key):      # an answer to the films email is a buyer, not a property
             done.add(key); continue
         d = parse(body or '')
         pr = pool_row(email)
@@ -796,6 +798,20 @@ def news_replies(c):
         return 0, 0
 
 
+def news_answer(c):
+    """Answers new replies to the films email by itself. Off switch: a file named answers_off in the logs folder. A fault here never stops the rest."""
+    try:
+        import news_replies as R, vault_mail
+        L = os.path.join(SH, '_logs')
+        if DRY or os.path.exists(os.path.join(L, 'answers_off')): return 0
+        desk = [r.get('uid') for r in csv.DictReader(open(os.path.join(L, 'desk_replies.csv'), encoding='utf-8', errors='ignore'))] if os.path.exists(os.path.join(L, 'desk_replies.csv')) else []
+        veto = lambda a, s, b: vault_mail._ns['classify'](a, s, b) != 'engaged'
+        return R.answer(c, R.load(NEWS_DIR), now(), vault_mail.send, suppressed(), veto, desk, time.sleep)
+    except Exception as e:
+        c.rollback(); print('automatic answers skipped:', type(e).__name__, str(e)[:120])
+        return 0
+
+
 def news_board(c):
     """The newsletter strip for the owner's private board, or None when it cannot be made."""
     try:
@@ -812,8 +828,9 @@ def mail_cmd():
     nr, left = news_replies(c)          # before anything is sent, so a stop counts at once
     nq = send_queue(c)
     nsub = send_subs(c)
+    na = news_answer(c)
     rebuild_comm(c)
-    print('synced', ns, 'sent', nq, 'subs', nsub, 'replies', nr, 'stopped', left, 'lists', json.dumps(list_counts(c), sort_keys=True))
+    print('synced', ns, 'sent', nq, 'answered', na, 'subs', nsub, 'replies', nr, 'stopped', left, 'lists', json.dumps(list_counts(c), sort_keys=True))
 
 
 def _clip(t, n=110):

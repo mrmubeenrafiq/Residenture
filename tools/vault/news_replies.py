@@ -246,6 +246,12 @@ def first_name(v):
     return v[:1].upper() + v[1:] if re.match(r"^[^\W\d_][^\d_@.]{0,24}$", v) else ''
 
 
+def about(m, A):
+    """The projects a reply is about when it names none: the ones in the email they answered, known by its subject."""
+    t = plain(m['subject'])
+    return find_projects(t, A) or next((s for k, s in A.get('subjects', {}).items() if k in t), None) or A['issues'].get(str(m['last_issue'] or 1), A['issues']['1'])[:1]
+
+
 def board(c, A, now):
     """The strip on the owner's private Morning Board: one row per reader, newest first. People who asked to stop are only counted, never listed."""
     c.execute(SQL)
@@ -253,6 +259,7 @@ def board(c, A, now):
     by = {}
     for r in c.execute("SELECT r.*, s.name sname, s.status, s.last_issue, s.email FROM news_replies r LEFT JOIN subs s ON s.id=r.sub_id WHERE r.at>=? ORDER BY r.at DESC", (since,)).fetchall():
         by.setdefault((r['sub_id'], r['addr']), []).append(r)
+    c.execute(ASQL); told = {r[0]: r[1] for r in c.execute("SELECT addr, MAX(at) FROM news_answers WHERE status LIKE '2%' AND kind<>'reminder' GROUP BY addr")}
     rows, stopped = [], len({r[0] for r in c.execute("SELECT CASE sub_id WHEN 0 THEN addr ELSE sub_id END FROM news_replies WHERE stop=1 AND at>=?", (since,))})
     gone = {r[0] for r in c.execute("SELECT id FROM subs WHERE status NOT IN ('confirmed','paused')")}
     for (sid, addr), ms in by.items():
@@ -262,8 +269,7 @@ def board(c, A, now):
         day = (dt.datetime.strptime(ms[0]['at'][:19], '%Y-%m-%d %H:%M:%S') - dt.timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')
         text = '\n'.join(m['body'] for m in ms if m['at'] >= day)        # two emails in two days are one question
         k, h = asks(text); P = find_projects(text, A); named = bool(P)
-        no = str(ms[0]['last_issue'] or 1)
-        if not P: P = find_projects(ms[0]['subject'], A) or A['issues'].get(no, A['issues']['1'])[:1]
+        if not P: P = about(ms[0], A)
         tel = odd = ''
         for m in ms:
             t, o = phone(m['body']); tel, odd = tel or t, odd or o
@@ -281,6 +287,9 @@ def board(c, A, now):
         if cash: note.append('Budget ' + aed(cash) + (', below the starting price' if cash < A['p'][P[0]]['from'] else ''))
         if odd and not tel: note.append('They wrote ' + odd + ', no country code')
         if re.search(r'[\u0400-\u04ff\u0600-\u06ff\u4e00-\u9fff]', text): note.append('Not written in English')
+        if SELLER.search(plain(text)): note.append('Read first: they may have a property to sell or rent out')
+        if PRIVACY.search(plain(text)): note.append('Read first: they ask where we got their address, or they are upset')
+        if addr in told: note.append('Answered by email on ' + local(told[addr]) + ('' if tel else ', asked for their WhatsApp'))
         rows.append({'at': ms[0]['at'], 'name': name or 'Reader', 'project': [A['p'][s]['n'] for s in P[:3]], 'named': named, 'asks': labels, 'said': re.sub(r'\s+', ' ', ms[0]['body'])[:240],
                      'phone': tel, 'email': addr, 'subject': 'Re: ' + re.sub(r'^\s*(?:re\s*:\s*)+', '', ms[0]['subject'], flags=re.I), 'note': note, 'draft': draft(name, P, k, h, A, beds, bool(tel), metro),
                      'draft_email': draft(name, P, k, h, A, beds, False, metro, '+' + tel) if tel else ''})
@@ -288,6 +297,91 @@ def board(c, A, now):
     last = c.execute("SELECT subject, SUM(status LIKE '2%') n, MAX(at) at FROM outbox WHERE kind='news' GROUP BY subject ORDER BY MAX(at) DESC LIMIT 1").fetchone()
     return {'rows': rows, 'stopped': stopped, 'readers': readers, 'prices': A['checked'],
             'sent': {'issue': int(re.sub(r'\D', '', last['subject']) or 0), 'n': last['n'], 'at': last['at']} if last else None}
+
+
+# ---------------- the automatic answer (the owner's order of 31 Dec 2026) ----------------
+ASQL = """CREATE TABLE IF NOT EXISTS news_answers(id INTEGER PRIMARY KEY, uid TEXT, addr TEXT, at TEXT, kind TEXT, status TEXT)"""
+PER_RUN, PER_DAY, PER_PERSON_DAY, PER_PERSON = 10, 60, 2, 6      # brakes: two mail robots can never talk to each other for long
+WAIT_MIN, FRESH_DAYS, PRICE_DAYS = 10, 3, 14                      # a person often sends two emails in a row; older mail is the owner's; older prices are not sent
+REMIND = (3, 10)                                                   # days after our last answer, only while we have no WhatsApp number
+SELLER = re.compile(r"\b(?:sell(?:ing)?|rent(?:ing)? out|list(?:ing)?|lease) (?:my|our|a|an|the|this)\b(?! home in| project)|\bmy (?:\w+ ){0,2}(?:apartment|flat|unit|villa|townhouse|office|property|properties|plot|land|tenant)\b|\bi(?:'m| am)? (?:the )?(?:owner|landlord)\b|\bfor sale\b", re.I)
+PRIVACY = re.compile(r"\b(?:where|how|who)\b[^?.]{0,40}\b(?:get|got|find|found|obtain\w*|have|gave)\b[^?.]{0,20}\bmy\s+(?:\w+ )?(?:e-?mail|address|contact|details|data|number|name|info\w*)\b|\bgdpr\b|\bprivacy\b|\bdata protection\b|\blawyer\b|\bpolice\b|\bscam\w*\b|\bfraud\w*\b|\bwho (?:are|is) (?:you|this)\b|\bcomplain\w*\b", re.I)
+T = lambda s: dt.datetime.strptime(s[:19].replace('T', ' '), '%Y-%m-%d %H:%M:%S')
+local = lambda s: (T(s) + dt.timedelta(hours=4)).strftime('%-d %b, %H:%M')
+
+
+def _known_phone(c, ms, addr):
+    for m in ms:
+        t = phone(m['body'])[0]
+        if t: return t
+    q = c.execute("SELECT phone FROM reqs WHERE lower(email)=? AND COALESCE(phone,'')<>'' ORDER BY id DESC LIMIT 1", (addr,)).fetchone()
+    return phone('+' + re.sub(r'\D', '', q['phone']))[0] if q and len(re.sub(r'\D', '', q['phone'])) > 10 else ''
+
+
+def reply_text(name, new, P, A, first, tel, now, own=False):
+    """The email for the messages in `new` (text). Only facts from our own pages; what we do not know is promised, never guessed."""
+    hello, end = 'Hi ' + name + ',' if name else 'Hello,', 'Mubeen Rafiq\nDubai Property Nest'
+    k, h = asks(new); ask = '' if tel else 'Please send me your WhatsApp number, with the country code, so I can answer you faster. '
+    mine = ask + 'You can also message me on my WhatsApp: ' + MINE + '.' if ask else 'My WhatsApp is ' + MINE + '. Message me there at any time.'
+    if own: return '\n\n'.join([hello, 'Thank you for telling me about your property. I will read your details and answer you myself.', mine, end])
+    if not k and not h and not first:                       # we already sent the facts: a short, human line is enough
+        if phone(new)[0]: return '\n\n'.join([hello, 'Thank you, I have your WhatsApp number. I will message you there.', mine, end])
+        if not re.search(r'[?؟？]', new): return '\n\n'.join([hello, 'Thank you for your message. I have read it and I will come back to you.', mine, end])
+    if not k and not h and re.search(r'[?؟？]', new): h = ['Your question']
+    old = [s for s in P if not A['p'][s].get('checked') or (T(now) - dt.datetime.strptime(A['p'][s]['checked'], '%Y-%m-%d')).days > PRICE_DAYS]
+    if old and ('price' in k or 'plan' in k or not k): k, h = [x for x in k if x == 'view'], ['The latest price']      # never send a price we did not check lately
+    return draft(name, P, k, h, A, bed_count(new), bool(tel), bool(METRO.search(new)))
+
+
+def answer(c, A, now, send, blocked=(), veto=None, desk=(), nap=None):
+    """Answers every new reply by email once, asks for a WhatsApp number while we have none, and reminds twice. Returns how many went out.
+    blocked: stop list. veto(addr, subject, body): the outreach rules see a stop or a complaint. desk: message ids the Reply Desk answered already.
+    Left for the owner, with a note on the board: people who are upset, ask where their address is from, or may not be interested."""
+    c.execute(SQL); c.execute(ASQL)
+    day = lambda n: (T(now) - dt.timedelta(days=n)).strftime('%Y-%m-%d %H:%M:%S')
+    log = {}
+    for r in c.execute("SELECT * FROM news_answers ORDER BY id").fetchall(): log.setdefault(r['addr'], []).append(r)
+    total, sent = sum(r['at'] >= day(1) for v in log.values() for r in v), 0
+    by = {}
+    for r in c.execute("SELECT r.*, s.name sname, s.status, s.last_issue, s.email FROM news_replies r LEFT JOIN subs s ON s.id=r.sub_id WHERE r.at>=? ORDER BY r.at DESC", (day(DAYS + 7),)).fetchall(): by.setdefault(r['addr'], []).append(r)
+    for addr, ms in by.items():
+        if sent >= PER_RUN or total + sent >= PER_DAY: break
+        L = log.get(addr, []); ok = [r for r in L if r['status'][:1] == '2']
+        if addr in blocked or any(m['stop'] for m in ms) or any(m['sub_id'] and m['status'] not in ('confirmed', 'paused') for m in ms): continue
+        ms = [m for m in ms if m['body']]
+        if not ms or len(L) >= PER_PERSON or sum(r['at'] >= day(1) for r in L) >= PER_PERSON_DAY: continue
+        done = {u for r in L for u in r['uid'].split(' ')} | {str(u) for u in desk}
+        new = [m for m in ms if m['uid'] not in done and m['at'] >= day(FRESH_DAYS)]
+        everything = plain('\n'.join(m['body'] for m in ms))
+        if SOFT.search(everything) or PRIVACY.search(everything) or veto and any(veto(addr, m['subject'], m['body']) for m in ms): continue
+        name = first_name(ms[0]['sname'] if addr == (ms[0]['email'] or '').lower() else '') or first_name(ms[0]['name'])
+        tel, subject = _known_phone(c, ms, addr), 'Re: ' + re.sub(r'^\s*(?:re\s*:\s*)+', '', ms[0]['subject'], flags=re.I)
+        if new:
+            if T(new[0]['at']) > T(now) - dt.timedelta(minutes=WAIT_MIN): continue
+            text = '\n'.join(m['body'] for m in new)
+            P = find_projects(text, A) or next((p for p in (find_projects(m['body'], A) for m in ms) if p), None) or about(ms[0], A)
+            kind, uid, body = 'answer', ' '.join(m['uid'] for m in new), reply_text(name, text, P[:3], A, not ok, tel, now, bool(SELLER.search(plain(text))))
+        else:
+            n = sum(r['kind'] == 'reminder' for r in ok)
+            if tel or not ok or n >= len(REMIND) or SELLER.search(everything) or ok[0]['at'] > day(REMIND[n]) or ok[-1]['at'] > day(2): continue
+            kind, uid = 'reminder', ''
+            body = '\n\n'.join(['Hi ' + name + ',' if name else 'Hello,', 'I would like to send you the floor plans and the homes that are open now. Which WhatsApp number can I use? Please include the country code.',
+                                 'You can also message me on my WhatsApp: ' + MINE + '.', 'If you do not want any more emails from us, reply STOP.', 'Mubeen Rafiq\nDubai Property Nest'])
+        # written down before it is sent: if anything breaks in between, nobody gets the same answer twice
+        i = c.execute("INSERT INTO news_answers(uid,addr,at,kind,status) VALUES(?,?,?,?,'sending')", (uid, addr, now, kind)).lastrowid; c.commit()
+        try: st = str(send(addr, subject, body))
+        except Exception as e: st = 'ERR %s' % (getattr(e, 'code', '') or type(e).__name__)
+        if st == 'ERR 429': c.execute("DELETE FROM news_answers WHERE id=?", (i,)); c.commit(); break      # too fast, nothing went out: the next run tries again
+        c.execute("UPDATE news_answers SET status=? WHERE id=?", (st, i)); c.commit(); sent += st[:1] == '2'
+        if nap: nap(6)
+    return sent
+
+
+def ours_to_answer(c, uid):
+    """True when this message is an answer to the films email and not an owner offering a property, so it must not become a listing."""
+    try: r = c.execute("SELECT body FROM news_replies WHERE uid=?", (str(uid),)).fetchone()
+    except Exception: return False
+    return bool(r) and not SELLER.search(plain(r['body'] or ''))
 
 
 def load(news_dir):
