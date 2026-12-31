@@ -24,6 +24,26 @@ class T(unittest.TestCase):
     def test_ready(self):
         m = {'checked': '2026-12-31', 'address': 'x'}
         self.assertEqual(O.ready(m, dt.date(2027, 1, 2)), ''); self.assertTrue(O.ready(m, dt.date(2027, 1, 3))); self.assertTrue(O.ready({'checked': '2026-12-31'}, dt.date(2026, 12, 31)))
+    def test_too_fast_waits_and_tries_the_same_person_again(self):
+        import csv, tempfile
+        log = os.path.join(tempfile.mkdtemp(), 'log.csv'); tried, waits = [], []
+        class E(Exception): code = 429
+        class D:
+            st = {'issue': 1}; n = {'now': lambda: NOW}
+            def __init__(s): s.log = log
+            def text(s): return ({'checked': '2026-12-31', 'address': 'x'}, '', '')
+            def read_replies(s): pass
+            def reasons(s): return {}
+            def facts(s): return [{'email': 'a@x.com', 'hi': 'Hello,'}, {'email': 'b@x.com', 'hi': 'Hello,'}], 2, '', 0
+            def mail(s, to, hi, t):
+                tried.append(to)
+                if tried == ['a@x.com']: raise E()
+                return 204
+        real, O.Desk, nap, O.time.sleep = O.Desk, D, O.time.sleep, waits.append
+        try: O.main(['send'])
+        finally: O.Desk, O.time.sleep = real, nap
+        self.assertEqual(tried, ['a@x.com', 'a@x.com', 'b@x.com']); self.assertIn(30, waits)
+        with open(log) as f: self.assertEqual([r['status'] for r in csv.DictReader(f)], ['204', '204'])
 
 
 if __name__ == '__main__': unittest.main()
