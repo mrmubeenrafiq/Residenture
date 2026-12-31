@@ -146,11 +146,15 @@ def main(a):
         for i, p in enumerate(P[:n]):
             if i % 25 == 0: gone = set(d.reasons())            # a stop that arrives during the run counts
             if p['email'] in gone: continue
-            try: st = d.mail(p['email'], p['hi'], T); bad = 0
-            except Exception as e: st = 'ERR %s' % (getattr(e, 'code', '') or type(e).__name__); bad += 1
+            for wait in (30, 60, 0):                                # 429 = too fast: nothing was sent, wait and try the same person again
+                try: st = d.mail(p['email'], p['hi'], T)
+                except Exception as e: st = 'ERR %s' % (getattr(e, 'code', '') or type(e).__name__)
+                if st != 'ERR 429' or not wait: break
+                time.sleep(wait)
+            bad = 0 if str(st).startswith('2') else bad + 1
             w.writerow([d.n['now']().isoformat(timespec='seconds'), p['email'], d.st['issue'], st]); f.flush(); k += str(st).startswith('2')
             if bad >= 5: print('STOPPED: 5 errors in a row,', st); break
-            time.sleep(4)
+            time.sleep(6)                                          # the mail server takes about 12 a minute
     print('SENT', k, 'LEFT', len(P) - k)
 
 
