@@ -18,6 +18,7 @@ const ALIAS = {
   'azizi-milan': ['milan'], 'azizi-venice': ['venice'], 'oceanz': ['oceanz', 'oceans by danube'], 'mercedes-benz-places': ['mercedes', 'mercedes benz'],
   'bugatti-residences': ['bugatti'], 'burj-binghatti-jacob-and-co-residences': ['burj binghatti', 'jacob and co', 'jacob & co', 'jacob co'],
   'six-senses-residences': ['six senses', '6 senses'], 'eden-house-the-park': ['eden house'], 'damac-district': ['damac district'],
+  'dugasta-paradise': ['dugasta paradise', 'paradise view', 'paradise'], 'al-haseen-residences-5': ['al haseen', 'haseen'], 'astra-residences': ['astra'],
   'provenza-residences': ['provenza'], 'the-wilds': ['the wilds', 'wilds'],
 };
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

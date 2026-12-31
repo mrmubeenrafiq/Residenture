@@ -223,6 +223,30 @@
     "ru": "Сравнивайте цену за квадратный фут, а не только общую сумму. Мы с радостью посчитаем для вас."
    },
    "market": "blue"
+  },
+  {
+   "no": 8,
+   "checked": "2026-12-31",
+   "main": "dugasta-paradise",
+   "more": [
+    "al-haseen-residences-5",
+    "astra-residences"
+   ],
+   "theme": {
+    "en": "Pay after you move in",
+    "fr": "Payer après l’emménagement",
+    "ar": "ادفعوا بعد السكن",
+    "zh": "入住后再付款",
+    "ru": "Оплата после заселения"
+   },
+   "tip": {
+    "en": "With a post-handover plan, ask how much is due each month or every 6 months, so you can match it to your income or the rent.",
+    "fr": "Avec un plan après livraison, demandez le montant dû chaque mois ou tous les 6 mois, pour l’adapter à vos revenus ou au loyer.",
+    "ar": "مع خطة الدفع بعد التسليم، اسألوا عن المبلغ المستحق كل شهر أو كل 6 أشهر، لتناسب دخلكم أو الإيجار.",
+    "zh": "选择交房后付款方案时，请问清每月或每 6 个月应付的金额，以便与您的收入或租金匹配。",
+    "ru": "При плане с оплатой после сдачи уточните сумму платежа в месяц или раз в 6 месяцев, чтобы сопоставить её с доходом или арендой."
+   },
+   "market": "pop"
   }
  ]
 }
