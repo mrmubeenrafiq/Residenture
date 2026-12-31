@@ -40,6 +40,11 @@
   "7": [
    "damac-district",
    "damac-riverside-views"
+  ],
+  "8": [
+   "dugasta-paradise",
+   "al-haseen-residences-5",
+   "astra-residences"
   ]
  },
  "p": {
@@ -317,6 +322,80 @@
    "alias": [
     "creek views",
     "creek view"
+   ]
+  },
+  "dugasta-paradise": {
+   "n": "Dugasta Paradise",
+   "by": "Dugasta",
+   "area": "Majan",
+   "url": "https://dubaipropertynest.com/dugasta-paradise/",
+   "from": 1005000,
+   "homes": "Studio to 3 bed apartments",
+   "handover": "Ready to move in",
+   "steps": [
+    "On booking: 40% (AED 402,000)",
+    "Over 60 months after the keys: 60% (AED 603,000)"
+   ],
+   "alt": "",
+   "built": "",
+   "note": "",
+   "loc": "Majan is beside Sheikh Mohammed Bin Zayed Road, about 15 minutes from Global Village and 25 minutes from Downtown Dubai by car.",
+   "metro": false,
+   "why": "The tower is finished, so you can see the home before you book. After 40% on booking, the rest runs over 5 years while you live there or rent it out.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "dugasta paradise",
+    "paradise view",
+    "paradise"
+   ]
+  },
+  "al-haseen-residences-5": {
+   "n": "Al Haseen Residences 5",
+   "by": "Dugasta",
+   "area": "Dubai Industrial City",
+   "url": "https://dubaipropertynest.com/al-haseen-residences-5/",
+   "from": 642000,
+   "homes": "Studio to 3 bed apartments",
+   "handover": "Q4 2027",
+   "steps": [
+    "On booking: 20% (AED 128,400)",
+    "While it is built: 20% (AED 128,400)",
+    "Over 60 months after the keys: 60% (AED 385,200)"
+   ],
+   "alt": "Another plan: 10% on booking, 30% while it is built, 60% with the keys.",
+   "built": "At the last inspection, in June 2026, it was 4% built.",
+   "note": "",
+   "loc": "Dubai Industrial City is about 15 minutes from Al Maktoum International Airport and 18 minutes from Dubai Parks and Resorts by car.",
+   "metro": false,
+   "why": "Only 40% is due before the keys. The other 60% is spread over the years after handover, and homes come with fitted kitchens and wardrobes.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "al haseen",
+    "haseen"
+   ]
+  },
+  "astra-residences": {
+   "n": "Astra Residences",
+   "by": "Dugasta",
+   "area": "Dubai South",
+   "url": "https://dubaipropertynest.com/astra-residences/",
+   "from": 2032000,
+   "homes": "2 bed apartments",
+   "handover": "Q4 2027",
+   "steps": [
+    "On booking: 20% (AED 406,400)",
+    "While it is built: 20% (AED 406,400)",
+    "Over 60 months after the keys: 60% (AED 1,219,200)"
+   ],
+   "alt": "",
+   "built": "At the last inspection, in July 2026, it was 15% built.",
+   "note": "",
+   "loc": "Dubai South is beside Al Maktoum International Airport and Expo City Dubai, the area of Dubai's planned new main airport.",
+   "metro": false,
+   "why": "A low-rise building with a rooftop pool and gardens. You pay 40% by handover and the other 60% over the 5 years after it.",
+   "fee": "The 4% Dubai Land Department fee and admin fees are extra.",
+   "alias": [
+    "astra"
    ]
   },
   "greencrest": {

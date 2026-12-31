@@ -212,6 +212,35 @@
    "alt": [[10, 70, 20]],
    "grow": ["blue"],
    "loc": {"en": "Between Dubai Silicon Oasis and Academic City, about 5 minutes from each and 20 from Downtown Dubai.", "fr": "Entre Dubai Silicon Oasis et Academic City, à environ 5 minutes de chacun et 20 de Downtown Dubai.", "ar": "بين واحة دبي للسيليكون والمدينة الأكاديمية، نحو 5 دقائق إلى كل منهما و20 دقيقة إلى وسط مدينة دبي.", "zh": "位于迪拜硅绿洲与学术城之间，距两地各约 5 分钟，距迪拜市中心约 20 分钟。", "ru": "Между Дубай Силикон Оазис и Академик Сити: около 5 минут до каждого и 20 до Даунтаун Дубай."}
+  },
+  "dugasta-paradise": {
+   "checked": "2026-12-31",
+   "angle": "invest",
+   "hook": {"en": "Ready to move in, then 1% a month", "fr": "Prêt à emménager, puis 1 % par mois", "ar": "جاهز للسكن، ثم 1% شهرياً", "zh": "现房可入住，之后每月付 1%", "ru": "Готово к заселению, затем 1% в месяц"},
+   "case": {"en": "The tower is finished, so you can see the home before you book. After 40% on booking, the rest runs over 5 years while you live there or rent it out.", "fr": "La tour est achevée : vous pouvez voir le logement avant de réserver. Après 40 % à la réservation, le reste s’étale sur 5 ans, pendant que vous y vivez ou le louez.", "ar": "البرج مكتمل، لذا يمكنكم رؤية المنزل قبل الحجز. بعد 40% عند الحجز، يُدفع الباقي على 5 سنوات بينما تسكنون فيه أو تؤجرونه.", "zh": "塔楼已竣工，预订前可先看房。预订时支付 40%，余款分 5 年付清，期间可自住或出租。", "ru": "Башня построена, поэтому квартиру можно посмотреть до бронирования. После 40% при бронировании остаток оплачивается за 5 лет, пока вы живёте в ней или сдаёте её."},
+   "steps": [["b", 40], ["p", 60, 60]],
+   "left": 54
+  },
+  "al-haseen-residences-5": {
+   "checked": "2026-12-31",
+   "angle": "home",
+   "hook": {"en": "A first home with 60% to pay after the keys", "fr": "Un premier logement, avec 60 % à payer après les clés", "ar": "منزلكم الأول، مع 60% بعد استلام المفاتيح", "zh": "首套之选，60% 房款交房后付", "ru": "Первое жильё: 60% оплаты после получения ключей"},
+   "case": {"en": "Only 40% is due before the keys. The other 60% is spread over the years after handover, and homes come with fitted kitchens and wardrobes.", "fr": "Seuls 40 % sont dus avant les clés. Les 60 % restants s’étalent sur les années après la livraison, et les logements sont livrés avec cuisine équipée et placards.", "ar": "لا يستحق قبل المفاتيح سوى 40%. وتُوزَّع نسبة 60% الباقية على السنوات التي تلي التسليم، والمنازل تأتي بمطابخ مجهزة وخزائن.", "zh": "交房前只需支付 40%。其余 60% 在交房后数年内分期支付，住宅配备整体厨房和衣柜。", "ru": "До получения ключей оплачивается только 40%. Остальные 60% распределены на годы после сдачи, а квартиры сдаются с кухней и шкафами."},
+   "steps": [["b", 20], ["c", 20], ["p", 60, 60]],
+   "alt": [[10, 30, 60]],
+   "grow": ["air"],
+   "left": 87,
+   "built": [4, "2026-06-25"]
+  },
+  "astra-residences": {
+   "checked": "2026-12-31",
+   "angle": "home",
+   "hook": {"en": "2 bedrooms and a large balcony beside the new airport", "fr": "2 chambres et un grand balcon près du nouvel aéroport", "ar": "غرفتا نوم وشرفة واسعة بالقرب من المطار الجديد", "zh": "新机场旁的两居室，带大阳台", "ru": "2 спальни и большой балкон рядом с новым аэропортом"},
+   "case": {"en": "A low-rise building with a rooftop pool and gardens. You pay 40% by handover and the other 60% over the 5 years after it.", "fr": "Un immeuble bas avec piscine sur le toit et jardins. Vous payez 40 % jusqu’à la livraison et les 60 % restants sur les 5 années suivantes.", "ar": "مبنى منخفض بمسبح على السطح وحدائق. تدفعون 40% حتى التسليم و60% الباقية على مدى 5 سنوات بعده.", "zh": "低层住宅楼，设有屋顶泳池和花园。交房前支付 40%，其余 60% 在交房后 5 年内付清。", "ru": "Малоэтажный дом с бассейном на крыше и садами. До сдачи вы платите 40%, а остальные 60% в течение 5 лет после неё."},
+   "steps": [["b", 20], ["c", 20], ["p", 60, 60]],
+   "grow": ["air"],
+   "left": 46,
+   "built": [15, "2026-07-16"]
   }
  }
 }
