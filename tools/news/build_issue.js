@@ -1,4 +1,5 @@
 // Builds one issue of the off-plan films email, in the five site languages, from the live off-plan list in index.html.
+//   node tools/news/build_issue.js 1 --open          -> tools/news/out/01-open/en.{html,txt}: the same email for people who did not sign up. Nothing sends this one.
 //   node tools/news/build_issue.js 1                 -> tools/news/out/01/{en,fr,ar,zh,ru}.{html,txt} and meta.json
 // Prices and handover always come from the website; the payment steps, hooks and reasons to buy come from projects.json, and the steps must add up to the plan on the website.
 // Before each issue: compare the projects with the current listings (sources go in tools/offplan_ledger.csv, never in the text), correct the site and projects.json if something moved, then write the day into "checked" of the issue in issues.json and of its two projects in projects.json (without one, the shared day at the top of each file counts).
@@ -38,7 +39,7 @@ const waLink = x => `https://wa.me/${WA}?text=` + encodeURIComponent(`Hi, please
 const nice = iso => { const [y, m, d] = iso.split('-'); return `${+d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`; };
 
 function build(no, opt = {}) {
-  const cfg = opt.cfg || JSON.parse(read('tools/news/issues.json')), S = JSON.parse(read('tools/news/strings.json')), all = projects(), T = translators(), W = opt.words || JSON.parse(read('tools/news/projects.json'));
+  const cfg = opt.cfg || JSON.parse(read('tools/news/issues.json')), S = JSON.parse(read('tools/news/strings.json')), OL = opt.open ? ['en'] : LANGS, all = projects(), T = translators(), W = opt.words || JSON.parse(read('tools/news/projects.json'));
   const is = cfg.issues.find(x => x.no === no); if (!is) throw new Error('No issue ' + no);
   const day = is.checked || cfg.checked;
   for (const s of [is.main, ...is.more]) { const d = (W.p[s] || {}).checked || W.checked; if (d !== day) throw new Error(`${s} was checked on ${d}, issue ${no} on ${day}: check both on the same day`); }
@@ -54,8 +55,10 @@ function build(no, opt = {}) {
   const prices = {}; for (const x of all) if (x.fp && x.ad) prices[x.slug] = x.fp;
   const prevF = path.join(opt.out || path.join(ROOT, 'tools/news/out'), String(no - 1).padStart(2, '0'), 'meta.json'), prev = fs.existsSync(prevF) ? JSON.parse(fs.readFileSync(prevF, 'utf8')).prices : {};
   const moved = Object.keys(prices).filter(s => prev[s] && prev[s] !== prices[s]).slice(0, 5);
+  // --open: for people who did not sign up. It never says they did, and it stops by a reply, because they have no unsubscribe page.
+  if (opt.open) Object.assign(S.en, S.open);
   const files = {}, subject = {};
-  for (const l of LANGS) {
+  for (const l of OL) {
     const x = S[l], t = T[l], rtl = l === 'ar', st = rtl ? 'right' : 'left', en = rtl ? 'left' : 'right', lx = l === 'en' ? '' : '/' + l;
     const F = rtl ? "Tajawal,'Segoe UI',Tahoma,Arial,sans-serif" : l === 'zh' ? "Montserrat,'PingFang SC','Microsoft YaHei',Arial,sans-serif" : 'Montserrat,Arial,Helvetica,sans-serif';
     const date = t(nice(day)), tag = p => `?utm_source=newsletter&utm_medium=email&utm_campaign=films-${String(no).padStart(2, '0')}&utm_content=${p.slug}`;
@@ -104,19 +107,19 @@ ${rest.map(p => block(p, '')).join('\n')}
 ${moved.length ? `<tr><td class="pad" style="padding:0 24px 28px">${T0}${row('padding:0 0 6px;font-size:16px;line-height:22px;font-weight:700;color:#223777', esc(x.moved))}${moved.map(s => row('padding:2px 0;font-size:14px;line-height:21px;color:#1A1A1A', esc(fill(x.movedl, { name: all.find(p => p.slug === s).n, old: t('AED ' + prev[s]), new: t('AED ' + prices[s]) })))).join('')}</table></td></tr>` : ''}
 <tr><td class="pad" style="padding:0 24px 30px">${T0}<tr><td style="border-${st}:3px solid #223777;padding-${st}:14px">${T0}${row('font-size:16px;line-height:22px;font-weight:700;color:#223777', esc(x.tip))}${row('padding:4px 0 0;font-size:15px;line-height:23px;color:#1A1A1A', esc(is.tip[l]))}${row('padding:16px 0 0;font-size:16px;line-height:22px;font-weight:700;color:#223777', esc(x.mk))}${row('padding:4px 0 0;font-size:15px;line-height:23px;color:#1A1A1A', esc(W.market[is.market][l]))}</table></td></tr></table></td></tr>
 <tr><td class="pad" style="padding:0 24px 28px">${T0}${row('font-size:14px;line-height:22px;color:#4A4A4A', `${esc(x.fwd)} ${link(`${SITE}/subscribe/?list=offplan&p=email-${no}&lang=${l}`, x.fwd2)}`)}</table></td></tr>
-<tr><td class="pad" style="padding:0 24px 24px">${T0}${row('font-size:12px;line-height:18px;color:#4A4A4A', `${esc(fill(x.src, { date }))}<br>${esc(x.why)} <a href="{{UNSUB}}" target="_blank" style="color:#223777;text-decoration:underline;font-weight:700">${esc(x.stop)}</a>${cfg.address ? `<br><span dir="ltr">Dubai Property Nest, ${esc(cfg.address).replace(/ (?=\d)/g, '&nbsp;')}</span>` : ''}`)}</table></td></tr>
+<tr><td class="pad" style="padding:0 24px 24px">${T0}${row('font-size:12px;line-height:18px;color:#4A4A4A', `${esc(fill(x.src, { date }))}<br>${esc(x.why)}${opt.open ? '' : ` <a href="{{UNSUB}}" target="_blank" style="color:#223777;text-decoration:underline;font-weight:700">${esc(x.stop)}</a>`}${cfg.address ? `<br><span dir="ltr">Dubai Property Nest, ${esc(cfg.address).replace(/ (?=\d)/g, '&nbsp;')}</span>` : ''}`)}</table></td></tr>
 <tr><td bgcolor="#223777" style="background:#223777;padding:20px 24px" class="pad">${T0}<tr><td align="${st}" valign="middle"><img src="${IMG}logo-white.png" width="150" height="16" alt="Dubai Property Nest" style="display:block;border:0;width:150px;height:auto"></td><td align="${en}" valign="middle"><table role="presentation" cellpadding="0" cellspacing="0" border="0" dir="ltr"><tr><td class="tagl" align="center" style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:15px;line-height:20px;color:#FFFFFF;white-space:nowrap">Homes, Land and Beyond</td></tr><tr><td align="center" style="padding:8px 0 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${social.map(([f, n, u]) => `<td style="padding:0 7px"><a href="${u}" target="_blank"><img src="${IMG}i-${f}.png" width="17" height="17" alt="${n}" style="display:block;border:0;width:17px;height:17px"></a></td>`).join('')}</tr></table></td></tr><tr><td align="center" style="padding:9px 0 0;font-family:${F};font-size:12px;line-height:16px"><a href="${SITE}${lx}/" target="_blank" style="color:#FFFFFF;text-decoration:underline">dubaipropertynest.com</a></td></tr></table></td></tr></table></td></tr>
 </table></td></tr></table></body></html>
 `;
     const txt = [`{{HI}} ${week}`, `${is.theme[l]}, ${fill(x.issue, { n: no })}`, '', ...set.flatMap(p => [p.n, w(p).hook[l], by(p), `${p.film ? x.watch : x.see}: ${page(p)}`, '', `${x.first}: ${steps(p)[0].amt} (${fill(x.bookp, { p: steps(p)[0].pct })})`, `${x.from}: ${price(p)}`, note(p) || null, '', x.steps, ...steps(p).flatMap(q => [`- ${q.label}: ${q.amt} (${q.pct}${q.part ? ', ' + q.part : ''})`, ...q.each.map(e => `  ${e.label}: ${e.amt} (${e.pct})`)]), alt(p) || null, outside(p) ? x.feeo : x.fee, '', x[w(p).angle], w(p).case[l], '', x.loc, ...place(p), '', ...facts(p).map(f => f.join(': ')), outside(p) ? null : x.permit, `${x.wa2}: ${waLink(p)}`, '', ''].filter(z => z !== null)),
-      ...(moved.length ? [x.moved, ...moved.map(s => fill(x.movedl, { name: all.find(p => p.slug === s).n, old: t('AED ' + prev[s]), new: t('AED ' + prices[s]) })), ''] : []), `${x.tip}: ${is.tip[l]}`, `${x.mk}: ${W.market[is.market][l]}`, '', fill(x.src, { date }), x.why, `${x.stop}: {{UNSUB}}`, cfg.address ? 'Dubai Property Nest, ' + cfg.address : '', 'WhatsApp +971 56 587 9150', 'dubaipropertynest.com'].join('\n') + '\n';
+      ...(moved.length ? [x.moved, ...moved.map(s => fill(x.movedl, { name: all.find(p => p.slug === s).n, old: t('AED ' + prev[s]), new: t('AED ' + prices[s]) })), ''] : []), `${x.tip}: ${is.tip[l]}`, `${x.mk}: ${W.market[is.market][l]}`, '', fill(x.src, { date }), x.why, ...(opt.open ? [] : [`${x.stop}: {{UNSUB}}`]), cfg.address ? 'Dubai Property Nest, ' + cfg.address : '', 'WhatsApp +971 56 587 9150', 'dubaipropertynest.com'].join('\n') + '\n';
     files[l] = { html, txt };
   }
-  const meta = { issue: no, checked: day, address: cfg.address, projects: set.map(x => x.slug), subject, hi: Object.fromEntries(LANGS.map(l => [l, [S[l].hi, S[l].hi0]])), prices };
-  if (opt.write !== false) { const d = path.join(opt.out || path.join(ROOT, 'tools/news/out'), String(no).padStart(2, '0')); fs.mkdirSync(d, { recursive: true });
-    for (const l of LANGS) for (const e of ['html', 'txt']) fs.writeFileSync(path.join(d, `${l}.${e}`), files[l][e]);
+  const meta = { issue: no, checked: day, address: cfg.address, projects: set.map(x => x.slug), subject, hi: Object.fromEntries(OL.map(l => [l, [S[l].hi, S[l].hi0]])), prices };
+  if (opt.write !== false) { const d = path.join(opt.out || path.join(ROOT, 'tools/news/out'), String(no).padStart(2, '0') + (opt.open ? '-open' : '')); fs.mkdirSync(d, { recursive: true });
+    for (const l of OL) for (const e of ['html', 'txt']) fs.writeFileSync(path.join(d, `${l}.${e}`), files[l][e]);
     fs.writeFileSync(path.join(d, 'meta.json'), JSON.stringify(meta, null, 1) + '\n'); }
   return { files, meta };
 }
 module.exports = { build, projects, outside, code, LANGS };
-if (require.main === module) { const n = +process.argv[2]; if (!n) { console.error('Which issue? node tools/news/build_issue.js 1'); process.exit(1); } const r = build(n); console.log(`Issue ${n}: ${r.meta.projects.join(', ')}\n${Object.values(r.meta.subject).join('\n')}`); }
+if (require.main === module) { const n = +process.argv[2]; if (!n) { console.error('Which issue? node tools/news/build_issue.js 1'); process.exit(1); } const r = build(n, { open: process.argv.includes('--open') }); console.log(`Issue ${n}: ${r.meta.projects.join(', ')}\n${Object.values(r.meta.subject).join('\n')}`); }
