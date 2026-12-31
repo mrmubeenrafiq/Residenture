@@ -11,7 +11,7 @@ const noSources = require('./test_no_sources').check; // the build stops if a pa
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://dubaipropertynest.com';
 const SECTION = { communities: 'Communities', 'off-plan': 'Off-plan', properties: 'Properties', residential: 'Residential',
-  commercial: 'Commercial', land: 'Land', 'prime-collection': 'Prime Collection', about: 'About', 'list-your-property': 'List your property', in: null };
+  commercial: 'Commercial', land: 'Land', 'prime-collection': 'Prime Collection', about: 'About', 'dpn-interiors': 'DPN Interiors', 'list-your-property': 'List your property', in: null };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function serve() {
