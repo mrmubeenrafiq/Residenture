@@ -7,6 +7,7 @@ _ns = {'__file__': os.path.join(_H, 'dpn_daily.py'), '__name__': 'dpn_setup'}
 _src = open(os.path.join(_H, 'dpn_daily.py')).read()
 exec(compile(_src[:_src.index('\ndef inbox')], 'dpn_daily_setup', 'exec'), _ns)
 _api, _send, _AUTO = _ns['api'], _ns['send'], _ns['AUTO']
+AUTO = _AUTO
 
 
 def send(to, subject, body):

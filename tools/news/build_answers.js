@@ -3,7 +3,7 @@
 // Prices, home types and handover come from the website list, the payment steps and location from projects.json: the same figures the newsletter prints.
 // build_pages.js runs this on every push, so an answer never shows another price than the website.
 const fs = require('fs'), path = require('path');
-const { projects } = require('./build_issue.js');
+const { projects, openIssue } = require('./build_issue.js');
 const ROOT = path.resolve(__dirname, '../..'), SITE = 'https://dubaipropertynest.com';
 const json = f => JSON.parse(fs.readFileSync(path.join(__dirname, f), 'utf8'));
 
@@ -18,6 +18,7 @@ const ALIAS = {
   'azizi-milan': ['milan'], 'azizi-venice': ['venice'], 'oceanz': ['oceanz', 'oceans by danube'], 'mercedes-benz-places': ['mercedes', 'mercedes benz'],
   'bugatti-residences': ['bugatti'], 'burj-binghatti-jacob-and-co-residences': ['burj binghatti', 'jacob and co', 'jacob & co', 'jacob co'],
   'six-senses-residences': ['six senses', '6 senses'], 'eden-house-the-park': ['eden house'], 'damac-district': ['damac district'],
+  'dugasta-paradise': ['dugasta paradise', 'paradise view', 'paradise'], 'al-haseen-residences-5': ['al haseen', 'haseen'], 'astra-residences': ['astra'],
   'provenza-residences': ['provenza'], 'the-wilds': ['the wilds', 'wilds'],
 };
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -37,10 +38,13 @@ function answers() {
     p[x.slug] = { n: x.n, by: x.d, area: x.l, url: SITE + x.ad, from, homes: /\d/.test(x.t) ? x.t : (cfg.homes[x.slug] || {}).en || x.t, // the website's own words, without the newsletter's "one left"
       handover: x.h, steps, alt, built,
       note: x.so ? S.from1 : /Not yet published/.test(x.fs) ? S.launch : '', loc: !w.loc ? x.where : w.metro ? w.loc.en.replace('the metro', w.metro + ' metro station') : w.loc.en, metro: !!w.metro, why: w.case.en,
-      fee: /Sharjah/.test(x.l) ? 'Registration and admin fees are extra.' : 'The 4% Dubai Land Department fee and admin fees are extra.', alias: ALIAS[x.slug] };
+      fee: /Sharjah/.test(x.l) ? 'Registration and admin fees are extra.' : 'The 4% Dubai Land Department fee and admin fees are extra.', alias: ALIAS[x.slug], checked: w.checked || words.checked };
   }
   const issues = {}; for (const i of cfg.issues) issues[i.no] = [i.main, ...i.more];
-  return { checked: cfg.checked, issues, p };
+  const open = {}, subjects = {}; // which projects a reply is about when it names none: read from the subject of our email
+  for (let k = 1, o; (o = openIssue(cfg, k)); k++) { open[k] = o.slugs;
+    subjects[(S.subject.replace('{theme}', o.is.theme.en + (o.part === 2 ? ', part two' : ''))).toLowerCase()] = o.slugs; }
+  return { checked: cfg.checked, issues, open, subjects, p };
 }
 function write() { const f = path.join(ROOT, 'tools/news/out/answers.json'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(answers(), null, 1) + '\n'); return f; }
 module.exports = { answers, write };

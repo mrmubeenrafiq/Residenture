@@ -7,6 +7,8 @@
 import csv, datetime as dt, json, os, re, sqlite3, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import stop_rule
 HOME = os.environ.get('VAULT_HOME', '/home/u613347052')
 DB = os.path.join(HOME, 'dpn_private', 'vault', 'vault.sqlite')
 SH = os.path.join(HOME, 'dpn_private', '_Shared')
@@ -73,7 +75,7 @@ def managed(k):
 
 def intent_of(text):
     t = (text or '').lower()
-    if re.search(r'not interested|unsubscribe|remove me|stop (emailing|sending)|do not contact', t): return 'asked us to stop'
+    if stop_rule.is_stop('', text) or re.search(r'not interested|unsubscribe|remove me|stop (emailing|sending)|do not contact', t): return 'asked us to stop'
     if re.search(r'\b(sold|already rented|rented out|no longer available|not available)\b', t): return 'unit no longer available'
     if re.search(r'call me|phone me|give me a call|please call|whatsapp me|\bcall\b', t): return 'asks for a call'
     if re.search(r'\baed\b|price|asking|\b\d{3,}(,\d{3})+\b', t): return 'talks about price'
