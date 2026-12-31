@@ -4,7 +4,7 @@ const ROOT = path.resolve(__dirname, '../..'), { build, projects } = require('./
 const W = JSON.parse(fs.readFileSync(path.join(__dirname, 'projects.json'), 'utf8')), num = s => +s.replace(/[^\d]/g, '');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), out = fs.mkdtempSync(path.join(os.tmpdir(), 'news-')), all = projects(), seen = new Set();
 for (const is of cfg.issues) {
-  const r = build(is.no, { out }), slugs = r.meta.projects, set = slugs.map(s => all.find(x => x.slug === s)); slugs.forEach(s => { assert(!seen.has(s), s + ' is in two issues'); seen.add(s); });
+  const r = build(is.no, { out }), slugs = r.meta.projects, set = slugs.map(s => all.find(x => x.slug === s)); assert(slugs.length <= 2, 'issue ' + is.no + ': two projects at most'); slugs.forEach(s => { assert(!seen.has(s), s + ' is in two issues'); seen.add(s); });
   for (const l of ['en', 'fr', 'ar', 'zh', 'ru']) {
     const h = r.files[l].html, t = r.files[l].txt, w = `issue ${is.no} ${l}: `;
     assert(h.includes('{{UNSUB}}') && t.includes('{{UNSUB}}'), w + 'stop link'); assert(!/undefined|NaN|\[PRICE|\u2014/.test(h + t), w + 'gap or long dash');
@@ -24,7 +24,7 @@ for (const is of cfg.issues) { const t = build(is.no, { write: false }).files.en
   const a = [...part.matchAll(/^- [^:]+: AED ([\d,]+) \((\d+)%/gm)]; assert(Math.abs(a.reduce((q, m) => q + num(m[1]), 0) - num(x.fp)) <= a.length, s + ': the steps do not add up to the price'); assert.strictEqual(a.reduce((q, m) => q + +m[2], 0), 100, s); } }
 const words = JSON.stringify([W.p, W.grow, W.market]); assert(!/guarantee|will rise|will grow|appreciat|discount|cheaper|used to cost|buyer.s market|last chance|hurry|only today|AED [\d,]{5,}/i.test(words), 'a promise, an old price, an offer or a typed price in projects.json');
 for (const s in W.p) for (const k of ['hook', 'case']) assert.deepStrictEqual(Object.keys(W.p[s][k]).sort(), ['ar', 'en', 'fr', 'ru', 'zh'], s + ' ' + k);
-assert.throws(() => build(1, { write: false, words: { ...W, checked: '2026-01-01' } }), /both on the same day/); { const b = JSON.parse(JSON.stringify(W)); b.p[cfg.issues[0].main].steps[0][1] = 30; assert.throws(() => build(1, { write: false, words: b }), /add up|website says/); }
+assert.throws(() => build(1, { write: false, words: { ...W, checked: '2026-01-01', p: Object.fromEntries(Object.entries(W.p).map(([k, v]) => [k, { ...v, checked: undefined }])) } }), /both on the same day/); { const b = JSON.parse(JSON.stringify(W)); b.p[cfg.issues[0].main].checked = '2026-01-01'; assert.throws(() => build(1, { write: false, words: b }), /both on the same day/); b.p[cfg.issues[0].main] = JSON.parse(JSON.stringify(W.p[cfg.issues[0].main])); b.p[cfg.issues[0].main].steps[1][4][0] = 6; assert.throws(() => build(1, { write: false, words: b }), /single payments/); } { const b = JSON.parse(JSON.stringify(W)); b.p[cfg.issues[0].main].steps[0][1] = 30; assert.throws(() => build(1, { write: false, words: b }), /add up|website says/); }
 const pages = all.filter(x => x.ad); for (const x of pages) { assert(seen.has(x.slug), x.n + ' is in no issue'); assert.strictEqual(read(x.page + '/index.html').split('<!--films-->').length, 2, x.page + ' needs the sign-up box once (node tools/news/add_signup.js)'); }
 const sum = () => pages.map(x => read(x.page + '/index.html')).join('') + read('index.html'); const a = sum();
 execFileSync('node', [path.join(__dirname, 'add_signup.js')], { cwd: ROOT }); assert.strictEqual(sum(), a, 'add_signup.js must change nothing on a second run');
