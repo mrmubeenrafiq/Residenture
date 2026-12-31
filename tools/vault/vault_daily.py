@@ -10,6 +10,8 @@
 #   python3 vault_daily.py snapshot       one JSON line (listings, owners, client needs) for the owner's private Claude artifact; no emails or tokens
 # Tone rule: every message is polite, humble and warm. No pressure, no warnings, one clear next step, stop link always.
 import csv, datetime as dt, html, json, os, re, secrets, shutil, sqlite3, sys, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stop_rule
 
 HOME = os.environ.get('VAULT_HOME', '/home/u613347052')
 VD = os.path.join(HOME, 'dpn_private', 'vault')
@@ -125,6 +127,17 @@ def suppressed():
             for v in r:
                 if '@' in v: s.add(v.strip().lower())
     return s
+
+
+def stop_owner(c, email):
+    """This person asked for no more email: on the shared stop list (outreach, Vault, newsletter) and off in the Vault."""
+    if DRY: return
+    email = email.strip().lower(); p = os.path.join(SH, 'suppression_list.csv')
+    if email not in suppressed():
+        old = open(p, encoding='utf-8', errors='ignore').read() if os.path.exists(p) else ''
+        lead = 'email_or_mobile,date_added,reason\n' if not old else '' if old.endswith('\n') else '\n'
+        with open(p, 'a', encoding='utf-8') as f: f.write('%s%s,%s,stop reply\n' % (lead, email, NOW.strftime('%Y-%m-%d')))
+    c.execute("UPDATE owners SET unsub=1, updated=? WHERE lower(email)=? AND unsub=0", (now(), email))
 
 
 def deliver(c, kind, to, subject, body, listing=None, owner=None, req=None, what=''):
@@ -436,6 +449,7 @@ def intake():
         key = str(uid)
         if key in done: continue
         email = (frm or '').strip().lower()
+        if stop_rule.is_stop('', body) and (stop_rule.is_short(body) or pool_row(email)): stop_owner(c, email); done.add(key); continue
         if email in sup or NEG.search(body or '') or vault_mail.is_auto(body or ''):
             done.add(key); continue
         d = parse(body or '')
@@ -616,6 +630,7 @@ def sync_mail(c):
         when = now()
         m = re.search(r'\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}', date)
         if m: when = m.group(0).replace('T', ' ')
+        if stop_rule.is_stop(sub, body) and not re.search(vault_mail.AUTO, sub, re.I): stop_owner(c, fa)
         body = re.split(r'\n\s*On .{5,80}wrote:|\n>', body)[0].strip()[:4000]
         c.execute("INSERT OR IGNORE INTO mail(uid,owner_id,at,dir,addr,subject,body) VALUES(?,?,?,?,?,?,?)", (uid, owners[fa], when, 'in', fa, sub[:200], body))
         n += 1
