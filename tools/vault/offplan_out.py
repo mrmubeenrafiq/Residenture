@@ -73,6 +73,12 @@ class Desk:
 
     def reasons(self): return {r['email_or_mobile'].lower(): r['reason'] for r in rows(self.n['SUPP'])}
 
+    def says_stop(self, sub, body):
+        """The same stop words as the Morning Board, in every language it knows."""
+        import news_replies as R
+        t = R.fresh(body)
+        return R.is_stop(t) or (not t and R.is_stop(re.sub(r'^\s*(?:re|fwd?)\s*:', '', sub, flags=re.I)))
+
     def read_replies(self):
         """Bounces, stops and complaints to this campaign go on the shared stop list before anything is sent."""
         ours = {r['email'] for r in self.mine()}
@@ -89,6 +95,7 @@ class Desk:
                 k = self.n['classify'](fa, sub, body)
                 if k == 'bounce':
                     for e in {x.lower() for x in re.findall(r'[\w.+-]+@[\w-]+\.[\w.-]+', body)} & ours: self.n['add_supp'](e, 'bounce (offplan)')
+                elif k != 'complaint' and self.says_stop(sub, body): self.n['add_supp'](fa, 'stop reply (offplan)')
                 elif k in ('negative', 'complaint'): self.n['add_supp'](fa, k + ' reply (offplan)')
         self.st['last_uid'] = max(self.st['last_uid'], top); self.save()
 
