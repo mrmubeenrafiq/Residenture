@@ -31,7 +31,7 @@ const LCSS = {
   ar: `.lrv:after{transform:scaleX(-1)}.pdpl:after{left:29px!important;right:auto!important;border-width:14px 0 14px 22px!important;border-color:transparent transparent transparent #fff!important}svg{direction:ltr}*{letter-spacing:0!important}header nav a,header nav button{font-size:15px!important}h1,h2,h3{line-height:1.35!important}.lab,.tile small{font-size:13px!important}.wm i,.pwm i,.ftg,.tvbrand span,.lgm{direction:ltr}.ddb::after,.lnk{letter-spacing:0}input[type=tel],input[type=email]{direction:ltr;text-align:right}`,
   zh: `.lab{letter-spacing:.1em!important;font-size:12px}h1,h2,h3{line-height:1.3!important;font-weight:500}`,
   ru: `.lab{letter-spacing:.12em!important}.btn{letter-spacing:.06em!important}h1{overflow-wrap:break-word}@media(min-width:1440px) and (max-width:1599px){header:not(.top)>nav{column-gap:16px}header:not(.top)>nav a{letter-spacing:0;font-size:13px}header:not(.top)>nav a.cta{padding:10px 16px}}`,
-  fr: `.lab{letter-spacing:.16em!important}.btn{letter-spacing:.1em!important}@media(min-width:1440px) and (max-width:1719px){header:not(.top)>nav{column-gap:16px}header:not(.top)>nav a{letter-spacing:0;font-size:13px}header:not(.top)>nav a.cta{padding:10px 16px}}`
+  fr: `.lab{letter-spacing:.16em!important}.btn{letter-spacing:.1em!important}@media(min-width:1440px) and (max-width:1599px){header:not(.top)>nav{column-gap:16px}header:not(.top)>nav a{letter-spacing:0;font-size:13px}header:not(.top)>nav a.cta{padding:10px 16px}}`
 };
 // The stand-alone project pages have their own small top bar, tiles and fixed bottom buttons, so longer words need less room there.
 const ADCSS = {
