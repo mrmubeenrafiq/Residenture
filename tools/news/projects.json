@@ -14,7 +14,7 @@
   "blue": {"en": "Dubai's Metro Blue Line will have 14 stations over 30 km, with opening planned for 9 September 2029.", "fr": "La ligne bleue du métro de Dubaï aura 14 stations sur 30 km, avec une ouverture prévue le 9 septembre 2029.", "ar": "سيضم الخط الأزرق لمترو دبي 14 محطة على امتداد 30 كيلومتراً، والافتتاح مخطط في 9 سبتمبر 2029.", "zh": "迪拜地铁蓝线全长 30 公里，设 14 座车站，计划于 2029 年 9 月 9 日开通。", "ru": "Синяя линия метро Дубая: 14 станций на 30 км, открытие намечено на 9 сентября 2029 года."}
  },
  "p": {
-  "palm-central-private-residences": {"checked": "2026-12-31", 
+  "palm-central-private-residences": {"checked": "2027-01-01", 
    "angle": "invest",
    "hook": {"en": "Beach living on Palm Jebel Ali, with only three buildings", "fr": "Vivre à la plage sur Palm Jebel Ali, dans trois immeubles seulement", "ar": "الحياة على الشاطئ في نخلة جبل علي، في ثلاثة مبانٍ فقط", "zh": "杰贝阿里棕榈岛的海滩生活，仅三栋楼", "ru": "Жизнь у пляжа на Палм-Джебель-Али, всего три корпуса"},
    "case": {"en": "Beachfront is always limited, and this collection is just three low-rise buildings above a private beach. Nakheel, the developer of Palm Jumeirah, adds an infinity pool, padel courts and beach volleyball.", "fr": "Le front de mer est toujours limité, et cette collection ne compte que trois immeubles bas au-dessus d'une plage privée. Nakheel, le promoteur de Palm Jumeirah, y ajoute une piscine à débordement, des courts de padel et du beach-volley.", "ar": "الواجهة البحرية محدودة دائماً، وهذه المجموعة ثلاثة مبانٍ منخفضة فقط فوق شاطئ خاص. تضيف نخيل، مطوّرة نخلة جميرا، مسبحاً لا متناهياً وملاعب بادل وكرة طائرة شاطئية.", "zh": "海滨土地永远有限，而这个系列只有三栋低层建筑，下方就是私人海滩。朱美拉棕榈岛的开发商 棕榈岛集团 还配备了无边泳池、板式网球场和沙滩排球场。", "ru": "Первой линии у моря всегда мало, а здесь только три малоэтажных корпуса над частным пляжем. Nakheel, застройщик Палм-Джумейра, добавляет бассейн инфинити, корты для падела и пляжный волейбол."},
@@ -24,7 +24,7 @@
    "metro": "Life Pharmacy",
    "loc": {"en": "On Palm Jebel Ali: about 16 minutes from the metro, 24 from Al Maktoum airport and Expo City, and 25 from Dubai Marina.", "fr": "Sur Palm Jebel Ali : à environ 16 minutes du métro, 24 de l'aéroport Al Maktoum et d'Expo City, et 25 de Dubai Marina.", "ar": "في نخلة جبل علي: نحو 16 دقيقة إلى المترو، و24 إلى مطار آل مكتوم وإكسبو سيتي، و25 إلى دبي مارينا.", "zh": "位于杰贝阿里棕榈岛：距地铁约 16 分钟，距阿勒马克图姆机场和世博城约 24 分钟，距迪拜码头约 25 分钟。", "ru": "На Палм-Джебель-Али: около 16 минут до метро, 24 до аэропорта Аль-Мактум и Экспо Сити, 25 до Дубай Марина."}
   },
-  "shahrukhz-residences": {"checked": "2026-12-31", 
+  "shahrukhz-residences": {"checked": "2027-01-01", 
    "angle": "home",
    "hook": {"en": "A furnished seaside home, with 40% left for after the keys", "fr": "Un logement meublé au bord de la mer, avec 40 % à payer après les clés", "ar": "منزل مفروش قرب البحر، و40% من السعر بعد استلام المفاتيح", "zh": "海边精装带家具住宅，40% 房款交房后再付", "ru": "Меблированная квартира у моря: 40% цены уже после ключей"},
    "case": {"en": "You move in first and keep paying later: 40% of the price is spread over 30 months after handover. The home comes fully furnished, with a cinema, padel and a kids' water park in the building.", "fr": "Vous emménagez d'abord et vous payez le reste plus tard : 40 % du prix est étalé sur 30 mois après la remise des clés. Le logement est livré entièrement meublé, avec cinéma, padel et parc aquatique pour enfants dans l'immeuble.", "ar": "تسكنون أولاً وتكملون الدفع لاحقاً: 40% من السعر موزعة على 30 شهراً بعد التسليم. المنزل مفروش بالكامل، وفي المبنى سينما وملعب بادل وحديقة مائية للأطفال.", "zh": "先入住，后付款：40% 的房款在交房后 30 个月内分期支付。住宅配齐家具，楼内设有影院、板式网球场和儿童水上乐园。", "ru": "Сначала вы въезжаете, а остаток платите потом: 40% цены распределены на 30 месяцев после передачи ключей. Квартира сдаётся полностью с мебелью, в доме есть кинотеатр, падел и детский аквапарк."},
@@ -43,12 +43,14 @@
    "handover": "2029"
   },
   "azizi-milan": {
+   "checked": "2027-01-01",
    "angle": "home",
    "hook": {"en": "Your own home in Dubai, booked with 10%", "fr": "Votre propre logement à Dubaï, avec 10 % pour réserver", "ar": "منزلكم في دبي، والحجز بنسبة 10%", "zh": "在迪拜拥有自己的家，10% 即可预订", "ru": "Своё жильё в Дубае: бронь за 10%"},
    "case": {"en": "A simple plan: 10% to book, 40% while it is built and the other half only when you get the keys. Studios to 3 bedrooms around a lagoon, with more than 30 shared facilities.", "fr": "Un plan simple : 10 % à la réservation, 40 % pendant la construction et l'autre moitié seulement à la remise des clés. Du studio au 3 chambres autour d'un lagon, avec plus de 30 équipements communs.", "ar": "خطة بسيطة: 10% للحجز، و40% أثناء البناء، والنصف الآخر فقط عند استلام المفاتيح. من الاستوديو إلى 3 غرف نوم حول بحيرة، مع أكثر من 30 مرفقاً مشتركاً.", "zh": "方案简单：预订付 10%，建设期间付 40%，另一半交房时才付。从开间到三居室环绕潟湖，共享设施超过 30 项。", "ru": "Простой план: 10% при бронировании, 40% за время строительства и вторая половина только при получении ключей. От студий до 3 спален вокруг лагуны, более 30 общих удобств."},
    "steps": [["b", 10], ["c", 40], ["h", 50]]
   },
   "azizi-venice": {
+   "checked": "2027-01-01",
    "angle": "home",
    "hook": {"en": "Lagoon living beside Dubai's next main airport", "fr": "Vivre au bord d'un lagon, à côté du futur grand aéroport de Dubaï", "ar": "حياة على البحيرة بجانب مطار دبي الرئيسي القادم", "zh": "潟湖生活，毗邻迪拜未来的主机场", "ru": "Жизнь у лагуны рядом с будущим главным аэропортом Дубая"},
    "case": {"en": "Half of the price is due only when you get the keys. A lagoon, a boulevard, an opera house and schools are planned in one community, and homes come with fitted kitchens and wardrobes.", "fr": "La moitié du prix n'est due qu'à la remise des clés. Un lagon, un boulevard, un opéra et des écoles sont prévus dans le même quartier, et les logements sont livrés avec cuisine équipée et placards.", "ar": "نصف السعر لا يستحق إلا عند استلام المفاتيح. بحيرة وبوليفارد ودار أوبرا ومدارس مخططة في مجتمع واحد، والمنازل تُسلَّم بمطابخ مجهزة وخزائن.", "zh": "一半房款交房时才付。同一社区内规划有潟湖、林荫大道、歌剧院和学校，住宅配备整体厨房和衣柜。", "ru": "Половину цены вы платите только при получении ключей. В одном районе запланированы лагуна, бульвар, опера и школы, а квартиры сдаются с кухней и шкафами."},
@@ -57,6 +59,7 @@
    "grow": ["air", ["y", "Dubai South", "7.24"]]
   },
   "provenza-residences": {
+   "checked": "2027-01-01",
    "angle": "home",
    "hook": {"en": "French style in one of Dubai's most popular home areas", "fr": "L'esprit français dans l'un des quartiers les plus demandés de Dubaï", "ar": "طراز فرنسي في واحدة من أكثر مناطق دبي طلباً", "zh": "法式风格，坐落于迪拜热门居住区", "ru": "Французский стиль в одном из самых востребованных районов Дубая"},
    "case": {"en": "Half of the price waits until the keys. For 1 bedroom homes there is an even softer plan, with 30% paid at 1% a month after handover.", "fr": "La moitié du prix attend la remise des clés. Pour les 1 chambre, il existe un plan encore plus doux : 30 % payés à raison de 1 % par mois après la remise des clés.", "ar": "نصف السعر ينتظر حتى استلام المفاتيح. ولمنازل الغرفة الواحدة خطة أسهل: 30% تُدفع بنسبة 1% شهرياً بعد التسليم.", "zh": "一半房款等到交房时再付。一居室还有更轻松的方案：30% 在交房后按每月 1% 支付。", "ru": "Половина цены ждёт до ключей. Для квартир с 1 спальней есть план ещё мягче: 30% по 1% в месяц после передачи ключей."},
@@ -141,6 +144,7 @@
    "alt": [[5, 45, 50], [20, 50, 30]]
   },
   "creek-views-iv": {
+   "checked": "2027-01-01",
    "angle": "home",
    "hook": {"en": "By the Creek, a short ride from the airport and Downtown", "fr": "Au bord du Creek, à quelques minutes de l'aéroport et de Downtown", "ar": "على خور دبي، قريب من المطار ووسط المدينة", "zh": "迪拜河畔，距机场和市中心不远", "ru": "У Дубай-Крик, недалеко от аэропорта и Даунтаун"},
    "case": {"en": "10% to book, and half of the price only when you get the keys. Al Jaddaf metro station is close by, and there are three rooftop infinity pools.", "fr": "10 % pour réserver, et la moitié du prix seulement à la remise des clés. La station de métro Al Jaddaf est proche, et il y a trois piscines à débordement sur le toit.", "ar": "10% للحجز، ونصف السعر فقط عند استلام المفاتيح. محطة مترو الجداف قريبة، وعلى السطح ثلاثة مسابح لا متناهية.", "zh": "预订付 10%，一半房款交房时才付。阿尔贾达夫地铁站就在附近，屋顶设有三座无边泳池。", "ru": "10% при бронировании, а половина цены только при получении ключей. Станция метро Аль-Джаддаф рядом, на крыше три бассейна инфинити."},
@@ -176,14 +180,14 @@
    "steps": [["b", 20], ["c", 40], ["h", 40]],
    "grow": ["air"]
   },
-  "chelsea-residences-final-tower": {"checked": "2026-12-31",
+  "chelsea-residences-final-tower": {"checked": "2027-01-01",
    "angle": "invest",
    "hook": {"en": "Sea views and the Chelsea FC name, in the last tower", "fr": "Vue sur la mer et le nom Chelsea FC, dans la dernière tour", "ar": "إطلالات بحرية واسم تشيلسي في البرج الأخير", "zh": "海景与切尔西之名，最后一栋大楼", "ru": "Вид на море и имя Chelsea FC, последняя башня"},
    "case": {"en": "This is the final tower of the collection, so there is no next one to wait for. You start with 5%, and the club's name is one that football fans know worldwide.", "fr": "C'est la dernière tour de la collection : il n'y en aura pas d'autre à attendre. Vous commencez avec 5 %, et le nom du club est connu des supporters du monde entier.", "ar": "هذا البرج الأخير في المجموعة، ولا يوجد برج بعده لتنتظروه. تبدأون بنسبة 5%، واسم النادي يعرفه عشاق كرة القدم في العالم.", "zh": "这是该系列的最后一栋，之后不再有下一栋。5% 即可起步，而切尔西是全球球迷熟知的名字。", "ru": "Это последняя башня коллекции, следующей уже не будет. Начать можно с 5%, а имя клуба знают болельщики по всему миру."},
    "steps": [["b", 5], ["c", 55], ["h", 40]],
    "grow": ["sea"]
   },
-  "oceanz": {"checked": "2026-12-31",
+  "oceanz": {"checked": "2027-01-01",
    "angle": "invest",
    "hook": {"en": "One home left on the list, furnished with Tonino Lamborghini Casa", "fr": "Un seul logement restant sur la liste, meublé par Tonino Lamborghini Casa", "ar": "منزل واحد باقٍ في القائمة، بأثاث Tonino Lamborghini Casa", "zh": "清单上仅剩一套，Tonino Lamborghini Casa 家具", "ru": "В списке осталась одна квартира, с мебелью Tonino Lamborghini Casa"},
    "case": {"en": "The list shows a single home, a furnished 1 bedroom by the sea. The interiors are by Tonino Lamborghini Casa, and a plan with payments after the keys is offered too.", "fr": "La liste ne montre plus qu'un logement : un 1 chambre meublé au bord de la mer. L'intérieur est signé Tonino Lamborghini Casa, et un plan avec paiements après les clés est aussi proposé.", "ar": "القائمة تعرض منزلاً واحداً: غرفة نوم مفروشة قرب البحر. التصميم الداخلي من Tonino Lamborghini Casa، وتتوفر أيضاً خطة بدفعات بعد المفاتيح.", "zh": "清单上只剩一套海边一居室，配齐家具。室内由 Tonino Lamborghini Casa 设计，也提供交房后付款的方案。", "ru": "В списке одна квартира: меблированная, с 1 спальней, у моря. Интерьеры от Tonino Lamborghini Casa, есть и план с платежами после ключей."},
