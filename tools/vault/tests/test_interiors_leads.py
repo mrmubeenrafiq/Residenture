@@ -68,9 +68,11 @@ class Interiors(unittest.TestCase):
             post('interiors', **m, **{'I am looking for': 'Kitchen', 'Area or community': 'Al Furjan'})
             post('interiors', **m, **{'I am looking for': 'Full home interior', 'Area or community': 'Al Furjan'})
             post('olead', **m, **{'Property type': 'Villa'})
+            post('interiors', **{'WhatsApp or mobile': '+971500000002', 'I am looking for': 'Commercial fit-out', 'Property type': 'Commercial space', 'Area or community': 'Business Bay'})
         finally: p.terminate(); p.wait()
         rows = [(r['source'], r['intent'], r['type'], r['community'], r['phone']) for r in V.con().execute('SELECT * FROM reqs ORDER BY id')]
-        self.assertEqual(rows, [('website olead', '', 'Villa', '', '971500000001'), ('website interiors', 'Full home interior', '', 'Al Furjan', '971500000001')])
+        self.assertEqual(rows, [('website olead', '', 'Villa', '', '971500000001'), ('website interiors', 'Full home interior', '', 'Al Furjan', '971500000001'),
+                                ('website interiors', 'Commercial fit-out', 'Commercial space', 'Business Bay', '971500000002')])
 
 
 if __name__ == '__main__':
