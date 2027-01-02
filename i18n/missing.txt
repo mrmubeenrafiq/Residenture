@@ -1,11 +1,11 @@
-[fr] 0
+[fr] 1
+Play the film	/dpn-interiors/
 
+[ar] 1
+Play the film	/dpn-interiors/
 
-[ar] 0
+[zh] 1
+Play the film	/dpn-interiors/
 
-
-[zh] 0
-
-
-[ru] 0
-
+[ru] 1
+Play the film	/dpn-interiors/
