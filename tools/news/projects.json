@@ -14,7 +14,7 @@
   "blue": {"en": "Dubai's Metro Blue Line will have 14 stations over 30 km, with opening planned for 9 September 2029.", "fr": "La ligne bleue du métro de Dubaï aura 14 stations sur 30 km, avec une ouverture prévue le 9 septembre 2029.", "ar": "سيضم الخط الأزرق لمترو دبي 14 محطة على امتداد 30 كيلومتراً، والافتتاح مخطط في 9 سبتمبر 2029.", "zh": "迪拜地铁蓝线全长 30 公里，设 14 座车站，计划于 2029 年 9 月 9 日开通。", "ru": "Синяя линия метро Дубая: 14 станций на 30 км, открытие намечено на 9 сентября 2029 года."}
  },
  "p": {
-  "palm-central-private-residences": {"checked": "2027-01-01", 
+  "palm-central-private-residences": {"checked": "2027-01-02", 
    "angle": "invest",
    "hook": {"en": "Beach living on Palm Jebel Ali, with only three buildings", "fr": "Vivre à la plage sur Palm Jebel Ali, dans trois immeubles seulement", "ar": "الحياة على الشاطئ في نخلة جبل علي، في ثلاثة مبانٍ فقط", "zh": "杰贝阿里棕榈岛的海滩生活，仅三栋楼", "ru": "Жизнь у пляжа на Палм-Джебель-Али, всего три корпуса"},
    "case": {"en": "Beachfront is always limited, and this collection is just three low-rise buildings above a private beach. Nakheel, the developer of Palm Jumeirah, adds an infinity pool, padel courts and beach volleyball.", "fr": "Le front de mer est toujours limité, et cette collection ne compte que trois immeubles bas au-dessus d'une plage privée. Nakheel, le promoteur de Palm Jumeirah, y ajoute une piscine à débordement, des courts de padel et du beach-volley.", "ar": "الواجهة البحرية محدودة دائماً، وهذه المجموعة ثلاثة مبانٍ منخفضة فقط فوق شاطئ خاص. تضيف نخيل، مطوّرة نخلة جميرا، مسبحاً لا متناهياً وملاعب بادل وكرة طائرة شاطئية.", "zh": "海滨土地永远有限，而这个系列只有三栋低层建筑，下方就是私人海滩。朱美拉棕榈岛的开发商 棕榈岛集团 还配备了无边泳池、板式网球场和沙滩排球场。", "ru": "Первой линии у моря всегда мало, а здесь только три малоэтажных корпуса над частным пляжем. Nakheel, застройщик Палм-Джумейра, добавляет бассейн инфинити, корты для падела и пляжный волейбол."},
@@ -24,7 +24,7 @@
    "metro": "Life Pharmacy",
    "loc": {"en": "On Palm Jebel Ali: about 16 minutes from the metro, 24 from Al Maktoum airport and Expo City, and 25 from Dubai Marina.", "fr": "Sur Palm Jebel Ali : à environ 16 minutes du métro, 24 de l'aéroport Al Maktoum et d'Expo City, et 25 de Dubai Marina.", "ar": "في نخلة جبل علي: نحو 16 دقيقة إلى المترو، و24 إلى مطار آل مكتوم وإكسبو سيتي، و25 إلى دبي مارينا.", "zh": "位于杰贝阿里棕榈岛：距地铁约 16 分钟，距阿勒马克图姆机场和世博城约 24 分钟，距迪拜码头约 25 分钟。", "ru": "На Палм-Джебель-Али: около 16 минут до метро, 24 до аэропорта Аль-Мактум и Экспо Сити, 25 до Дубай Марина."}
   },
-  "shahrukhz-residences": {"checked": "2027-01-01", 
+  "shahrukhz-residences": {"checked": "2027-01-02", 
    "angle": "home",
    "hook": {"en": "A furnished seaside home, with 40% left for after the keys", "fr": "Un logement meublé au bord de la mer, avec 40 % à payer après les clés", "ar": "منزل مفروش قرب البحر، و40% من السعر بعد استلام المفاتيح", "zh": "海边精装带家具住宅，40% 房款交房后再付", "ru": "Меблированная квартира у моря: 40% цены уже после ключей"},
    "case": {"en": "You move in first and keep paying later: 40% of the price is spread over 30 months after handover. The home comes fully furnished, with a cinema, padel and a kids' water park in the building.", "fr": "Vous emménagez d'abord et vous payez le reste plus tard : 40 % du prix est étalé sur 30 mois après la remise des clés. Le logement est livré entièrement meublé, avec cinéma, padel et parc aquatique pour enfants dans l'immeuble.", "ar": "تسكنون أولاً وتكملون الدفع لاحقاً: 40% من السعر موزعة على 30 شهراً بعد التسليم. المنزل مفروش بالكامل، وفي المبنى سينما وملعب بادل وحديقة مائية للأطفال.", "zh": "先入住，后付款：40% 的房款在交房后 30 个月内分期支付。住宅配齐家具，楼内设有影院、板式网球场和儿童水上乐园。", "ru": "Сначала вы въезжаете, а остаток платите потом: 40% цены распределены на 30 месяцев после передачи ключей. Квартира сдаётся полностью с мебелью, в доме есть кинотеатр, падел и детский аквапарк."},
@@ -33,6 +33,7 @@
    "grow": ["sea"]
   },
   "six-senses-residences": {
+   "checked": "2027-01-02",
    "angle": "invest",
    "hook": {"en": "Dubai Marina from the 109th floor", "fr": "Dubai Marina vue du 109e étage", "ar": "دبي مارينا من الطابق 109", "zh": "从 109 层俯瞰迪拜码头", "ru": "Дубай Марина с высоты 109-го этажа"},
    "case": {"en": "The first stand-alone residences in the world by Six Senses, the wellness hotel name. There is one tower like it, with a lap pool on the 109th floor and views of Palm Jumeirah, the Marina and the Gulf.", "fr": "Les premières résidences indépendantes au monde de Six Senses, le nom de l'hôtellerie bien-être. Une seule tour de ce type, avec un couloir de nage au 109e étage et des vues sur Palm Jumeirah, la Marina et le Golfe.", "ar": "أول مساكن مستقلة في العالم تحمل اسم Six Senses، علامة فنادق العافية. برج واحد من نوعه، بمسبح سباحة في الطابق 109 وإطلالات على نخلة جميرا والمارينا والخليج.", "zh": "这是康养酒店品牌 Six Senses 在全球的首个独立品牌住宅。同类大楼仅此一栋，109 层设有泳道泳池，可眺望朱美拉棕榈岛、迪拜码头和海湾。", "ru": "Первые в мире отдельно стоящие резиденции Six Senses, бренда велнес-отелей. Такая башня одна: бассейн с дорожками на 109-м этаже и виды на Палм-Джумейра, Марину и залив."},
@@ -69,6 +70,7 @@
    "built": [20, "2026-08-06"]
   },
   "bugatti-residences": {
+   "checked": "2027-01-02",
    "angle": "invest",
    "hook": {"en": "The home that carries the Bugatti name", "fr": "La résidence qui porte le nom Bugatti", "ar": "المنزل الذي يحمل اسم بوغاتي", "zh": "冠以布加迪之名的家", "ru": "Дом, который носит имя Bugatti"},
    "case": {"en": "There is one Bugatti residential tower in Dubai, and it cannot be repeated at the same address. Homes come with private pools, and some with a private garage.", "fr": "Il n'y a qu'une tour résidentielle Bugatti à Dubaï, et elle ne peut pas être refaite à la même adresse. Les logements ont des piscines privées, et certains un garage privé.", "ar": "في دبي برج سكني واحد يحمل اسم بوغاتي، ولا يمكن تكراره في العنوان نفسه. تأتي المنازل بمسابح خاصة، ولبعضها كراج خاص.", "zh": "迪拜只有一栋布加迪住宅大楼，同一地址无法复制。住宅配有私人泳池，部分还带私人车库。", "ru": "В Дубае одна жилая башня Bugatti, и повторить её по этому адресу нельзя. В резиденциях частные бассейны, а в некоторых и частный гараж."},
@@ -78,6 +80,7 @@
    "built": [70, "2026-12-17"]
   },
   "mercedes-benz-places": {
+   "checked": "2027-01-02",
    "angle": "invest",
    "hook": {"en": "A Mercedes-Benz address in Downtown Dubai", "fr": "Une adresse Mercedes-Benz à Downtown Dubai", "ar": "عنوان من مرسيدس-بنز في وسط مدينة دبي", "zh": "迪拜市中心的梅赛德斯-奔驰住址", "ru": "Адрес Mercedes-Benz в Даунтаун Дубай"},
    "case": {"en": "Two names people know everywhere: Mercedes-Benz and Downtown Dubai. The tower is far along in construction, so you can see what you are buying take shape.", "fr": "Deux noms connus partout : Mercedes-Benz et Downtown Dubai. La construction est bien avancée : vous voyez déjà prendre forme ce que vous achetez.", "ar": "اسمان يعرفهما الجميع: مرسيدس-بنز ووسط مدينة دبي. البرج في مرحلة متقدمة من البناء، فترون ما تشترونه وهو يكتمل.", "zh": "两个举世皆知的名字：梅赛德斯-奔驰与迪拜市中心。大楼施工进度已相当靠前，您可以亲眼看到所购住宅逐渐成形。", "ru": "Два имени, которые знают везде: Mercedes-Benz и Даунтаун Дубай. Строительство зашло далеко, и вы видите, как растёт то, что вы покупаете."},
@@ -87,6 +90,7 @@
    "built": [82, "2026-12-09"]
   },
   "burj-binghatti-jacob-and-co-residences": {
+   "checked": "2027-01-02",
    "angle": "invest",
    "hook": {"en": "Above the city, with the name of Jacob & Co", "fr": "Au-dessus de la ville, avec le nom Jacob & Co", "ar": "فوق المدينة، باسم Jacob & Co", "zh": "俯瞰全城，冠名 Jacob & Co", "ru": "Над городом, под именем Jacob & Co"},
    "case": {"en": "A tower planned as one of the tallest residential buildings in the world, with the watch and jewellery house Jacob & Co. There is one tower with this name and height, and only a set number of homes in it.", "fr": "Une tour prévue parmi les plus hauts immeubles résidentiels du monde, avec la maison d'horlogerie et de joaillerie Jacob & Co. Une seule tour porte ce nom à cette hauteur, avec un nombre fixe de logements.", "ar": "برج مخطط ليكون من أعلى المباني السكنية في العالم، مع دار الساعات والمجوهرات Jacob & Co. برج واحد بهذا الاسم والارتفاع، وعدد محدد من المنازل فيه.", "zh": "按规划，这将跻身全球最高住宅大楼之列，与钟表珠宝世家 Jacob & Co 合作。以此名称和高度命名的大楼仅此一栋，住宅数量固定。", "ru": "По проекту это одно из самых высоких жилых зданий в мире, вместе с домом часов и украшений Jacob & Co. Башня с таким именем и высотой одна, и число квартир в ней ограничено."},
@@ -180,14 +184,14 @@
    "steps": [["b", 20], ["c", 40], ["h", 40]],
    "grow": ["air"]
   },
-  "chelsea-residences-final-tower": {"checked": "2027-01-01",
+  "chelsea-residences-final-tower": {"checked": "2027-01-02",
    "angle": "invest",
    "hook": {"en": "Sea views and the Chelsea FC name, in the last tower", "fr": "Vue sur la mer et le nom Chelsea FC, dans la dernière tour", "ar": "إطلالات بحرية واسم تشيلسي في البرج الأخير", "zh": "海景与切尔西之名，最后一栋大楼", "ru": "Вид на море и имя Chelsea FC, последняя башня"},
    "case": {"en": "This is the final tower of the collection, so there is no next one to wait for. You start with 5%, and the club's name is one that football fans know worldwide.", "fr": "C'est la dernière tour de la collection : il n'y en aura pas d'autre à attendre. Vous commencez avec 5 %, et le nom du club est connu des supporters du monde entier.", "ar": "هذا البرج الأخير في المجموعة، ولا يوجد برج بعده لتنتظروه. تبدأون بنسبة 5%، واسم النادي يعرفه عشاق كرة القدم في العالم.", "zh": "这是该系列的最后一栋，之后不再有下一栋。5% 即可起步，而切尔西是全球球迷熟知的名字。", "ru": "Это последняя башня коллекции, следующей уже не будет. Начать можно с 5%, а имя клуба знают болельщики по всему миру."},
    "steps": [["b", 5], ["c", 55], ["h", 40]],
    "grow": ["sea"]
   },
-  "oceanz": {"checked": "2027-01-01",
+  "oceanz": {"checked": "2027-01-02",
    "angle": "invest",
    "hook": {"en": "One home left on the list, furnished with Tonino Lamborghini Casa", "fr": "Un seul logement restant sur la liste, meublé par Tonino Lamborghini Casa", "ar": "منزل واحد باقٍ في القائمة، بأثاث Tonino Lamborghini Casa", "zh": "清单上仅剩一套，Tonino Lamborghini Casa 家具", "ru": "В списке осталась одна квартира, с мебелью Tonino Lamborghini Casa"},
    "case": {"en": "The list shows a single home, a furnished 1 bedroom by the sea. The interiors are by Tonino Lamborghini Casa, and a plan with payments after the keys is offered too.", "fr": "La liste ne montre plus qu'un logement : un 1 chambre meublé au bord de la mer. L'intérieur est signé Tonino Lamborghini Casa, et un plan avec paiements après les clés est aussi proposé.", "ar": "القائمة تعرض منزلاً واحداً: غرفة نوم مفروشة قرب البحر. التصميم الداخلي من Tonino Lamborghini Casa، وتتوفر أيضاً خطة بدفعات بعد المفاتيح.", "zh": "清单上只剩一套海边一居室，配齐家具。室内由 Tonino Lamborghini Casa 设计，也提供交房后付款的方案。", "ru": "В списке одна квартира: меблированная, с 1 спальней, у моря. Интерьеры от Tonino Lamborghini Casa, есть и план с платежами после ключей."},
