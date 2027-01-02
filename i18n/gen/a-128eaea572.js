@@ -23,19 +23,4 @@
   e.preventDefault();var t=details();if(!t)return;
   var m='mailto:'+EM+'?subject='+encodeURIComponent("Oceanz price list request")+'&body='+encodeURIComponent(t);location.href=window.DPNL&&DPNL.url?DPNL.url(m):m;
  });
- var v=document.getElementById('vid');if(!v)return;
- var poster=v.innerHTML;
- function endCard(){
-  var w=(document.querySelector('a[href^="https://wa.me"]')||{}).href||'https://wa.me/971565879150';
-  v.classList.remove('on');
-  v.innerHTML='<div class="vend"><img src="https://dubaipropertynest.com/subscribe/logo-w.svg?v=7" alt="Dubai Property Nest"><p>Homes, Land and Beyond</p><a class="vwa" href="'+w+'" target="_blank" rel="noopener">Get the price list on WhatsApp</a><button type="button" class="vre">Watch again</button></div>';
-  v.querySelector('.vre').onclick=function(e){e.stopPropagation();play()};
- }
- function play(){
-  v.innerHTML='<iframe id="ytp" src="https://www.youtube-nocookie.com/embed/GxJv7sJtJik?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="Oceanz" allow="autoplay; encrypted-media; picture-in-picture"></iframe>';
-  v.classList.add('on');v.onclick=null;
-  function hook(){new YT.Player('ytp',{events:{onStateChange:function(e){if(e.data===0)endCard()}}})}
-  if(window.YT&&YT.Player)hook();else{window.onYouTubeIframeAPIReady=hook;if(!document.getElementById('ytapi')){var t=document.createElement('script');t.id='ytapi';t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}}
- }
- v.onclick=play;v.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}};
 })();
